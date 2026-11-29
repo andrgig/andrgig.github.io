@@ -10,7 +10,7 @@
    PICTURE un Sankey a tutta larghezza a tre colonne; clic su una voce per seguirne i soldi
    COLOUR bianco, inchiostro #14110f, oltremare #1d2bd8 per la selezione, otto tinte per i capitoli
    TYPE font di sistema (come le altre pagine di L'Italia in numeri), 700 per titoli e cifre grandi
-   LAYOUT titolo e cifre chiave in alto; grafico a sinistra e scheda di dettaglio a destra; su telefono impilati */
+   LAYOUT titolo e cifre chiave in alto; grafico a tutta larghezza; scheda di dettaglio sotto, con gli elenchi affiancati */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef5);--mute:light-dark(#5b5e66,#a0a4b4);--line:light-dark(#e4e5ea,#272a3a);--soft:light-dark(#f4f5f8,#161827);--acc:light-dark(#1d2bd8,#8d98ff);--node:light-dark(#3b3e46,#c4c8d6);
 --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}
@@ -36,7 +36,7 @@ button{cursor:pointer}
 button:hover{background:var(--soft)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hint{font-size:14px;color:var(--mute)}
-.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start}
+.main{display:block}
 .fig{position:relative;height:680px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
@@ -44,7 +44,10 @@ svg .v{fill:var(--mute)}
 svg .ch{font-weight:600;font-size:13px;fill:var(--mute)}
 svg .hit{cursor:pointer}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
-.panel{border-top:2px solid var(--ink);padding-top:12px;position:sticky;top:12px}
+.panel{border-top:2px solid var(--ink);padding-top:12px;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;align-items:start}
+.panel .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.panel .list h3{margin-top:8px}
+.panel>.hint{grid-column:1/-1}
 .panel .big{font-family:inherit;font-weight:700;font-size:40px;line-height:1.05;margin:6px 0 2px}
 .panel .sub{color:var(--mute);font-size:14px}
 .panel p{font-size:15px}
@@ -67,8 +70,8 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
 .src li{margin:4px 0;font-size:15px}
 a{color:var(--acc)}
-@media(max-width:1080px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
-@media(max-width:760px){.head,.cols{grid-template-columns:minmax(0,1fr)}.fig{height:600px}}
+@media(max-width:1080px){.panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.head,.cols,.panel .lists{grid-template-columns:minmax(0,1fr)}.fig{height:600px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.panel .big{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.tip{transition:none}}
 </style>
@@ -214,7 +217,7 @@ pick.innerHTML='<option value="">Tutta la spesa</option>'+[['Entrate',S,0],['Cap
 const svg=document.getElementById('sk'),tip=document.getElementById('tip'),fig=document.getElementById('fig');
 function layout(W,H){
  const wide=W>=700,nw=wide?14:12,pad=wide?9:7,top=30,bot=4,av=H-top-bot;
- const L=wide?150:0,R=wide?168:0;
+ const L=wide?200:0,R=wide?218:0;
  const xs=[L,0,W-R-nw];xs[1]=wide?Math.round((xs[0]+xs[2])/2-45):Math.round((W-nw)/2);
  const k=Math.min(...COLS.map(c=>(av-(c.length-1)*pad)/TOT));
  COLS.forEach((c,i)=>{const h=TOT*k+(c.length-1)*pad;let y=top+(av-h)/2;c.forEach(n=>{n.x=xs[i];n.y=y;n.h=Math.max(1.5,n.v*k);y+=n.v*k+pad;n.o=0;n.ii=0})});
@@ -254,10 +257,10 @@ function draw(){
   if(g.wide){x=i===0?n.x-8:n.x+g.nw+8;a=i===0?'end':'start'}else{x=i===0?n.x+g.nw+5:n.x-5;a=i===0?'start':'end'}
   const name=n.sn,val=n.v>=10?nf(Math.round(n.v),0):nf(n.v,1);
   const st=(o.on?'':'opacity:.45;')+(o.isSel?'font-weight:600;fill:var(--acc)':'');
-  const est=(name.length+(g.wide?val.length+1:0))*7.1+8;
+  const est=(name.length+(g.wide?val.length+5:0))*7.1+8;
   out+='<rect class="hit" data-n="'+i+'-'+n.id+'" x="'+(a==='end'?x-est:x-4)+'" y="'+(o.ly-10)+'" width="'+est+'" height="20" fill="transparent"/>';
-  if(i===1)out+='<text x="'+x+'" y="'+(o.ly-3)+'" style="'+st+'" data-n="1-'+n.id+'" class="hit">'+esc(name)+'</text><text class="v hit" x="'+x+'" y="'+(o.ly+13)+'" data-n="1-'+n.id+'">'+val+' mld'+(sel&&sel.c!==1&&o.on?' · '+fm(fl.fv[n.id])+' da qui':'')+'</text>';
-  else out+='<text x="'+x+'" y="'+(o.ly+4)+'" text-anchor="'+a+'" style="'+st+'" data-n="'+i+'-'+n.id+'" class="hit">'+esc(name)+(g.wide?' <tspan class="v">'+val+'</tspan>':'')+'</text>';
+  if(i===1)out+='<text x="'+x+'" y="'+(o.ly-3)+'" style="'+st+'" data-n="1-'+n.id+'" class="hit">'+esc(name)+'</text><text class="v hit" x="'+x+'" y="'+(o.ly+13)+'" data-n="1-'+n.id+'">'+val+' mld'+(sel&&sel.c!==1&&o.on?' · '+fm(fl.fv[n.id])+' mld da qui':'')+'</text>';
+  else out+='<text x="'+x+'" y="'+(o.ly+4)+'" text-anchor="'+a+'" style="'+st+'" data-n="'+i+'-'+n.id+'" class="hit">'+esc(name)+(g.wide?' <tspan class="v">'+val+' mld</tspan>':'')+'</text>';
  })});
  svg.innerHTML=out;
 }
@@ -270,26 +273,26 @@ svg.addEventListener('mouseleave',()=>tip.style.opacity=0);
 const panel=document.getElementById('panel');
 function rows(title,arr,total,colour){
  const list=arr.filter(o=>o.v>0.05).sort((a,b)=>b.v-a.v),mx=list.length?list[0].v:1;
- return'<h3>'+title+'</h3><div class="rows">'+list.map(o=>'<button class="row" type="button" data-n="'+o.n.col+'-'+o.n.id+'"><span class="t"><span>'+esc(o.n.n)+'</span></span><span class="m"><i style="width:'+(o.v/mx*100).toFixed(1)+'%;background:'+(colour?colour(o.n):'var(--acc)')+'"></i></span><span class="n">'+fm(o.v)+' mld</span><span class="p">'+nf(o.v/total*100,1)+'%</span></button>').join('')+'</div>';
+ return'<div class="list"><h3>'+title+'</h3><div class="rows">'+list.map(o=>'<button class="row" type="button" data-n="'+o.n.col+'-'+o.n.id+'"><span class="t"><span>'+esc(o.n.n)+'</span></span><span class="m"><i style="width:'+(o.v/mx*100).toFixed(1)+'%;background:'+(colour?colour(o.n):'var(--acc)')+'"></i></span><span class="n">'+fm(o.v)+' mld</span><span class="p">'+nf(o.v/total*100,1)+'%</span></button>').join('')+'</div></div>';
 }
 function renderPanel(){
  const fl=flows(sel);let h='';
  const fc=n=>col(n),toArr=(arr,m)=>arr.map(n=>({n,v:m[n.id]}));
  if(!sel){
-  h='<h2>Tutta la spesa</h2><div class="big">'+fm(TOT)+' mld</div><div class="sub">spesa delle amministrazioni pubbliche, 2025</div><p>Pensioni e interessi da soli valgono più del 40%. Gli stipendi pubblici sono 201 miliardi, poco più di un sesto del totale.</p>'+rows('Per capitolo',toArr(F,fl.fv),TOT,fc)+rows('A chi va',toArr(D,fl.dv),TOT);
+  h='<div class="intro"><h2>Tutta la spesa</h2><div class="big">'+fm(TOT)+' mld</div><div class="sub">spesa delle amministrazioni pubbliche, 2025</div><p>Pensioni e interessi da soli valgono più del 40%. Gli stipendi pubblici sono 201 miliardi, poco più di un sesto del totale.</p></div><div class="lists">'+rows('Per capitolo',toArr(F,fl.fv),TOT,fc)+rows('A chi va',toArr(D,fl.dv),TOT)+'</div>';
  }else{
   const n=byId[sel.c+':'+sel.id],T=n.v;
-  h='<h2>'+esc(n.n)+'</h2><div class="big">'+fm(T)+' mld</div><div class="sub">'+nf(T/TOT*100,1)+'% della spesa pubblica'+(sel.c===2&&SAL.includes(n.id)?' · voce di stipendi pubblici':'')+'</div><p>'+esc(n.d)+'</p>';
+  h='<div class="intro"><h2>'+esc(n.n)+'</h2><div class="big">'+fm(T)+' mld</div><div class="sub">'+nf(T/TOT*100,1)+'% della spesa pubblica'+(sel.c===2&&SAL.includes(n.id)?' · voce di stipendi pubblici':'')+'</div><p>'+esc(n.d)+'</p>';
   if(sel.c===0){
    const sal=SAL.reduce((a,k)=>a+fl.dv[k],0);
-   h+='<p><strong>Su 100 € di '+esc(n.n)+'</strong>, circa '+nf(fl.dv.pens/T*100,0)+' € vanno in pensioni e '+nf(sal/T*100,0)+' € in stipendi pubblici.</p>';
+   h+='<p><strong>Su 100 € di '+esc(n.n)+'</strong>, circa '+nf(fl.dv.pens/T*100,0)+' € vanno in pensioni e '+nf(sal/T*100,0)+' € in stipendi pubblici.</p></div><div class="lists">';
    h+=rows('Quali capitoli finanzia',toArr(F,fl.fv),T,fc)+rows('A chi arrivano i soldi',toArr(D,fl.dv),T);
   }else if(sel.c===1){
-   h+=rows('Da quali entrate',toArr(S,fl.sv),T)+rows('A chi va',toArr(D,fl.dv),T);
+   h+='</div><div class="lists">'+rows('Da quali entrate',toArr(S,fl.sv),T)+rows('A chi va',toArr(D,fl.dv),T);
   }else{
-   h+=rows('Da quali capitoli',toArr(F,fl.fv),T,fc)+rows('Da quali entrate',toArr(S,fl.sv),T);
+   h+='</div><div class="lists">'+rows('Da quali capitoli',toArr(F,fl.fv),T,fc)+rows('Da quali entrate',toArr(S,fl.sv),T);
   }
-  h+='<p class="hint">Le percentuali sono sul totale di questa voce.</p>';
+  h+='</div><p class="hint">Le percentuali sono sul totale di questa voce.</p>';
  }
  panel.innerHTML=h;
 }
