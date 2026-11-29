@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inflazione e stipendi in Italia dal 2011 – Calcolatore con fiscal drag</title>
+<meta name="description" content="Quanto dovresti guadagnare oggi per avere lo stesso potere d'acquisto del 2011? Calcolatore interattivo con inflazione ISTAT FOI e fiscal drag (IRPEF, contributi, bonus e cuneo fiscale).">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececea; --axis:#9a9a9a;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --ref:#8a8a8a;
+  --accent:#257de0; --good:#006c10; --bad:#c0302f;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --ref:#8c8c8c;
+    --accent:#338ced; --good:#3fc256; --bad:#eb6263; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --ref:#8c8c8c;
+  --accent:#338ced; --good:#3fc256; --bad:#eb6263; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{color:var(--text-secondary);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.menu a:hover,nav.menu a.active{color:var(--text-primary);background:var(--surface-2)}
+button.theme{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);
+  border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+section{margin:0 0 40px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--text-secondary);font-size:18px;max-width:760px;margin:0 0 24px}
+.sub{color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi .label{color:var(--text-secondary);font-size:13px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
+.kpi .note{color:var(--text-secondary);font-size:13px}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
+label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)}
+input[type=number],select{font:inherit;color:var(--text-primary);background:var(--surface-1);
+  border:1px solid var(--border);border-radius:10px;padding:9px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--surface-1);color:var(--text-secondary);padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--text-primary);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--text-secondary);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;border-radius:2px}
+.legend i.dash{border-top-style:dashed}
+.legend i.box{width:12px;height:12px;border:0;border-radius:3px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);
+  border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:170px;
+  opacity:0;transition:opacity .1s;z-index:5;white-space:nowrap}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .sw{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid var(--border)}
+.timeline li{position:relative;padding:0 0 16px 20px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--surface-1);border:2px solid var(--accent)}
+.timeline .yr{font-weight:700}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+small.muted{color:var(--text-secondary)}
+@media (max-width:640px){.brand{display:none}.kpi .value{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Stipendi &amp; Inflazione</div>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#inflazione">Inflazione</a>
+      <a href="#calcolatore">Calcolatore</a>
+      <a href="#inverso">Oggi → 2011</a>
+      <a href="#confronto">Confronto RAL</a>
+      <a href="#fiscal-drag">Fiscal drag</a>
+      <a href="#metodo">Metodo e fonti</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambia tema">◐ Tema</button>
+  </div>
+</header>
+
+<main>
+<section id="sintesi">
+  <h1>Il tuo stipendio del 2011, a prezzi di oggi</h1>
+  <p class="lead">Quanto dovresti guadagnare oggi per comprare le stesse cose che compravi nel 2011? Il calcolo usa l'inflazione ufficiale ISTAT (indice FOI) e tiene conto del <strong>fiscal drag</strong>, cioè delle tasse e dei contributi che si mangiano parte di ogni aumento.</p>
+  <div class="grid kpis" id="heroKpis"></div>
+</section>
+
+<section id="inflazione">
+  <h2>Inflazione anno per anno</h2>
+  <p class="sub">Variazione media annua dell'indice FOI (senza tabacchi), l'indice che l'ISTAT usa per le rivalutazioni monetarie. Quasi tutta la perdita di potere d'acquisto arriva in tre momenti: il 2011-12, lo shock energetico del 2022-23 e la nuova fiammata del 2026.</p>
+  <div class="card">
+    <div class="legend"><span><i class="box" style="background:var(--s1)"></i>Inflazione media annua</span><span><i class="box" style="background:var(--s1);opacity:.45"></i>2026: stima (inflazione acquisita a ottobre)</span></div>
+    <div class="chart" id="chartInfl"></div>
+  </div>
+</section>
+
+<section id="calcolatore">
+  <h2>Calcolatore: dalla RAL del 2011 a quella di oggi</h2>
+  <p class="sub">Inserisci la tua RAL del 2011. Il grafico mostra, anno per anno, quanto lordo ti sarebbe servito per avere lo stesso netto reale.</p>
+  <div class="card">
+    <div class="controls">
+      <label class="ctl">RAL nel 2011 (€)
+        <input type="number" id="ral" min="10000" max="500000" step="1000" value="40000">
+        <input type="range" id="ralRange" min="15000" max="300000" step="1000" value="40000" aria-label="RAL 2011">
+      </label>
+      <label class="ctl">La tua RAL attuale (facoltativo, €)
+        <input type="number" id="ralNow" min="0" max="1000000" step="1000" placeholder="es. 45000">
+        <small class="muted">Per confrontarla con quella necessaria</small>
+      </label>
+      <label class="ctl">Addizionali regionale + comunale (%)
+        <input type="number" id="add" min="0" max="5" step="0.1" value="2">
+        <small class="muted">In genere tra 1,5% e 3,3%</small>
+      </label>
+      <div class="ctl" style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)">Prezzi del 2026
+        <div class="seg" role="group" aria-label="Riferimento 2026">
+          <button type="button" data-ref="media" aria-pressed="true">Media annua (stima)</button>
+          <button type="button" data-ref="ott" aria-pressed="false">Ottobre 2026</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid kpis" id="calcKpis" style="margin-bottom:20px"></div>
+    <div class="seg unit-seg" role="group" aria-label="Unità del grafico" style="margin-bottom:12px">
+      <button type="button" data-unit="eur" aria-pressed="true">Euro</button>
+      <button type="button" data-unit="pct" aria-pressed="false">% vs 2011</button>
+      <button type="button" data-unit="idx" aria-pressed="false">Base 100</button>
+    </div>
+    <div class="legend" id="calcLegend"></div>
+    <div class="chart" id="chartCalc"></div>
+    <details>
+      <summary>Mostra la tabella anno per anno</summary>
+      <div class="tablewrap"><table id="calcTable"></table></div>
+    </details>
+  </div>
+</section>
+
+<section id="inverso">
+  <h2>Al contrario: quanto vale oggi il mio stipendio, in euro del 2011?</h2>
+  <p class="sub">Inserisci la RAL di oggi: ti diciamo a quale RAL del 2011 corrisponde, a parità di netto reale.</p>
+  <div class="card">
+    <div class="controls">
+      <label class="ctl">RAL di oggi (2026, €)
+        <input type="number" id="invRal" min="10000" max="1000000" step="1000" value="40000">
+      </label>
+    </div>
+    <div class="grid kpis" id="invKpis"></div>
+  </div>
+</section>
+
+<section id="confronto">
+  <h2>Confronto: 30k, 40k e 70k di RAL nel 2011</h2>
+  <p class="sub">RAL necessaria anno per anno per tre livelli di partenza. In <strong>%</strong> o in <strong>base 100</strong> compare anche la linea della sola inflazione: sopra la linea tratteggiata il fisco si mangia parte dell'aumento, sotto i tagli fiscali compensano.</p>
+  <div class="card">
+    <div class="seg unit-seg" role="group" aria-label="Unità del grafico" style="margin-bottom:12px">
+      <button type="button" data-unit="eur" aria-pressed="true">Euro</button>
+      <button type="button" data-unit="pct" aria-pressed="false">% vs 2011</button>
+      <button type="button" data-unit="idx" aria-pressed="false">Base 100</button>
+    </div>
+    <div class="legend" id="cmpLegend"></div>
+    <div class="chart" id="chartCmp"></div>
+    <div class="tablewrap"><table id="cmpTable"></table></div>
+  </div>
+</section>
+
+<section id="fiscal-drag">
+  <h2>Cos'è il fiscal drag</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>L'idea in breve</h3>
+      <p>L'IRPEF è progressiva e gli scaglioni sono in euro nominali, senza adeguamento automatico all'inflazione. Se il tuo stipendio sale solo quanto i prezzi, scivoli in aliquote marginali più alte: paghi più tasse in proporzione e il netto reale scende.</p>
+      <div class="callout"><strong>Esempio.</strong> Sopra i 50.000 € di reddito, ogni 100 € di aumento lordo diventano circa 51 € netti (43% di IRPEF, addizionali e contributi). Per recuperare il 30% di inflazione sul netto, il lordo deve crescere un po' più del 30%.</div>
+      <p>Per i redditi bassi è successo il contrario: bonus 80 €, trattamento integrativo, decontribuzione e nuovo cuneo fiscale hanno più che compensato il drenaggio fiscale.</p>
+    </div>
+    <div class="card">
+      <h3>Cosa è cambiato dal 2011 (lavoratori dipendenti)</h3>
+      <ul class="timeline">
+        <li><span class="yr">2011–2021</span> · Cinque scaglioni IRPEF: 23 / 27 / 38 / 41 / 43%.</li>
+        <li><span class="yr">2014</span> · Bonus 80 € al mese per i redditi fino a 26.000 €; detrazioni da lavoro riviste.</li>
+        <li><span class="yr">2018</span> · Soglie del bonus 80 € alzate a 24.600–26.600 €.</li>
+        <li><span class="yr">Lug 2020</span> · Trattamento integrativo di 100 € al mese fino a 28.000 €, più una detrazione aggiuntiva fino a 40.000 €.</li>
+        <li><span class="yr">2022</span> · Quattro scaglioni: 23 / 25 / 35 / 43%. Nuove detrazioni ed esonero contributivo (0,8%, poi 2%).</li>
+        <li><span class="yr">2023</span> · Esonero contributivo portato al 6–7% da luglio, per le retribuzioni fino a 35.000 €.</li>
+        <li><span class="yr">2024</span> · Tre scaglioni: 23 / 35 / 43%. Esonero del 6–7% per tutto l'anno.</li>
+        <li><span class="yr">2025</span> · L'esonero diventa un'indennità (fino a 20.000 €) e una detrazione aggiuntiva fino a 1.000 € (tra 20.000 e 40.000 €).</li>
+        <li><span class="yr">2026</span> · La seconda aliquota scende dal 35% al 33% (L. 199/2025).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Metodo, ipotesi e fonti</h2>
+  <div class="card">
+    <h3>Come si calcola</h3>
+    <ol>
+      <li>Si calcola il <strong>netto annuo del 2011</strong> partendo dalla RAL, con contributi, IRPEF, detrazioni e addizionali di quell'anno.</li>
+      <li>Per ogni anno successivo il netto viene rivalutato con l'inflazione FOI: è il <strong>netto necessario</strong> per avere lo stesso potere d'acquisto.</li>
+      <li>Si cerca la <strong>RAL più bassa</strong> che, con le regole di quell'anno, dà quel netto. Il valore di partenza è la RAL "solo inflazione".</li>
+    </ol>
+    <h3>Ipotesi</h3>
+    <ul>
+      <li>Lavoratore dipendente del settore privato, senza familiari a carico e senza altri redditi.</li>
+      <li>Contributi INPS del 9,19%, più l'1% sopra la prima fascia di retribuzione pensionabile di ogni anno.</li>
+      <li>Addizionali regionale e comunale fisse al valore scelto, per tutti gli anni.</li>
+      <li>Bonus 80 € (2014–giugno 2020), trattamento integrativo e detrazione aggiuntiva (luglio 2020–2021), esonero contributivo (2022–2024) e cuneo fiscale (2025–2026). Per gli anni con cambi a metà anno si usa una media.</li>
+      <li>Inflazione: coefficienti ISTAT FOI per tradurre i valori in euro del 2025. Il 2026 è una stima: inflazione acquisita a ottobre (+3,4%) per la media annua, oppure indice di ottobre 2026 (105,4, base 2025=100).</li>
+      <li>Non si considerano: benefit e welfare aziendale, detassazione dei premi, flat tax sugli aumenti, deduzioni e detrazioni personali.</li>
+    </ul>
+    <p class="callout">Le stime servono a dare un ordine di grandezza. Non sono una consulenza fiscale: per la tua situazione precisa rivolgiti a un CAF o a un commercialista.</p>
+    <h3>Fonti</h3>
+    <ul>
+      <li><a href="https://www.istat.it/?p=16952" target="_blank" rel="noopener">ISTAT – Indice dei prezzi per le rivalutazioni monetarie (FOI)</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/01/coefficienti_annuali_1861_2025.pdf" target="_blank" rel="noopener">ISTAT – Coefficienti per tradurre i valori monetari in euro del 2025</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/11/CS_Prezzi-al-consumo_Def_Ottobre2026.pdf" target="_blank" rel="noopener">ISTAT – Prezzi al consumo, ottobre 2026 (dati definitivi)</a></li>
+      <li><a href="https://www.diritto.it/irpef-2026-aliquote-detrazioni-riduzioni-imposta/" target="_blank" rel="noopener">IRPEF 2026: aliquote e detrazioni (Legge di Bilancio 2026)</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Dati aggiornati a novembre 2026 (ultimo indice FOI disponibile: ottobre 2026). Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato.
+</footer>
+</main>
+
+<script>
+/* ================= DATI ================= */
+const YEARS=[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+// ISTAT: valore in euro 2025 di 1 euro dell'anno indicato (FOI)
+const COEF={2011:1.266,2012:1.229,2013:1.215,2014:1.213,2015:1.214,2016:1.215,2017:1.202,2018:1.189,
+  2019:1.183,2020:1.187,2021:1.165,2022:1.078,2023:1.023,2024:1.014,2025:1.000};
+const REF2026={media:1.034, ott:1.054}; // inflazione acquisita 2026 / indice ottobre 2026 (2025=100)
+const MASSIMALE={2011:44204,2012:45530,2013:46031,2014:46123,2015:46123,2016:46123,2017:46123,2018:46630,
+  2019:47143,2020:47379,2021:47379,2022:48279,2023:52190,2024:55008,2025:55448,2026:56224};
+const INFL_2011=2.8; // FOI media annua 2011
+
+const state={ref:'media', add:0.02, unit:'eur'};
+try{const u=localStorage.getItem('unit');if(['eur','pct','idx'].includes(u))state.unit=u;}catch(e){}
+// conversione di un valore in euro nell'unità scelta, rispetto alla RAL 2011 di partenza
+const UNITS={
+  eur:{conv:(v,b)=>v, axis:v=>fmtK(v), tip:v=>fmtE(v)},
+  pct:{conv:(v,b)=>(v/b-1)*100, axis:v=>(v>0?'+':'')+v.toLocaleString('it-IT',{maximumFractionDigits:0})+'%', tip:v=>(v>0?'+':'')+v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'},
+  idx:{conv:(v,b)=>v/b*100, axis:v=>v.toLocaleString('it-IT',{maximumFractionDigits:0}), tip:v=>v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})}
+};
+
+function inflIndex(y){ // indice prezzi relativo alla media 2011
+  if(y===2026) return COEF[2011]*REF2026[state.ref];
+  return COEF[2011]/COEF[y];
+}
+
+/* ================= MOTORE FISCALE ================= */
+function irpef(x,br){let t=0,p=0;for(const[l,r]of br){if(x>p)t+=(Math.min(x,l)-p)*r;p=l;}return t;}
+function brackets(y){
+  if(y<=2021) return [[15000,.23],[28000,.27],[55000,.38],[75000,.41],[1e12,.43]];
+  if(y<=2023) return [[15000,.23],[28000,.25],[50000,.35],[1e12,.43]];
+  if(y<=2025) return [[28000,.23],[50000,.35],[1e12,.43]];
+  return [[28000,.23],[50000,.33],[1e12,.43]];
+}
+function detLav(R,y){
+  if(y<=2013){ if(R<=8000)return 1840; if(R<=15000)return 1338+502*(15000-R)/7000; if(R<=55000)return 1338*(55000-R)/40000; return 0;}
+  if(y<=2021){ if(R<=8000)return 1880; if(R<=28000)return 978+902*(28000-R)/20000; if(R<=55000)return 978*(55000-R)/27000; return 0;}
+  const base=y>=2025?1955:1880; let d;
+  if(R<=15000)d=base; else if(R<=28000)d=1910+1190*(28000-R)/13000; else if(R<=50000)d=1910*(50000-R)/22000; else d=0;
+  if(R>25000&&R<=35000)d+=65; return d;
+}
+function esonero(g,y){
+  const m=g/13;
+  if(y===2022) return m<=2692? g*(0.008*0.5+0.02*0.5):0;
+  if(y===2023){ if(m<=1923)return g*(0.03*0.5+0.07*0.5); if(m<=2692)return g*(0.02*0.5+0.06*0.5); return 0;}
+  if(y===2024){ if(m<=1923)return g*0.07; if(m<=2692)return g*0.06;}
+  return 0;
+}
+function net(g,y){
+  const c=g*0.0919+Math.max(0,g-MASSIMALE[y])*0.01-esonero(g,y);
+  const R=g-c, lorda=irpef(R,brackets(y)), d=detLav(R,y);
+  let extra=0;
+  const renzi=(full,lo,hi)=>{ if(lorda<=d||R<8145)return 0; if(R<=lo)return full; if(R<=hi)return full*(hi-R)/2000; return 0;};
+  if(y===2014) extra+=renzi(640,24000,26000);
+  else if(y>=2015&&y<=2017) extra+=renzi(960,24000,26000);
+  else if(y>=2018&&y<=2019) extra+=renzi(960,24600,26600);
+  else if(y===2020) extra+=renzi(480,24600,26600);
+  if(y===2020||y===2021){ const k=y===2020?0.5:1;
+    if(R<=28000&&lorda>d) extra+=1200*k;
+    else if(R>28000&&R<=35000) extra+=k*(960+240*(35000-R)/7000);
+    else if(R>35000&&R<=40000) extra+=k*960*(40000-R)/5000; }
+  if(y>=2025){
+    if(R<=8500)extra+=R*0.071; else if(R<=15000)extra+=R*0.053; else if(R<=20000)extra+=R*0.048;
+    else if(R<=32000)extra+=1000; else if(R<=40000)extra+=1000*(40000-R)/8000; }
+  const tax=Math.max(0,lorda-d)+R*state.add;
+  return R-tax+extra;
+}
+// RAL minima che garantisce almeno il netto target (gestisce i "gradini" di bonus ed esoneri)
+function neededGross(target,y,hint){
+  let g=Math.max(1000,Math.floor(hint*0.6/10)*10);
+  while(net(g,y)>=target && g>1000) g=Math.max(1000,g-Math.max(10,Math.round(g*0.1/10)*10));
+  while(net(g,y)<target) g+=10;
+  return g;
+}
+function series(ral){
+  const n0=net(ral,2011);
+  return YEARS.map(y=>{const k=inflIndex(y), t=n0*k, solo=ral*k, fd=neededGross(t,y,solo);
+    return {y,k,solo,fd,target:t,gap:fd/solo-1};});
+}
+
+/* ================= FORMATTAZIONE ================= */
+const fmtE=v=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+const fmtK=v=>Math.abs(v)>=1000? (v/1000).toLocaleString('it-IT',{maximumFractionDigits:0})+'k':Math.round(v).toLocaleString('it-IT');
+const fmtP=(v,d=1)=>(v>0?'+':'')+(v*100).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const yLab=y=>y===2026?'2026*':String(y);
+const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ================= GRAFICI SVG ================= */
+function niceTicks(min,max,n=5){
+  const span=max-min||1, step0=span/n, mag=Math.pow(10,Math.floor(Math.log10(step0)));
+  const err=step0/mag, step=(err>=7.5?10:err>=3.5?5:err>=1.5?2:1)*mag;
+  const lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step, t=[];
+  for(let v=lo;v<=hi+step/2;v+=step)t.push(+v.toFixed(10)); return t;
+}
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+
+function lineChart(host,{labels,series,yFmt,tipFmt,hline}){
+  host.innerHTML='';
+  const W=host.clientWidth||800, H=Math.max(260,Math.min(380,W*0.48)), m={l:58,r:16,t:12,b:30};
+  const all=series.flatMap(s=>s.values).concat(hline?[hline.value]:[]);
+  let mn=Math.min(...all), mx=Math.max(...all); const pad=(mx-mn)*0.06; mn-=pad; mx+=pad;
+  const ticks=niceTicks(mn,mx,5); mn=ticks[0]; mx=ticks[ticks.length-1];
+  const x=i=>m.l+i*(W-m.l-m.r)/(labels.length-1), yS=v=>m.t+(1-(v-mn)/(mx-mn))*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img'},host);
+  ticks.forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:yS(t),y2:yS(t),style:'stroke:var(--grid)'},svg);
+    const tx=el('text',{x:m.l-8,y:yS(t)+4,'text-anchor':'end'},svg);tx.textContent=yFmt(t);});
+  const every=W<560?3:1;
+  labels.forEach((l,i)=>{if(i%every&&i!==labels.length-1)return;const tx=el('text',{x:x(i),y:H-8,'text-anchor':'middle'},svg);tx.textContent=l;});
+  if(hline){el('line',{x1:m.l,x2:W-m.r,y1:yS(hline.value),y2:yS(hline.value),style:'stroke:var(--text-primary);stroke-width:1.5;stroke-dasharray:2 4'},svg);
+    const tx=el('text',{x:W-m.r,y:yS(hline.value)-6,'text-anchor':'end',style:'fill:var(--text-primary);font-weight:600'},svg);tx.textContent=hline.label;}
+  series.forEach(s=>{const d=s.values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+yS(v).toFixed(1)).join(' ');
+    el('path',{d,fill:'none',style:`stroke:${s.color};stroke-width:2;stroke-linejoin:round;stroke-linecap:round;${s.dash?'stroke-dasharray:6 5':''}`},svg);});
+  // etichette dirette a fine linea (≤4 serie)
+  if(series.length<=4 && W>=560){
+    const ends=series.map(s=>({s,y:yS(s.values[s.values.length-1])})).sort((a,b)=>a.y-b.y);
+    for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<14) ends[i].y=ends[i-1].y+14;
+  }
+  const cross=el('line',{y1:m.t,y2:H-m.b,style:'stroke:var(--axis);stroke-width:1;opacity:0'},svg);
+  const dots=series.map(s=>el('circle',{r:5,style:`fill:${s.color};stroke:var(--surface-1);stroke-width:2;opacity:0`},svg));
+  const tip=document.createElement('div');tip.className='tip';host.appendChild(tip);
+  const hit=el('rect',{x:m.l-10,y:0,width:W-m.l-m.r+20,height:H,fill:'transparent'},svg);
+  const show=evt=>{
+    const r=svg.getBoundingClientRect(), px=(evt.clientX-r.left)*W/r.width;
+    const i=Math.max(0,Math.min(labels.length-1,Math.round((px-m.l)/((W-m.l-m.r)/(labels.length-1)))));
+    cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.style.opacity=1;
+    dots.forEach((d,k)=>{d.setAttribute('cx',x(i));d.setAttribute('cy',yS(series[k].values[i]));d.style.opacity=1;});
+    tip.innerHTML=`<b>${labels[i]}</b>`+series.map(s=>`<div class="row"><span><span class="sw" style="background:${s.color}"></span>${s.name}</span><strong>${tipFmt(s.values[i])}</strong></div>`).join('');
+    tip.style.opacity=1;
+    const tw=tip.offsetWidth, left=(x(i)*r.width/W)+14; tip.style.left=(left+tw>r.width? left-tw-28:left)+'px'; tip.style.top='8px';
+  };
+  const hide=()=>{cross.style.opacity=0;dots.forEach(d=>d.style.opacity=0);tip.style.opacity=0;};
+  hit.addEventListener('pointermove',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',hide);
+}
+
+function barChart(host,{labels,values,est}){
+  host.innerHTML='';
+  const W=host.clientWidth||800,H=Math.max(240,Math.min(320,W*0.4)),m={l:44,r:12,t:16,b:30};
+  const mn=Math.min(0,...values), mx=Math.max(...values), ticks=niceTicks(mn,mx,5), lo=ticks[0], hi=ticks[ticks.length-1];
+  const bw=(W-m.l-m.r)/labels.length, yS=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img'},host);
+  ticks.forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:yS(t),y2:yS(t),style:`stroke:${t===0?'var(--axis)':'var(--grid)'}`},svg);
+    const tx=el('text',{x:m.l-8,y:yS(t)+4,'text-anchor':'end'},svg);tx.textContent=t.toLocaleString('it-IT')+'%';});
+  const tip=document.createElement('div');tip.className='tip';host.appendChild(tip);
+  const every=W<560?3:1;
+  labels.forEach((l,i)=>{
+    const v=values[i], x0=m.l+i*bw, w=Math.max(4,Math.min(36,bw-6)), cx=x0+bw/2, y0=yS(0), y1=yS(v), h=Math.abs(y1-y0), r=Math.min(4,w/2,h);
+    const top=Math.min(y0,y1);
+    let d; if(v>=0) d=`M${cx-w/2},${y0} V${top+r} Q${cx-w/2},${top} ${cx-w/2+r},${top} H${cx+w/2-r} Q${cx+w/2},${top} ${cx+w/2},${top+r} V${y0} Z`;
+    else { const b=top+h; d=`M${cx-w/2},${y0} V${b-r} Q${cx-w/2},${b} ${cx-w/2+r},${b} H${cx+w/2-r} Q${cx+w/2},${b} ${cx+w/2},${b-r} V${y0} Z`; }
+    el('path',{d,style:`fill:var(--s1);opacity:${est&&i===labels.length-1?0.45:1}`},svg);
+    if(Math.abs(v)>=5||i===labels.length-1){const tx=el('text',{x:cx,y:v>=0?top-5:top+h+13,'text-anchor':'middle',style:'fill:var(--text-primary);font-weight:600'},svg);tx.textContent=v.toLocaleString('it-IT',{maximumFractionDigits:1})+'%';}
+    if(!(i%every)||i===labels.length-1){const tl=el('text',{x:cx,y:H-8,'text-anchor':'middle'},svg);tl.textContent=l;}
+    const hit=el('rect',{x:x0,y:m.t,width:bw,height:H-m.t-m.b,fill:'transparent'},svg);
+    const show=()=>{tip.innerHTML=`<b>${l}</b><div class="row"><span>Inflazione FOI</span><strong>${fmtP(v/100)}</strong></div>${est&&i===labels.length-1?'<small class="muted">Inflazione acquisita a ottobre</small>':''}`;
+      tip.style.opacity=1; const r=svg.getBoundingClientRect(), left=cx*r.width/W+10, tw=tip.offsetWidth; tip.style.left=(left+tw>r.width?left-tw-20:left)+'px'; tip.style.top='4px';};
+    hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  });
+}
+
+/* ================= SEZIONI ================= */
+function kpi(label,value,note,cls=''){return `<div class="card kpi"><div class="label">${label}</div><div class="value ${cls}">${value}</div><div class="note">${note||''}</div></div>`;}
+
+function renderHero(){
+  const kMedia=COEF[2011]*REF2026.media, kOtt=COEF[2011]*REF2026.ott;
+  const s=series(40000), last=s[s.length-1];
+  document.getElementById('heroKpis').innerHTML=
+    kpi('Prezzi saliti dal 2011',fmtP(kOtt-1),'Fino a ottobre 2026 (FOI). Sulla media 2026 stimata: '+fmtP(kMedia-1))+
+    kpi('100 € del 2011 oggi valgono',fmtE(100/kOtt).replace(/\s?€/,' €'),'Potere d\'acquisto ai prezzi di ottobre 2026')+
+    kpi('Una RAL di 40k del 2011 oggi deve essere',fmtE(last.fd),'Con il fiscal drag. Con la sola inflazione: '+fmtE(last.solo));
+}
+
+function renderInfl(){
+  const labels=[],values=[];
+  labels.push('2011');values.push(INFL_2011);
+  for(let y=2012;y<=2025;y++){labels.push(String(y));values.push(+((COEF[y-1]/COEF[y]-1)*100).toFixed(1));}
+  labels.push('2026*');values.push(+((REF2026.media-1)*100).toFixed(1));
+  barChart(document.getElementById('chartInfl'),{labels,values,est:true});
+}
+
+function renderCalc(){
+  const ral=Math.max(10000,+document.getElementById('ral').value||0);
+  const now=+document.getElementById('ralNow').value||0;
+  const s=series(ral), last=s[s.length-1], n0=net(ral,2011);
+  let kp=kpi('Netto annuo 2011',fmtE(n0),'Circa '+fmtE(n0/13)+' al mese su 13 mensilità')+
+    kpi('Netto necessario oggi',fmtE(last.target),fmtP(last.k-1)+' di inflazione')+
+    kpi('RAL necessaria oggi',fmtE(last.fd),'Con il fiscal drag');
+  const gapE=last.fd-last.solo;
+  kp+=kpi('Effetto fiscale',(gapE>=0?'+':'')+fmtE(gapE),gapE>=0?'In più rispetto alla sola inflazione ('+fmtE(last.solo)+')':'In meno: i tagli fiscali compensano ('+fmtE(last.solo)+' con la sola inflazione)',gapE>=0?'neg':'pos');
+  if(now>0){
+    const pp=net(now,2026)/last.k/n0-1;
+    kp+=kpi('La tua RAL attuale',fmtP(pp),pp>=0?'Potere d\'acquisto netto più alto rispetto al 2011':'Potere d\'acquisto netto più basso rispetto al 2011. Ti mancano '+fmtE(last.fd-now)+' lordi',pp>=0?'pos':'neg');
+  }
+  document.getElementById('calcKpis').innerHTML=kp;
+  const U=UNITS[state.unit], cv=v=>U.conv(v,ral);
+  const ser=[{name:'RAL necessaria (con fiscal drag)',values:s.map(r=>cv(r.fd)),color:'var(--s1)'},
+             {name:'Solo inflazione',values:s.map(r=>cv(r.solo)),color:'var(--ref)',dash:true}];
+  document.getElementById('calcLegend').innerHTML=ser.map(x=>`<span><i class="${x.dash?'dash':''}" style="border-color:${x.color}"></i>${x.name}</span>`).join('')+(now>0?`<span><i class="dash" style="border-color:var(--text-primary)"></i>La tua RAL attuale</span>`:'');
+  lineChart(document.getElementById('chartCalc'),{labels:YEARS.map(yLab),series:ser,yFmt:U.axis,tipFmt:U.tip,
+    hline:now>0?{value:cv(now),label:'La tua RAL: '+fmtK(now)+(state.unit==='eur'?'':' ('+U.tip(cv(now))+')')}:null});
+  document.getElementById('calcTable').innerHTML='<thead><tr><th>Anno</th><th>Prezzi vs 2011</th><th>Netto necessario</th><th>RAL solo inflazione</th><th>RAL con fiscal drag</th><th>Differenza</th></tr></thead><tbody>'+
+    s.map(r=>`<tr><td>${yLab(r.y)}</td><td>${fmtP(r.k-1)}</td><td>${fmtE(r.target)}</td><td>${fmtE(r.solo)}</td><td><strong>${fmtE(r.fd)}</strong></td><td class="${r.gap>0.0005?'neg':r.gap<-0.0005?'pos':''}">${fmtP(r.gap)}</td></tr>`).join('')+'</tbody>';
+}
+
+function renderInv(){
+  const g=Math.max(10000,+document.getElementById('invRal').value||0);
+  const k=inflIndex(2026), n26=net(g,2026), t11=n26/k;
+  const g11=neededGross(t11,2011,g/k);
+  document.getElementById('invKpis').innerHTML=
+    kpi('Netto annuo oggi',fmtE(n26),'Circa '+fmtE(n26/13)+' al mese su 13 mensilità')+
+    kpi('Lo stesso netto in euro del 2011',fmtE(t11),'Deflazionato con l\'indice FOI')+
+    kpi('RAL equivalente nel 2011',fmtE(g11),'Con le tasse e i contributi del 2011')+
+    kpi('Con la sola inflazione',fmtE(g/k),'Senza considerare il fisco');
+}
+
+const CMP=[{ral:30000,color:'var(--s1)'},{ral:40000,color:'var(--s2)'},{ral:70000,color:'var(--s3)'}];
+function renderCmp(){
+  const data=CMP.map(c=>({...c,s:series(c.ral)}));
+  const U=UNITS[state.unit], rel=state.unit!=='eur';
+  let ser=data.map(d=>({name:'RAL '+fmtK(d.ral)+' nel 2011',color:d.color,values:d.s.map(r=>U.conv(r.fd,d.ral))}));
+  // la linea "solo inflazione" è comune a tutte le RAL solo in % o base 100
+  if(rel) ser=[{name:'Solo inflazione',color:'var(--ref)',dash:true,values:YEARS.map(y=>U.conv(inflIndex(y),1))}].concat(ser);
+  document.getElementById('cmpLegend').innerHTML=ser.map(x=>`<span><i class="${x.dash?'dash':''}" style="border-color:${x.color}"></i>${x.name}</span>`).join('');
+  lineChart(document.getElementById('chartCmp'),{labels:YEARS.map(yLab),series:ser,yFmt:U.axis,tipFmt:U.tip});
+  document.getElementById('cmpTable').innerHTML='<thead><tr><th>RAL 2011</th><th>Netto 2011</th><th>RAL 2026 (solo inflazione)</th><th>RAL 2026 (con fiscal drag)</th><th>Effetto fiscale</th></tr></thead><tbody>'+
+    data.map(d=>{const l=d.s[d.s.length-1];return `<tr><td>${fmtE(d.ral)}</td><td>${fmtE(net(d.ral,2011))}</td><td>${fmtE(l.solo)}</td><td><strong>${fmtE(l.fd)}</strong></td><td class="${l.gap>0?'neg':'pos'}">${fmtP(l.gap)}</td></tr>`;}).join('')+'</tbody>';
+}
+
+function renderAll(){renderHero();renderInfl();renderCalc();renderInv();renderCmp();}
+
+/* ================= EVENTI ================= */
+const ral=document.getElementById('ral'), ralR=document.getElementById('ralRange');
+ral.addEventListener('input',()=>{ralR.value=ral.value;renderCalc();});
+ralR.addEventListener('input',()=>{ral.value=ralR.value;renderCalc();});
+document.getElementById('ralNow').addEventListener('input',renderCalc);
+document.getElementById('invRal').addEventListener('input',renderInv);
+document.getElementById('add').addEventListener('input',e=>{state.add=Math.max(0,Math.min(5,+e.target.value||0))/100;renderAll();});
+document.querySelectorAll('[data-ref]').forEach(b=>b.addEventListener('click',()=>{
+  state.ref=b.dataset.ref;document.querySelectorAll('[data-ref]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();}));
+// preferenza di unità unica per tutti i grafici, ricordata tra una visita e l'altra
+function syncUnitButtons(){document.querySelectorAll('[data-unit]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.unit===state.unit));}
+document.querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{
+  state.unit=b.dataset.unit; try{localStorage.setItem('unit',state.unit);}catch(e){}
+  syncUnitButtons(); renderCalc(); renderCmp();}));
+syncUnitButtons();
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const root=document.documentElement, dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark'; try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderAll,120);});
+// evidenzia la sezione attiva nel menu
+const links=[...document.querySelectorAll('nav.menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+renderAll();
+</script>
+</body>
+</html>
