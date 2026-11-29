@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi paga il trasporto pubblico locale – L'Italia in numeri</title>
+<meta name="description" content="Come si finanzia il trasporto pubblico locale in Italia: biglietti, Fondo nazionale trasporti, regioni e comuni. Chi paga un viaggio e le sfide del settore: bus elettrici, autisti, energia.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececea; --axis:#9a9a9a;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --ref:#8a8a8a;
+  --accent:#257de0; --good:#006c10; --bad:#c0302f; --land:#e4e4e0; --landline:#ffffff;
+  --q1:#cce3fd; --q2:#9dc8f7; --q3:#6aabf1; --q4:#338ced; --q5:#2370cd; --q6:#0f4a96;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --ref:#8c8c8c;
+    --accent:#338ced; --good:#3fc256; --bad:#eb6263; --land:#2a2a2a; --landline:#191919;
+    --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --ref:#8c8c8c;
+  --accent:#338ced; --good:#3fc256; --bad:#eb6263; --land:#2a2a2a; --landline:#191919;
+  --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7; --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{flex:none;color:var(--text-secondary);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.menu a:hover,nav.menu a.active{color:var(--text-primary);background:var(--surface-2)}
+button.theme{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+section{margin:0 0 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--text-secondary);font-size:18px;max-width:760px;margin:0 0 24px}
+.sub{color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi .label{color:var(--text-secondary);font-size:13px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
+.kpi .note{color:var(--text-secondary);font-size:13px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--text-secondary);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.legend i.line{width:18px;height:0;border-top:2px solid var(--text-primary);border-radius:0}
+.legend i.hatch{background:repeating-linear-gradient(45deg,var(--c) 0 2px,transparent 2px 4px);border:1px solid var(--c)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:180px;opacity:0;transition:opacity .1s;z-index:5;white-space:nowrap}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--surface-1);color:var(--text-secondary);padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--text-primary);font-weight:600}
+.bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.balance{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.balance .side{border-radius:12px;padding:16px;background:var(--surface-2)}
+.balance .op{align-self:center;font-size:28px;color:var(--text-secondary)}
+.balance .big{font-size:30px;font-weight:700;line-height:1.15}
+.balance small{color:var(--text-secondary)}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+.rank{display:grid;gap:6px}
+.rank .r{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:2px 8px;font-size:14px;align-items:center;padding:4px 6px;border-radius:6px}
+.rank .r:hover{background:var(--surface-2)}
+.rank .m{grid-column:1/-1;height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.rank .m i{display:block;height:100%;background:var(--q4);border-radius:3px}
+.rank .v{text-align:right;font-weight:600}
+.scale{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-top:8px}
+.scale i{display:inline-block;width:22px;height:10px}
+.map svg{overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.map path.c{stroke:var(--landline);stroke-width:.4;transition:fill .15s}
+.map path.c.has{cursor:pointer}
+.map path.c.has:hover{stroke:var(--text-primary);stroke-width:1}
+.map .arc{fill:none;stroke:var(--s2);stroke-linecap:round;opacity:.75}
+.map .ita{fill:var(--s2)}
+.map text.lbl{font-size:11px;font-weight:600;fill:var(--text-primary);paint-order:stroke;stroke:var(--surface-1);stroke-width:3px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)}
+input[type=number],select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:9px 12px;width:100%}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text-secondary)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 6px;gap:2px}
+.stack div{height:100%;min-width:2px}
+.stack-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-secondary)}
+.stack-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.costs th,.costs td{padding:6px 8px}
+.costs input{width:110px;padding:6px 8px;text-align:right}
+footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+small.muted{color:var(--text-secondary)}
+@media (max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}.balance{grid-template-columns:1fr}.balance .op{text-align:center}}
+.note-box{border:1px dashed var(--border);border-radius:12px;padding:12px 16px;color:var(--text-secondary);font-size:14px;background:var(--surface-1)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:8px}
+.out .card{padding:14px 16px}
+.hbar .lbl{fill:var(--text-primary);font-size:13px}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-secondary);margin-left:6px;vertical-align:2px}
+.ch{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.ch .card h3{display:flex;gap:8px;align-items:baseline}
+.ch .card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.ch .card li{margin:4px 0}
+.map .city{cursor:pointer}
+.map .city circle{stroke:var(--surface-1);stroke-width:2}
+.map .city.nodata circle{fill:none;stroke:var(--ref);stroke-width:1.5;stroke-dasharray:2 2}
+.map .land{fill:var(--land);stroke:var(--landline);stroke-width:.6}
+.map .nb{fill:var(--land);opacity:.45;stroke:var(--landline);stroke-width:.4}
+.map svg{max-width:460px;margin:0 auto}
+.map text.lbl{font-size:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../" title="Tutte le pagine">←<span class="brand-txt"> L'Italia in numeri</span></a>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#settore">Il settore</a>
+      <a href="#viaggio">Chi paga un viaggio</a>
+      <a href="#fondo">Il Fondo trasporti</a>
+      <a href="#sfide">Le sfide</a>
+      <a href="#metodo">Metodo e fonti</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambia tema">◐ Tema</button>
+  </div>
+</header>
+
+<main>
+<section id="sintesi">
+  <h1>Chi paga il trasporto pubblico locale</h1>
+  <p class="lead">Quando sali su un autobus paghi circa un terzo di quanto costa il tuo viaggio. Il resto lo mettono lo Stato, le Regioni e i Comuni, cioè le tasse di tutti. Come funziona, quanto vale e quali problemi deve affrontare il settore nei prossimi anni.</p>
+  <div class="note-box"><strong>Di cosa parla questa pagina.</strong> Solo del <strong>trasporto pubblico locale</strong>: autobus, tram, metropolitane e treni regionali. Non parliamo di lunga percorrenza: alta velocità e Intercity, aerei, traghetti e autobus a lunga distanza restano fuori. Come si spostano gli italiani è nella <a href="../come-si-muovono-gli-italiani/">pagina dedicata</a>.</div>
+  <div class="grid kpis" style="margin-top:16px">
+    <div class="card kpi"><div class="label">Quanto vale il settore</div><div class="value">12 mld €</div><div class="note">Ricavi annui delle aziende, tra biglietti e contributi pubblici</div></div>
+    <div class="card kpi"><div class="label">Passeggeri trasportati</div><div class="value">5 mld</div><div class="note">Viaggi all'anno su bus, tram, metro e treni regionali</div></div>
+    <div class="card kpi"><div class="label">Quota del costo pagata dai biglietti</div><div class="value">≈ 1/3</div><div class="note">La legge fissa un obiettivo minimo del 35% dal 1997</div></div>
+    <div class="card kpi"><div class="label">Fondo nazionale trasporti 2026</div><div class="value">5,3 mld €</div><div class="note">In termini reali <strong class="neg">−38%</strong> rispetto al 2009 (stima Legambiente)</div></div>
+  </div>
+</section>
+
+<section id="settore">
+  <h2>Il settore in numeri</h2>
+  <p class="sub">Il trasporto pubblico locale è un servizio che le Regioni e i Comuni affidano con contratti di servizio ad aziende pubbliche o private. L'ente paga un corrispettivo per i km di servizio; l'azienda incassa anche i biglietti.</p>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="label">Aziende</div><div class="value">oltre 800</div><div class="note">Dalle grandi municipalizzate alle piccole linee private</div></div>
+    <div class="card kpi"><div class="label">Addetti</div><div class="value">113mila</div><div class="note">Costo del lavoro: 49.400 € per dipendente nel 2024 (mediana)</div></div>
+    <div class="card kpi"><div class="label">Mezzi</div><div class="value">48mila</div><div class="note">Età media degli autobus: 9,4 anni</div></div>
+    <div class="card kpi"><div class="label">Servizio prodotto</div><div class="value">2 mld km</div><div class="note">Percorsi ogni anno dagli autobus e tram, più 224 milioni di km dei treni</div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>Chi paga i 12 miliardi</h3>
+      <p class="sub" style="font-size:14px;margin-bottom:8px">Ordine di grandezza. La parte dello Stato passa dal Fondo nazionale trasporti alle Regioni a statuto ordinario; le Regioni e i Comuni aggiungono risorse proprie.</p>
+      <div class="chart" id="chartWho"></div>
+      <div class="stack-legend" id="legWho"></div>
+    </div>
+    <div class="card">
+      <h3>Biglietti economici, rispetto all'Europa</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>Un abbonamento mensile urbano costa 39 € a Milano e 35 € a Roma. A Parigi 77 €, ad Amsterdam 107 €, a Londra 162 €.</li>
+        <li>Dal 2016 al 2025 le tariffe medie sono salite di circa il 12%, i prezzi al consumo di circa il 25%: in termini reali il biglietto costa meno di dieci anni fa.</li>
+        <li>Su oltre 297 € che una famiglia spende in media ogni mese per i trasporti, solo 20 € (il 7%) vanno ai mezzi pubblici.</li>
+        <li>Prezzi bassi aiutano chi usa i mezzi, ma significano più contributi pubblici per ogni viaggio: è una scelta politica, non un dato tecnico.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="viaggio">
+  <h2>Chi paga il tuo viaggio</h2>
+  <p class="sub">Scegli il biglietto che usi. Il calcolo divide il costo medio di un viaggio tra quello che paghi tu e quello che mette il settore pubblico. Il costo medio è una stima nazionale: in una metropoli con la metro è diverso che su una linea extraurbana poco frequentata.</p>
+  <div class="card">
+    <div class="controls">
+      <label class="ctl">Che titolo usi<select id="vTicket">
+        <option value="s">Biglietto singolo</option>
+        <option value="m">Abbonamento mensile</option>
+        <option value="a" selected>Abbonamento annuale</option>
+        <option value="g">Annuale agevolato (es. under 27)</option>
+      </select></label>
+      <label class="ctl">Prezzo pagato (€)<input type="number" id="vPrice" min="0" step="0.1"></label>
+      <label class="ctl" id="vTripsLbl">Viaggi coperti<input type="number" id="vTrips" min="1" step="1"><small class="muted" id="vTripsNote"></small></label>
+      <label class="ctl">Costo medio di un viaggio (€)<input type="number" id="vCost" min="0.1" step="0.1" value="2.3"><small class="muted">12 miliardi di costi / circa 5,2 miliardi di viaggi</small></label>
+    </div>
+    <div class="chart" id="chartTrip"></div>
+    <div class="stack-legend" id="legTrip"></div>
+    <div class="out" id="tripOut" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section id="fondo">
+  <h2>Il Fondo nazionale trasporti</h2>
+  <p class="sub">È la principale fonte pubblica: lo Stato lo ripartisce tra le Regioni a statuto ordinario, che lo usano per pagare i contratti di servizio di autobus e treni regionali. Non è indicizzato all'inflazione: in valore nominale è simile a quindici anni fa, in valore reale molto più basso.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Dotazione del Fondo, miliardi di euro</h3>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Valore nominale</span><span><i style="background:var(--s2);border-radius:50%"></i>In euro del 2009 (potere d'acquisto)</span></div>
+      <div class="chart" id="chartFNT"></div>
+    </div>
+    <div class="card">
+      <h3>Cosa succede nel 2026</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>La legge di bilancio assegna al Fondo circa 5,22 miliardi, a cui si aggiungono 80 milioni l'anno per il rinnovo del contratto nazionale degli autoferrotranvieri.</li>
+        <li>Quegli 80 milioni sono coperti in parte riducendo di 145 milioni i fondi per metro e tram. La legge di bilancio 2026 riduce anche le risorse per la metro C di Roma, la M4 di Milano e il collegamento Afragola-Napoli.</li>
+        <li>I soldi arrivano tardi: a marzo le Regioni aspettavano ancora oltre 4 miliardi del Fondo 2026 e alcune, come la Lombardia (675 milioni), hanno anticipato con risorse proprie. L'anticipo dell'80% è stato ripartito a luglio.</li>
+        <li>Il rapporto Intesa Sanpaolo-ASSTRA stima che servano 800 milioni l'anno in più per tenere il passo dei costi; Legambiente calcola almeno 3 miliardi per tornare al valore reale del 2009.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sfide">
+  <h2>Le sfide dei prossimi anni</h2>
+  <p class="sub">Quattro problemi che pesano sui conti e sulla qualità del servizio, e che chi usa i mezzi pubblici vede sotto forma di corse saltate, ritardi e aumenti di prezzo.</p>
+
+  <div class="card">
+    <h3>1. Passare agli autobus elettrici costa, e non è uno a uno</h3>
+    <div class="grid two" style="gap:24px">
+      <div>
+        <p style="margin-top:0">Le regole spingono verso gli autobus a zero emissioni: in Italia almeno il 22,5% degli autobus acquistati con gare pubbliche dal 2025 e il 32,5% dal 2030; in Europa tutti i nuovi autobus urbani dal 2035. I fondi pubblici disponibili in Italia non prevedono più l'acquisto di autobus diesel.</p>
+        <ul style="padding-left:18px">
+          <li><strong>Prezzo.</strong> Un autobus elettrico da 12 metri costa circa 500mila €, un diesel 210mila €, uno a metano 250mila €. In compenso consuma meno energia e la manutenzione costa meno: sull'intera vita il divario si riduce.</li>
+          <li><strong>Quanti ne servono.</strong> Con una carica un 12 metri fa 190-230 km con riscaldamento o aria condizionata accesi. Se una linea richiede più km al giorno, o il bus deve fermarsi a ricaricare, servono più mezzi per fare lo stesso servizio.</li>
+          <li><strong>Il rapporto 1,4.</strong> Il valore di 1,4 elettrici per ogni diesel che circola nel settore è un ordine di grandezza plausibile, ma non una costante e non abbiamo trovato una stima ufficiale italiana. Dipende dalla linea: con ricarica ai capolinea e percorsi brevi si resta vicino a 1; in cinque grandi città cinesi con ricarica in deposito l'ICCT ha misurato da 1,5 a 2.</li>
+          <li><strong>Con lo stesso budget.</strong> Uno studio ANAV sul periodo 2024-2033 stima che comprando solo elettrici si rinnoverebbe il 37% della flotta urbana, contro il 48% con una transizione graduale e il 90% comprando solo diesel.</li>
+          <li><strong>Una flotta mista è più complessa.</strong> Due tecnologie vuol dire due filiere di ricambi e manutenzione, personale da formare, depositi da adeguare con impianti di ricarica e potenza elettrica, turni pianificati in base all'autonomia, spesso due fornitori diversi (autobus e ricarica). Le aziende segnalano costi operativi più alti nella fase di passaggio, che si riassorbono solo nel medio-lungo periodo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:15px">Prova: sostituire una flotta diesel</h3>
+        <div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+          <label class="ctl">Autobus diesel da sostituire<input type="number" id="eN" min="1" step="1" value="100"></label>
+          <label class="ctl">Elettrici per ogni diesel<input type="number" id="eF" min="1" max="2.5" step="0.05" value="1.4"></label>
+          <label class="ctl">Prezzo di un elettrico (€)<input type="number" id="eP" min="0" step="10000" value="500000"></label>
+          <label class="ctl">Prezzo di un diesel (€)<input type="number" id="eD" min="0" step="10000" value="210000"></label>
+          <label class="ctl">Ricarica e depositi, per autobus (€)<input type="number" id="eI" min="0" step="10000" value="0"><small class="muted">Varia molto: aggiungi la tua stima</small></label>
+        </div>
+        <div class="chart" id="chartE"></div>
+        <div class="out" id="eOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch" style="margin-top:16px">
+    <div class="card">
+      <h3>2. Mancano gli autisti</h3>
+      <ul>
+        <li>Secondo le associazioni delle imprese nel 2026 mancano circa <strong>10mila autisti</strong> nel trasporto passeggeri (erano 8mila nella stima ANAV del 2023). In Europa oltre 100mila, e potrebbero diventare 275mila nel 2028.</li>
+        <li>Il problema riguarda l'82% delle aziende di linea, il 98% al Nord.</li>
+        <li>L'età media degli autisti di autobus è 50 anni; solo il 3% è giovane. Pesano il ricambio generazionale mancato, il costo delle patenti professionali, turni lunghi e aggressioni a bordo.</li>
+        <li>Per chi viaggia l'effetto è diretto: corse che saltano perché non c'è chi le guida, anche quando gli autobus ci sono. Alcune aziende cercano personale all'estero.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. Il gasolio non dipende solo dal petrolio</h3>
+      <p style="margin:0 0 8px">Un litro di gasolio a 2,20 € (media self service, novembre 2026) si compone così:</p>
+      <div class="stack" id="dieselStack"></div>
+      <div class="stack-legend" id="dieselLeg"></div>
+      <ul>
+        <li>Dal 2026 le accise su benzina e gasolio sono uguali, 672,90 € ogni mille litri: il gasolio ha perso il vantaggio fiscale e costa più della benzina.</li>
+        <li>La componente industriale non è solo greggio: conta il margine di raffinazione. Nel 2026 la capacità di trasformare il greggio in gasolio è scarsa e il margine sul gasolio ha superato i 100 dollari al barile ad agosto; già in primavera, a 35-46 dollari, era oltre il doppio della media. Per questo il gasolio può restare caro anche se il petrolio scende.</li>
+        <li>Per un'azienda con centinaia di autobus diesel ogni 10 centesimi al litro sono milioni di euro l'anno, e i contratti di servizio non si adeguano automaticamente.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>4. Costi che crescono più dei ricavi</h3>
+      <ul>
+        <li>Il costo del lavoro per dipendente è passato da 45.500 a 49.400 € in un anno (mediana 2023-2024), anche per il rinnovo del contratto nazionale.</li>
+        <li>Le tariffe sono cresciute meno dell'inflazione e il Fondo nazionale non è indicizzato: il divario lo coprono Regioni e Comuni, oppure si taglia il servizio.</li>
+        <li>Gli investimenti (12,6% del valore della produzione nel 2024) sono stati sostenuti dal PNRR, che finisce nel 2026. Dopo, il rinnovo della flotta va finanziato in altro modo.</li>
+        <li>La domanda non è ancora tornata ai livelli del 2019: meno passeggeri significa meno ricavi da biglietti.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Metodo, ipotesi e fonti</h2>
+  <div class="card">
+    <h3>Ipotesi</h3>
+    <ul>
+      <li>Chi paga i 12 miliardi: ripartizione indicativa. Biglietti al 35% (l'obiettivo di legge del D.Lgs. 422/1997; la media nazionale misurata dall'Osservatorio TPL era 37% nel 2015, l'Emilia-Romagna registra il 40,7% nel 2023 e i valori cambiano molto da regione a regione). Fondo nazionale circa 5,3 miliardi; il resto, Regioni, Comuni e altri contributi, è calcolato per differenza. Il valore della produzione comprende anche treni regionali e altri ricavi.</li>
+      <li>Costo medio di un viaggio: 12 miliardi di valore della produzione diviso circa 5,2 miliardi di passeggeri. Un viaggio in treno regionale costa molto più di uno in autobus urbano, quindi per un bus in città il costo reale è in genere più basso, per una linea extraurbana più alto. La quota pubblica è divisa tra Stato e Regioni/Comuni con le stesse proporzioni del grafico «Chi paga i 12 miliardi».</li>
+      <li>Viaggi coperti dagli abbonamenti: due viaggi per 22 giorni al mese per il mensile, 460 viaggi l'anno per l'annuale. Chi usa di più l'abbonamento paga meno per viaggio.</li>
+      <li>Fondo in euro del 2009: valori ricavati dalle perdite reali stimate da Legambiente (−35% nel 2024, −38% nel 2026 rispetto al 2009).</li>
+      <li>Composizione del prezzo del gasolio: prezzo medio self service di 2,202 € al litro (MIMIT, 19 novembre 2026), accisa ordinaria di 0,6729 € al litro, IVA al 22% calcolata su prezzo industriale più accisa; la componente industriale è calcolata per differenza e comprende greggio, raffinazione, logistica e margini di distribuzione.</li>
+      <li>Simulazione autobus elettrici: solo costo di acquisto dei mezzi, senza consumi, manutenzione, vita utile e contributi pubblici. Prezzi indicativi Motus-E; il costo di ricarica e adeguamento dei depositi parte da zero perché varia molto da caso a caso.</li>
+    </ul>
+    <h3>Fonti</h3>
+    <ul>
+      <li><a href="https://group.intesasanpaolo.com/content/dam/portalgroup/repository-documenti/newsroom/area-media-dsr/2026/TPL%20_ISP_ASSTRA_dic_2025.pdf" target="_blank" rel="noopener">Intesa Sanpaolo – ASSTRA, Le performance delle imprese di trasporto pubblico locale, settimo rapporto (2025)</a> e <a href="https://group.intesasanpaolo.com/it/research/area-media/macro-italia/2026/intesa-sanpaolo-trasporto-locale-energia" target="_blank" rel="noopener">aggiornamento di maggio 2026</a></li>
+      <li><a href="https://group.intesasanpaolo.com/content/dam/portalgroup/repository-documenti/newsroom/area-media-dsr/2026/Presentazione_Campanini_NME_14052026.pdf" target="_blank" rel="noopener">Intesa Sanpaolo – presentazione del rapporto, 14 maggio 2026 (tariffe e spesa delle famiglie)</a></li>
+      <li><a href="https://temi.camera.it/leg19/temi/il-trasporto-pubblico-locale.html" target="_blank" rel="noopener">Camera dei deputati – Il trasporto pubblico locale e il Fondo TPL</a></li>
+      <li><a href="https://www.ferrovie.it/portale/articoli/17413/pdf" target="_blank" rel="noopener">Legambiente – Rapporto Pendolaria 2025 (sintesi)</a></li>
+      <li><a href="https://www.greenme.it/?p=1403856" target="_blank" rel="noopener">Decreto carburanti 2026: 80 milioni per i contratti, 145 milioni in meno per metro e tram</a></li>
+      <li><a href="https://mit.gov.it/nfsmitgov/files/media/normativa/2026-07/decreto_anticipazione%2080_FNT_firma_digitale_signed_signed%20%281%29.pdf" target="_blank" rel="noopener">MIT – Decreto di anticipazione dell'80% del Fondo 2026</a></li>
+      <li><a href="https://osservatoriocpi.unicatt.it/cpi-archivio-studi-e-analisi-i-sussidi-nel-trasporto-pubblico-locale-992" target="_blank" rel="noopener">Osservatorio CPI – I sussidi nel trasporto pubblico locale</a> e <a href="https://mobilita.regione.emilia-romagna.it/pubblicazioni-report-convegni/monitoraggio/monitoraggio2024/cap6-sintesi.pdf/@@download/file" target="_blank" rel="noopener">Regione Emilia-Romagna – monitoraggio TPL 2024</a></li>
+      <li><a href="https://www.missionline.it/trasporti-pubblici-il-paradosso-dei-prezzi-cosi-muoversi-in-citta-puo-diventare-un-lusso/" target="_blank" rel="noopener">Confronto dei prezzi degli abbonamenti nelle capitali europee (2026)</a></li>
+      <li><a href="https://www.qualenergia.it/articoli/bus-elettrici-diesel-metano-trasporto-pubblico-dati-per-pubbliche-amministrazioni/" target="_blank" rel="noopener">Motus-E – Vademecum per l'elettrificazione del TPL (sintesi)</a></li>
+      <li><a href="https://theicct.org/blog/staff/fleet-wide-planning-key-to-ebus-transition-jul2020" target="_blank" rel="noopener">ICCT – Fleet-wide planning is key in the transition to electric buses</a></li>
+      <li><a href="https://anav.it/wp-content/uploads/2024/10/studioanavcoppolafabis-19102024.pdf" target="_blank" rel="noopener">ANAV – Coppola, De Fabiis, Opportunità e criticità per la transizione energetica nel TPL (2024)</a> e <a href="https://www.meteoweb.eu/2024/10/autobus-elettrici-passaggio-graduale-studio-milano/1001662214/" target="_blank" rel="noopener">sintesi dei risultati</a></li>
+      <li><a href="https://iris.uniroma1.it/retrieve/e3835324-2bdb-15e8-e053-a505fe0a3de9/Bottazzi_Analisi-dati-LCC_2020.pdf" target="_blank" rel="noopener">Bottazzi – Analisi dei costi sul ciclo di vita degli autobus (2020)</a></li>
+      <li>Autisti: <a href="https://www.pmi.it/?p=494773" target="_blank" rel="noopener">piattaforma ANITA-ANAV, maggio 2026</a>, <a href="https://www.sicurauto.it/news/attualita-e-curiosita/carenza-di-autisti-in-italia-nasce-la-piattaforma-per-trovare-lavoro/" target="_blank" rel="noopener">età media dei conducenti</a>, <a href="https://www.money.it/mancano-migliaia-di-autisti-in-italia-le-aziende-lanciano-degli-incentivi-per-trovarli-ecco-chi-assume" target="_blank" rel="noopener">quota di aziende coinvolte</a>, <a href="https://www.anav.it/wp-content/uploads/2023/11/comunicatostampa30112023.pdf" target="_blank" rel="noopener">ANAV 2023</a>, <a href="https://www.quotidiano.net/cronaca/autisti-in-italia-ne-mancano-10mila-tunisini-assunti-a-milano-q4gtddyt" target="_blank" rel="noopener">stime IRU</a></li>
+      <li>Carburanti: <a href="https://www.soldionline.it/notizie/forex-commodities/benzina-e-diesel-in-calo-cosa-dicono-i-nuovi-prezzi-medi-del-mimit" target="_blank" rel="noopener">prezzi MIMIT 19 novembre 2026</a>, <a href="https://www.alvolante.it/da_sapere/legge-e-burocrazia/accise-benzina-e-diesel-cosa-sono-quanto-pesano-sul-prezzo-416919" target="_blank" rel="noopener">accise e IVA</a>, <a href="https://www.lautomobile.aci.it/?p=48317" target="_blank" rel="noopener">ACI – perché il diesel è più caro della benzina</a>, <a href="https://www.money.it/perche-il-prezzo-del-petrolio-scende-ma-la-benzina-no" target="_blank" rel="noopener">margine di raffinazione del gasolio</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>Dati aggiornati a novembre 2026. Tutti i calcoli avvengono nel tuo browser. Le stime servono a dare un ordine di grandezza.</footer>
+</main>
+
+<script>
+/* ================= UTILITÀ ================= */
+const nf=(v,d=0)=>{try{return v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'})}catch(e){return v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})}};
+const sgn=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v));
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function niceTicks(min,max,n=5){const span=max-min||1,s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0))),e=s0/mag,step=(e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*mag;
+  const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step,t=[];for(let v=lo;v<=hi+step/2;v+=step)t.push(+v.toFixed(10));return t;}
+function tipBox(host){const t=document.createElement('div');t.className='tip';host.appendChild(t);return t;}
+function placeTip(tip,host,x,y){const r=host.getBoundingClientRect();tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let l=x+14;if(l+tw>r.width)l=Math.max(0,x-tw-14);let t=y-th/2;t=Math.max(-8,Math.min(t,r.height-th));tip.style.left=l+'px';tip.style.top=t+'px';}
+function rpath(x,y,w,h,r,up){r=Math.min(r,w/2,h);if(h<=0)return'';
+  return up?`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`
+           :`M${x},${y}V${y+h-r}Q${x},${y+h} ${x+r},${y+h}H${x+w-r}Q${x+w},${y+h} ${x+w},${y+h-r}V${y}Z`;}
+function axesY(svg,ticks,yS,m,W,fmt){ticks.forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:yS(t),y2:yS(t),style:`stroke:${t===0?'var(--axis)':'var(--grid)'}`},svg);
+  el('text',{x:m.l-8,y:yS(t)+4,'text-anchor':'end'},svg).textContent=fmt(t);});}
+function hoverX(svg,host,W,H,m,n,xf,content){
+  const tip=tipBox(host),cross=el('line',{y1:m.t,y2:H-m.b,style:'stroke:var(--axis);opacity:0;pointer-events:none'},svg);
+  const hit=el('rect',{x:m.l-10,y:0,width:W-m.l-m.r+20,height:H,fill:'transparent'},svg);
+  const show=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;let best=0,bd=1e9;for(let i=0;i<n;i++){const d=Math.abs(xf(i)-px);if(d<bd){bd=d;best=i}}
+    cross.setAttribute('x1',xf(best));cross.setAttribute('x2',xf(best));cross.style.opacity=1;tip.innerHTML=content(best);placeTip(tip,host,xf(best)*r.width/W,50);};
+  hit.addEventListener('pointermove',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>{cross.style.opacity=0;tip.style.opacity=0});
+}
+
+
+/* ================= DATI ================= */
+const TOT=12,FNT26=5.3,FARE_SHARE=.35;
+const WHO=[['Passeggeri (biglietti e abbonamenti)',TOT*FARE_SHARE,'var(--s1)'],['Stato (Fondo nazionale trasporti)',FNT26,'var(--s2)'],['Regioni, Comuni e altri contributi',TOT-TOT*FARE_SHARE-FNT26,'var(--s3)']];
+const STATE_SHARE=FNT26/(FNT26+WHO[2][1]);
+const TICKETS={s:{p:2,t:1,lbl:'Viaggi coperti',note:'Un biglietto, un viaggio. Prezzo tipico 1,50-2,30 €'},
+  m:{p:39,t:44,lbl:'Viaggi al mese',note:'Andata e ritorno per 22 giorni'},
+  a:{p:330,t:460,lbl:'Viaggi all\'anno',note:'Andata e ritorno per circa 230 giorni'},
+  g:{p:200,t:460,lbl:'Viaggi all\'anno',note:'Es. under 27 a Milano: 200 €'}};
+const FNT=[[2009,6.2,6.2],[2020,4.9,null],[2024,5.18,6.2*.65],[2025,5.35,null],[2026,5.30,6.2*.62]];
+const DIESEL=(()=>{const P=2.202,acc=.6729,net=P/1.22;return [['Componente industriale (greggio, raffinazione, logistica, margini)',net-acc,'var(--s1)'],['Accisa',acc,'var(--s2)'],['IVA 22%',P-net,'var(--s3)']];})();
+
+/* ================= CHI PAGA I 12 MILIARDI ================= */
+function hstack(host,parts,total,H,label){
+  const W=host.clientWidth||460,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':label},host);
+  const tip=tipBox(host);let acc=0;
+  parts.forEach((p,i)=>{if(p[1]<=0)return;const x0=acc/total*W+(i?1:0),x1=(acc+p[1])/total*W-(i<parts.length-1?1:0),first=i===0,last=i===parts.length-1||parts.slice(i+1).every(q=>q[1]<=0);
+    const r=6,y=0,h=H;let d=`M${x0+(first?r:0)},${y}H${x1-(last?r:0)}`+(last?`Q${x1},${y} ${x1},${y+r}V${h-r}Q${x1},${h} ${x1-r},${h}`:`V${h}`)+`H${x0+(first?r:0)}`+(first?`Q${x0},${h} ${x0},${h-r}V${r}Q${x0},${y} ${x0+r},${y}`:`V${y}`)+'Z';
+    const pth=el('path',{d,style:`fill:${p[2]}`},svg);
+    if(x1-x0>64)el('text',{x:(x0+x1)/2,y:H/2+5,'text-anchor':'middle',style:'fill:#fff;font-weight:700;font-size:14px;pointer-events:none'},svg).textContent=p[3]||'';
+    const show=e=>{tip.innerHTML=`<b>${p[0]}</b><div class="row"><span>Valore</span><strong>${p[4]}</strong></div>`;const rc=host.getBoundingClientRect();placeTip(tip,host,e.clientX-rc.left,H/2);};
+    pth.addEventListener('pointermove',show);pth.addEventListener('pointerdown',show);pth.addEventListener('pointerleave',()=>tip.style.opacity=0);
+    acc+=p[1];});
+}
+function renderWho(){
+  const host=document.getElementById('chartWho');host.innerHTML='';
+  hstack(host,WHO.map(w=>[w[0],w[1],w[2],nf(w[1]/TOT*100)+'%',`${nf(w[1],1)} mld € (${nf(w[1]/TOT*100)}%)`]),TOT,46,'Chi paga il trasporto pubblico locale');
+  document.getElementById('legWho').innerHTML=WHO.map(w=>`<span><i style="background:${w[2]}"></i>${w[0]}: <strong style="color:var(--text-primary)">${nf(w[1],1)} mld</strong></span>`).join('');
+}
+
+/* ================= CHI PAGA UN VIAGGIO ================= */
+function initTrip(){
+  const sel=document.getElementById('vTicket');
+  const load=()=>{const t=TICKETS[sel.value];document.getElementById('vPrice').value=t.p;document.getElementById('vTrips').value=t.t;
+    document.getElementById('vTripsLbl').firstChild.textContent=t.lbl;document.getElementById('vTripsNote').textContent=t.note;
+    document.getElementById('vTripsLbl').style.display=sel.value==='s'?'none':'';renderTrip();};
+  sel.addEventListener('change',load);['vPrice','vTrips','vCost'].forEach(id=>document.getElementById(id).addEventListener('input',renderTrip));load();
+}
+function renderTrip(){
+  const v=id=>Math.max(0,+document.getElementById(id).value||0),sel=document.getElementById('vTicket').value;
+  const trips=sel==='s'?1:Math.max(1,v('vTrips')),you=v('vPrice')/trips,cost=Math.max(.01,v('vCost'));
+  const yours=Math.min(you,cost),pub=Math.max(0,cost-you),st=pub*STATE_SHARE,reg=pub-st;
+  const parts=[['Tu',yours,'var(--s1)'],['Stato',st,'var(--s2)'],['Regione e Comune',reg,'var(--s3)']];
+  const host=document.getElementById('chartTrip');host.innerHTML='';
+  hstack(host,parts.map(p=>[p[0],p[1],p[2],nf(p[1],2)+' €',`${nf(p[1],2)} € (${nf(p[1]/cost*100)}%)`]),cost,52,'Chi paga un viaggio');
+  document.getElementById('legTrip').innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}: <strong style="color:var(--text-primary)">${nf(p[1],2)} €</strong> (${nf(p[1]/cost*100)}%)</span>`).join('');
+  const per={s:1,m:trips,a:trips,g:trips}[sel],period=sel==='m'?'al mese':sel==='s'?'per questo viaggio':'all\'anno';
+  document.getElementById('tripOut').innerHTML=
+    `<div class="card kpi"><div class="label">Paghi per ogni viaggio</div><div class="value">${nf(you,2)} €</div><div class="note">Su un costo medio stimato di ${nf(cost,2)} €</div></div>`+
+    `<div class="card kpi"><div class="label">La tua quota del costo</div><div class="value">${nf(Math.min(100,you/cost*100))}%</div><div class="note">Il resto è pagato con le tasse di tutti</div></div>`+
+    `<div class="card kpi"><div class="label">Contributo pubblico ${period}</div><div class="value">${nf(pub*per,sel==='s'?2:0)} €</div><div class="note">${you>=cost?'Il prezzo copre il costo medio stimato':'Di cui lo Stato circa '+nf(st*per,sel==='s'?2:0)+' €'}</div></div>`;
+}
+
+/* ================= FONDO ================= */
+function renderFNT(){
+  const host=document.getElementById('chartFNT');host.innerHTML='';
+  const W=host.clientWidth||460,H=280,m={l:36,r:8,t:24,b:28},n=FNT.length;
+  const bw=(W-m.l-m.r)/n,w=Math.min(48,bw*.55),yS=v=>m.t+(1-v/7)*(H-m.t-m.b),cx=i=>m.l+bw*i+bw/2;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Fondo nazionale trasporti nominale e reale'},host);
+  axesY(svg,[0,1,2,3,4,5,6,7],yS,m,W,t=>t);
+  const tip=tipBox(host);
+  FNT.forEach(([y,nom,real],i)=>{const x=cx(i)-w/2;
+    el('path',{d:rpath(x,yS(nom),w,yS(0)-yS(nom),4,true),style:'fill:var(--s1)'},svg);
+    el('text',{x:cx(i),y:yS(nom)-8,'text-anchor':'middle',style:'fill:var(--text-primary);font-weight:600'},svg).textContent=nf(nom,1);
+    el('text',{x:cx(i),y:H-8,'text-anchor':'middle'},svg).textContent=y;
+    if(real!=null&&y!==2009){el('circle',{cx:cx(i),cy:yS(real),r:6,style:'fill:var(--s2);stroke:var(--surface-1);stroke-width:2'},svg);
+      el('text',{x:cx(i)+w/2+4,y:yS(real)+4,style:'fill:var(--text-primary);font-weight:600;paint-order:stroke;stroke:var(--surface-1);stroke-width:3px'},svg).textContent=nf(real,1);}
+    const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:H-m.t-m.b,fill:'transparent'},svg);
+    const show=()=>{tip.innerHTML=`<b>${y}</b><div class="row"><span><span class="sw" style="background:var(--s1)"></span>Nominale</span><strong>${nf(nom,2)} mld €</strong></div>`+
+      (real!=null?`<div class="row"><span><span class="sw" style="background:var(--s2)"></span>In euro del 2009</span><strong>${nf(real,1)} mld €</strong></div>`:'');
+      const r=host.getBoundingClientRect();placeTip(tip,host,cx(i)*r.width/W,yS(nom)*r.width/W);};
+    hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);});
+}
+
+/* ================= BUS ELETTRICI ================= */
+function renderE(){
+  const v=id=>Math.max(0,+document.getElementById(id).value||0);
+  const N=Math.max(1,Math.round(v('eN'))),F=Math.max(1,v('eF')),P=v('eP'),D=v('eD'),I=v('eI');
+  const nE=N*F,cD=N*D,cE=nE*(P+I),same=cE>0?Math.min(1,cD/cE):1;
+  const host=document.getElementById('chartE');host.innerHTML='';
+  const W=host.clientWidth||420,bh=28,gap=W<520?32:12,m={l:W<520?0:90,r:84,t:W<520?18:4,b:4},H=m.t+m.b+2*bh+gap;
+  const max=Math.max(cD,cE,1),xS=x=>m.l+x/max*(W-m.l-m.r);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Costo flotta diesel contro elettrica'},host);
+  [['Diesel',cD,'var(--ref)',N],['Elettrica',cE,'var(--s1)',nE]].forEach(([t,c,col,n],i)=>{const y=m.t+i*(bh+gap),x1=xS(c);
+    el('text',{x:W<520?0:m.l-10,y:W<520?y-6:y+bh/2+4,'text-anchor':W<520?'start':'end',style:'fill:var(--text-primary);font-size:13px;font-weight:600'},svg).textContent=t+(W<520?` (${nf(n)} bus)`:'');
+    if(c>0)el('path',{d:`M${m.l},${y}H${x1-4}Q${x1},${y} ${x1},${y+4}V${y+bh-4}Q${x1},${y+bh} ${x1-4},${y+bh}H${m.l}Z`,style:`fill:${col}`},svg);
+    el('text',{x:x1+6,y:y+bh/2+5,style:'fill:var(--text-primary);font-weight:700'},svg).textContent=nf(c/1e6,1)+' mln €';});
+  document.getElementById('eOut').innerHTML=
+    `<div class="card kpi"><div class="label">Autobus elettrici necessari</div><div class="value">${nf(nE)}</div><div class="note">${nf(nE-N)} in più da parcheggiare e ricaricare in deposito</div></div>`+
+    `<div class="card kpi"><div class="label">Costo rispetto al diesel</div><div class="value">${cD>0?nf(cE/cD,1)+'×':'–'}</div><div class="note">Solo acquisto${I>0?' e ricarica':''}, ${nf((cE-cD)/1e6,1)} mln € in più</div></div>`+
+    `<div class="card kpi"><div class="label">Con il budget del diesel</div><div class="value">${nf(same*100)}%</div><div class="note">Della flotta che riusciresti a sostituire con elettrici</div></div>`;
+}
+function initE(){['eN','eF','eP','eD','eI'].forEach(id=>document.getElementById(id).addEventListener('input',renderE));}
+
+/* ================= GASOLIO ================= */
+function renderDiesel(){
+  document.getElementById('dieselStack').innerHTML=DIESEL.map(d=>`<div style="flex:${d[1]};background:${d[2]}" title="${d[0]}: ${nf(d[1],2)} €"></div>`).join('');
+  document.getElementById('dieselLeg').innerHTML=DIESEL.map(d=>`<span><i style="background:${d[2]}"></i>${d[0]}: <strong style="color:var(--text-primary)">${nf(d[1],2)} €</strong></span>`).join('');
+}
+
+/* ================= AVVIO ================= */
+function renderAllCharts(){renderWho();renderTrip();renderFNT();renderE();}
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+let rt,lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rt);rt=setTimeout(renderAllCharts,120)});
+const links=[...document.querySelectorAll('nav.menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+renderDiesel();initTrip();initE();renderAllCharts();
+</script>
+</body>
+</html>
