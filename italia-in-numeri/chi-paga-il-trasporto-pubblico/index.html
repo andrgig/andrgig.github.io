@@ -248,7 +248,7 @@ small.muted{color:var(--text-secondary)}
       <div>
         <p style="margin-top:0">Le regole spingono verso gli autobus a zero emissioni: in Italia almeno il 22,5% degli autobus acquistati con gare pubbliche dal 2025 e il 32,5% dal 2030; in Europa tutti i nuovi autobus urbani dal 2035. I fondi pubblici disponibili in Italia non prevedono più l'acquisto di autobus diesel.</p>
         <ul style="padding-left:18px">
-          <li><strong>Prezzo.</strong> Un autobus elettrico da 12 metri costa circa 500mila €, un diesel 210mila €, uno a metano 250mila €. In compenso consuma meno energia e la manutenzione costa meno: sull'intera vita il divario si riduce.</li>
+          <li><strong>Prezzo.</strong> Un autobus elettrico da 12 metri costa circa 1,8-2,4 volte un diesel. In Germania nel 2025 la media è stata di 580mila € contro 310mila € per un diesel; nelle gare italiane del 2023 le basi d'asta per un 12 metri elettrico extraurbano erano di 540-570mila €; Motus-E nel 2022 indicava 500mila € contro 210mila € per un diesel e 250mila € per uno a metano. Il prezzo cambia molto con la batteria, l'allestimento, il fornitore e i servizi inclusi (manutenzione, ricarica). In compenso l'elettrico consuma meno energia e la manutenzione costa meno: sull'intera vita il divario si riduce.</li>
           <li><strong>Quanti ne servono.</strong> Con una carica un 12 metri fa 190-230 km con riscaldamento o aria condizionata accesi. Se una linea richiede più km al giorno, o il bus deve fermarsi a ricaricare, servono più mezzi per fare lo stesso servizio.</li>
           <li><strong>Il rapporto 1,4.</strong> Il valore di 1,4 elettrici per ogni diesel che circola nel settore è un ordine di grandezza plausibile, ma non una costante e non abbiamo trovato una stima ufficiale italiana. Dipende dalla linea: con ricarica ai capolinea e percorsi brevi si resta vicino a 1; in cinque grandi città cinesi con ricarica in deposito l'ICCT ha misurato da 1,5 a 2.</li>
           <li><strong>Con lo stesso budget.</strong> Uno studio ANAV sul periodo 2024-2033 stima che comprando solo elettrici si rinnoverebbe il 37% della flotta urbana, contro il 48% con una transizione graduale e il 90% comprando solo diesel.</li>
@@ -260,8 +260,8 @@ small.muted{color:var(--text-secondary)}
         <div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
           <label class="ctl">Autobus diesel da sostituire<input type="number" id="eN" min="1" step="1" value="100"></label>
           <label class="ctl">Elettrici per ogni diesel<input type="number" id="eF" min="1" max="2.5" step="0.05" value="1.4"></label>
-          <label class="ctl">Prezzo di un elettrico (€)<input type="number" id="eP" min="0" step="10000" value="500000"></label>
-          <label class="ctl">Prezzo di un diesel (€)<input type="number" id="eD" min="0" step="10000" value="210000"></label>
+          <label class="ctl">Prezzo di un elettrico (€)<input type="number" id="eP" min="0" step="10000" value="550000"></label>
+          <label class="ctl">Prezzo di un diesel (€)<input type="number" id="eD" min="0" step="10000" value="300000"></label>
           <label class="ctl">Ricarica e depositi, per autobus (€)<input type="number" id="eI" min="0" step="10000" value="0"><small class="muted">Varia molto: aggiungi la tua stima</small></label>
         </div>
         <div class="chart" id="chartE"></div>
@@ -314,7 +314,7 @@ small.muted{color:var(--text-secondary)}
       <li>Fondo in euro del 2009: valori ricavati dalle perdite reali stimate da Legambiente (−35% nel 2024, −38% nel 2026 rispetto al 2009).</li>
       <li>Composizione del prezzo del gasolio: prezzo medio self service di 2,202 € al litro (MIMIT, 19 novembre 2026), accisa ordinaria di 0,6729 € al litro, IVA al 22% calcolata su prezzo industriale più accisa; la componente industriale è calcolata per differenza e comprende greggio, raffinazione, logistica e margini di distribuzione.</li>
       <li>Contratti net cost e gross cost: la differenza sta in chi incassa i ricavi da traffico e quindi su chi ricade il rischio commerciale. L'Autorità di regolazione dei trasporti chiede di indicare nei contratti e nei bandi quale delle due modalità si applica. Le cifre di questa pagina sommano biglietti e contributi pubblici a prescindere da chi incassa.</li>
-      <li>Simulazione autobus elettrici: solo costo di acquisto dei mezzi, senza consumi, manutenzione, vita utile e contributi pubblici. Prezzi indicativi Motus-E; il costo di ricarica e adeguamento dei depositi parte da zero perché varia molto da caso a caso.</li>
+      <li>Simulazione autobus elettrici: solo costo di acquisto dei mezzi, senza consumi, manutenzione, vita utile e contributi pubblici. Valori di partenza: 550mila € per l'elettrico e 300mila € per il diesel, a metà tra le gare italiane, la media tedesca 2025 e le stime Motus-E; il costo di ricarica e adeguamento dei depositi parte da zero perché varia molto da caso a caso.</li>
     </ul>
     <h3>Fonti</h3>
     <ul>
@@ -328,6 +328,7 @@ small.muted{color:var(--text-secondary)}
       <li><a href="https://osservatoriocpi.unicatt.it/cpi-archivio-studi-e-analisi-i-sussidi-nel-trasporto-pubblico-locale-992" target="_blank" rel="noopener">Osservatorio CPI – I sussidi nel trasporto pubblico locale</a> e <a href="https://mobilita.regione.emilia-romagna.it/pubblicazioni-report-convegni/monitoraggio/monitoraggio2024/cap6-sintesi.pdf/@@download/file" target="_blank" rel="noopener">Regione Emilia-Romagna – monitoraggio TPL 2024</a></li>
       <li><a href="https://www.missionline.it/trasporti-pubblici-il-paradosso-dei-prezzi-cosi-muoversi-in-citta-puo-diventare-un-lusso/" target="_blank" rel="noopener">Confronto dei prezzi degli abbonamenti nelle capitali europee (2026)</a></li>
       <li><a href="https://www.qualenergia.it/articoli/bus-elettrici-diesel-metano-trasporto-pubblico-dati-per-pubbliche-amministrazioni/" target="_blank" rel="noopener">Motus-E – Vademecum per l'elettrificazione del TPL (sintesi)</a></li>
+      <li><a href="https://www.cleanenergywire.org/news/almost-half-new-city-buses-germany-were-electric-2025-report" target="_blank" rel="noopener">Clean Energy Wire – prezzi medi degli autobus elettrici e diesel in Germania, 2025</a> e <a href="https://ted.europa.eu/en/notice/033260-2023/pdf" target="_blank" rel="noopener">basi d'asta di una gara italiana per autobus elettrici extraurbani (2023)</a></li>
       <li><a href="https://theicct.org/blog/staff/fleet-wide-planning-key-to-ebus-transition-jul2020" target="_blank" rel="noopener">ICCT – Fleet-wide planning is key in the transition to electric buses</a></li>
       <li><a href="https://anav.it/wp-content/uploads/2024/10/studioanavcoppolafabis-19102024.pdf" target="_blank" rel="noopener">ANAV – Coppola, De Fabiis, Opportunità e criticità per la transizione energetica nel TPL (2024)</a> e <a href="https://www.meteoweb.eu/2024/10/autobus-elettrici-passaggio-graduale-studio-milano/1001662214/" target="_blank" rel="noopener">sintesi dei risultati</a></li>
       <li><a href="https://iris.uniroma1.it/retrieve/e3835324-2bdb-15e8-e053-a505fe0a3de9/Bottazzi_Analisi-dati-LCC_2020.pdf" target="_blank" rel="noopener">Bottazzi – Analisi dei costi sul ciclo di vita degli autobus (2020)</a></li>
