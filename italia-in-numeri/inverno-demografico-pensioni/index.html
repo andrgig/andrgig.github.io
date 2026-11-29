@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverno demografico e pensioni: cosa dicono i numeri – L'Italia in numeri</title>
+<meta name="description" content="Nascite, decessi e migrazioni in Italia, previsioni ISTAT fino al 2080, rapporto tra chi lavora e chi no, sostenibilità della spesa INPS e quanto rende un euro di contributi per generazione.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececea; --axis:#9a9a9a;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --ref:#8a8a8a;
+  --accent:#257de0; --good:#006c10; --bad:#c0302f; --land:#e4e4e0; --landline:#ffffff;
+  --q1:#cce3fd; --q2:#9dc8f7; --q3:#6aabf1; --q4:#338ced; --q5:#2370cd; --q6:#0f4a96;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --ref:#8c8c8c;
+    --accent:#338ced; --good:#3fc256; --bad:#eb6263; --land:#2a2a2a; --landline:#191919;
+    --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --ref:#8c8c8c;
+  --accent:#338ced; --good:#3fc256; --bad:#eb6263; --land:#2a2a2a; --landline:#191919;
+  --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7; --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{flex:none;color:var(--text-secondary);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.menu a:hover,nav.menu a.active{color:var(--text-primary);background:var(--surface-2)}
+button.theme{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+section{margin:0 0 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--text-secondary);font-size:18px;max-width:760px;margin:0 0 24px}
+.sub{color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi .label{color:var(--text-secondary);font-size:13px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
+.kpi .note{color:var(--text-secondary);font-size:13px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--text-secondary);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.legend i.line{width:18px;height:0;border-top:2px solid var(--text-primary);border-radius:0}
+.legend i.hatch{background:repeating-linear-gradient(45deg,var(--c) 0 2px,transparent 2px 4px);border:1px solid var(--c)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:180px;opacity:0;transition:opacity .1s;z-index:5;white-space:nowrap}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--surface-1);color:var(--text-secondary);padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--text-primary);font-weight:600}
+.bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.balance{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.balance .side{border-radius:12px;padding:16px;background:var(--surface-2)}
+.balance .op{align-self:center;font-size:28px;color:var(--text-secondary)}
+.balance .big{font-size:30px;font-weight:700;line-height:1.15}
+.balance small{color:var(--text-secondary)}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+.rank{display:grid;gap:6px}
+.rank .r{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:2px 8px;font-size:14px;align-items:center;padding:4px 6px;border-radius:6px}
+.rank .r:hover{background:var(--surface-2)}
+.rank .m{grid-column:1/-1;height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.rank .m i{display:block;height:100%;background:var(--q4);border-radius:3px}
+.rank .v{text-align:right;font-weight:600}
+.scale{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-top:8px}
+.scale i{display:inline-block;width:22px;height:10px}
+.map svg{overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.map path.c{stroke:var(--landline);stroke-width:.4;transition:fill .15s}
+.map path.c.has{cursor:pointer}
+.map path.c.has:hover{stroke:var(--text-primary);stroke-width:1}
+.map .arc{fill:none;stroke:var(--s2);stroke-linecap:round;opacity:.75}
+.map .ita{fill:var(--s2)}
+.map text.lbl{font-size:11px;font-weight:600;fill:var(--text-primary);paint-order:stroke;stroke:var(--surface-1);stroke-width:3px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)}
+input[type=number],select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:9px 12px;width:100%}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text-secondary)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 6px;gap:2px}
+.stack div{height:100%;min-width:2px}
+.stack-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-secondary)}
+.stack-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.costs th,.costs td{padding:6px 8px}
+.costs input{width:110px;padding:6px 8px;text-align:right}
+footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+small.muted{color:var(--text-secondary)}
+@media (max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}.balance{grid-template-columns:1fr}.balance .op{text-align:center}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../" title="Tutte le pagine">←<span class="brand-txt"> L'Italia in numeri</span></a>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#dinamica">Nascite e decessi</a>
+      <a href="#futuro">Il futuro</a>
+      <a href="#struttura">Chi lavora</a>
+      <a href="#conti">Conti INPS</a>
+      <a href="#rendimento">Quanto rende</a>
+      <a href="#metodo">Metodo e fonti</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambia tema">◐ Tema</button>
+  </div>
+</header>
+
+<main>
+<section id="sintesi">
+  <h1>Inverno demografico e pensioni: cosa dicono i numeri</h1>
+  <p class="lead">In Italia nascono sempre meno bambini, si vive più a lungo e la popolazione resta stabile solo grazie a chi arriva dall'estero. Cosa significa per il rapporto tra chi lavora e chi no, per i conti dell'INPS e per quanto rende, generazione per generazione, un euro di contributi.</p>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="label">Nascite nel 2025</div><div class="value">355mila</div><div class="note">−38% rispetto alle 577mila del 2008. Figli per donna: 1,14</div></div>
+    <div class="card kpi"><div class="label">Decessi nel 2025</div><div class="value">652mila</div><div class="note">Saldo naturale: <strong class="neg">−296mila</strong></div></div>
+    <div class="card kpi"><div class="label">Saldo migratorio con l'estero, 2025</div><div class="value pos">+296mila</div><div class="note">Compensa quasi del tutto il saldo naturale</div></div>
+    <div class="card kpi"><div class="label">Persone con 65 anni e più</div><div class="value">25,1%</div><div class="note">Al 1° gennaio 2026 (24,7% un anno prima). Erano il 18,4% nel 2001</div></div>
+  </div>
+</section>
+
+<section id="dinamica">
+  <h2>Nascite, decessi e chi compensa</h2>
+  <p class="sub">L'ultima volta che nascite e decessi si sono pareggiati è stato nel 2006. Da allora muoiono ogni anno più persone di quante ne nascano, e il divario si allarga. A tenere stabile la popolazione è il saldo migratorio con l'estero.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Nascite e decessi</h3>
+      <p class="sub" style="font-size:14px;margin-bottom:8px">Migliaia, 2011-2025. L'area tra le due linee è il saldo naturale.</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Nascite</span><span><i style="background:var(--s2)"></i>Decessi</span></div>
+      <div class="chart" id="chartBD"></div>
+    </div>
+    <div class="card">
+      <h3>Saldo naturale contro saldo migratorio</h3>
+      <p class="sub" style="font-size:14px;margin-bottom:8px">Migliaia, 2015-2025. La linea è la somma dei due.</p>
+      <div class="legend"><span><i style="background:var(--s2)"></i>Saldo naturale</span><span><i style="background:var(--s3)"></i>Saldo migratorio estero</span><span><i class="line"></i>Somma</span></div>
+      <div class="chart" id="chartNM"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Il 2025 diviso per cittadinanza</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>Saldo naturale</th><th>Saldo migratorio con l'estero</th><th>Totale</th></tr></thead>
+      <tbody>
+        <tr><td>Cittadini italiani</td><td class="neg">−333mila</td><td class="neg">−53mila</td><td class="neg"><strong>−386mila</strong></td></tr>
+        <tr><td>Cittadini stranieri</td><td class="pos">+36mila</td><td class="pos">+348mila</td><td class="pos"><strong>+384mila</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:14px;margin:10px 0 0">Un nato su otto ha cittadinanza straniera. Molti stranieri residenti diventano poi italiani, e da quel momento vengono contati tra gli italiani: per questo i due gruppi non vanno letti come compartimenti stagni.</p>
+  </div>
+</section>
+
+<section id="futuro">
+  <h2>Il futuro: le previsioni ISTAT</h2>
+  <p class="sub">Scenario mediano delle previsioni ISTAT con base 1° gennaio 2025. L'area colorata indica l'intervallo in cui la popolazione dovrebbe cadere con il 90% di probabilità: più ci si allontana, più l'incertezza cresce.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Popolazione residente</h3>
+      <div class="chart" id="chartPop"></div>
+    </div>
+    <div class="card">
+      <h3>I flussi che la determinano</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Migliaia l'anno</th><th>2025</th><th>2030</th><th>2050</th><th>2080</th></tr></thead>
+        <tbody>
+          <tr><td>Nascite</td><td>355</td><td>355</td><td>335</td><td>281</td></tr>
+          <tr><td>Decessi</td><td>652</td><td>708</td><td colspan="2" style="text-align:center"><small class="muted">picco di 869 nel 2058</small></td></tr>
+          <tr><td>Saldo naturale</td><td class="neg">−296</td><td class="neg">−353</td><td colspan="2" style="text-align:center"><small class="muted">minimo di circa −570 nel 2059</small></td></tr>
+          <tr><td>Saldo migratorio estero</td><td class="pos">+296</td><td class="pos">+247</td><td class="pos">+204</td><td class="pos">+221</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:14px;margin:12px 0 0">Le previsioni includono già oltre 200mila arrivi netti dall'estero ogni anno. Non bastano a compensare il saldo naturale, che peggiora perché le generazioni del baby boom invecchiano e le donne in età fertile sono sempre meno: chi oggi ha 30-40 anni è nato quando la fecondità era già scesa sotto 1,5 figli per donna.</p>
+    </div>
+  </div>
+</section>
+
+<section id="struttura">
+  <h2>Chi lavora e chi no</h2>
+  <p class="sub">Il modo più semplice per misurare il peso sulle spalle di chi è in età da lavoro: quante persone sotto i 15 anni e sopra i 64 ci sono ogni 100 persone tra 15 e 64 anni (indice di dipendenza strutturale).</p>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--q2)"></i>Under 15</span><span><i style="background:var(--s1)"></i>65 anni e più</span><span><i style="background:var(--ref);opacity:.55"></i>Solo totale disponibile</span><span><i style="background:transparent;border:1px dashed var(--text-secondary)"></i>Previsione ISTAT</span></div>
+    <div class="chart" id="chartDep"></div>
+    <p style="font-size:14px;margin:8px 0 0">Negli anni '60 e '70 il peso veniva soprattutto dai giovani; oggi e domani quasi tutto dagli anziani. Nel 2050, secondo l'ISTAT, ci saranno circa 81 persone fuori dall'età lavorativa ogni 100 in età lavorativa, di cui 62 anziani.</p>
+  </div>
+  <div class="grid kpis" style="margin-top:16px">
+    <div class="card kpi"><div class="label">Occupati per ogni pensionato</div><div class="value">1,47</div><div class="note">Nel 2024: circa 24 milioni di occupati e 16,3 milioni di pensionati, il valore migliore da quando Itinerari Previdenziali lo misura</div></div>
+    <div class="card kpi"><div class="label">Pensioni ogni 100 occupati</div><div class="value">96</div><div class="note">Nel 2025: 23,2 milioni di assegni, perché molti pensionati ne ricevono più di uno</div></div>
+    <div class="card kpi"><div class="label">Forze di lavoro 15-64 anni</div><div class="value">24,8 → 21,4 mln</div><div class="note">Dal 2025 al 2050, anche se il tasso di attività sale dal 66,7% al 71%</div></div>
+  </div>
+</section>
+
+<section id="conti">
+  <h2>Perché i conti INPS reggono, e fino a quando</h2>
+  <p class="sub">Spesa pubblica per pensioni in percentuale del PIL, secondo la Ragioneria Generale dello Stato (rapporto di luglio 2026, scenario nazionale base, a legislazione vigente).</p>
+  <div class="card">
+    <div class="chart" id="chartSpesa"></div>
+    <p style="font-size:14px;margin:8px 0 0">La spesa sale dal 15,2% del PIL nel 2025 al picco del <strong>17,1% nel 2041</strong>, la cosiddetta "gobba": vanno in pensione le generazioni del baby boom e il numero di pensioni cresce più degli occupati. Poi scende al 14% nel 2070.</p>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>Cosa tiene in equilibrio il sistema</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li><strong>L'età di pensione segue la speranza di vita.</strong> La pensione di vecchiaia passa da 67 anni a 67 anni e 1 mese nel 2027 e a 67 anni e 3 mesi nel 2028.</li>
+        <li><strong>Il calcolo contributivo.</strong> Chi va in pensione riceve in proporzione a quanto ha versato. Il tasso di sostituzione lordo di un dipendente privato (prima pensione su ultimo stipendio) scende dal 73,6% del 2010 al 58,4% previsto nel 2070.</li>
+        <li><strong>Più persone al lavoro.</strong> Il tasso di occupazione 15-64 anni è salito dal 56,3% del 2010 al 62,2% del 2024; la Ragioneria ipotizza il 67,9% nel 2050.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>I rischi</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li><strong>Una crescita bassa.</strong> La Ragioneria ipotizza un PIL reale in crescita dello 0,5% l'anno in media tra il 2026 e il 2070. Basta poco per cambiare il quadro: +0,25 punti di produttività l'anno valgono circa mezzo punto di PIL di spesa in meno a fine periodo.</li>
+        <li><strong>Le deroghe.</strong> Bloccare l'adeguamento dell'età alla speranza di vita o allargare le uscite anticipate aumenta la spesa proprio negli anni della gobba.</li>
+        <li><strong>Pensioni più basse per i giovani.</strong> Il contributivo tiene i conti, ma con carriere discontinue e stipendi bassi il rischio si sposta sull'adeguatezza degli assegni futuri.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rendimento">
+  <h2>Quanto rende un euro di contributi, generazione per generazione</h2>
+  <p class="sub">Il sistema italiano è "a ripartizione": i contributi di oggi pagano le pensioni di oggi. Ma possiamo chiederci, per un lavoratore tipo, quanto riceverà di pensione per ogni euro versato (lui e il datore di lavoro), a prezzi costanti. Quattro casi di dipendente privato con carriera continua.</p>
+  <div class="grid kpis" id="cohortCards"></div>
+  <div class="card" style="margin-top:16px">
+    <div class="legend"><span><i style="background:var(--s1)"></i>Euro di pensione ricevuti per ogni euro versato</span></div>
+    <div class="chart" id="chartRet"></div>
+    <div class="callout" style="margin-top:12px"><strong>Un controllo indipendente.</strong> Nel 2015 l'INPS calcolò che ricalcolando con il metodo contributivo tutte le pensioni allora in pagamento, l'importo complessivo si sarebbe ridotto in media del 23,4%: la stessa direzione dei nostri casi.</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Prova tu: cambia le ipotesi</h3>
+    <div class="controls">
+      <label class="ctl">Caso di partenza
+        <select id="labPreset"></select>
+      </label>
+      <label class="ctl">Anno di inizio del lavoro
+        <input type="number" id="labStart" min="1945" max="2030" step="1">
+      </label>
+      <label class="ctl">Anni di contributi
+        <input type="number" id="labN" min="15" max="46" step="1">
+      </label>
+      <label class="ctl">Crescita reale dello stipendio (% l'anno)
+        <input type="number" id="labG" min="-1" max="5" step="0.1">
+      </label>
+      <label class="ctl">Rivalutazione reale del montante (% l'anno)
+        <input type="number" id="labR" min="-1" max="4" step="0.1">
+        <small class="muted">Nel contributivo segue la crescita del PIL</small>
+      </label>
+      <label class="ctl">Coefficiente di trasformazione (%)
+        <input type="number" id="labK" min="3" max="8" step="0.01">
+        <small class="muted">5,608% a 67 anni nel 2026</small>
+      </label>
+      <label class="ctl">Anni di pensione
+        <input type="number" id="labD" min="5" max="35" step="0.5">
+      </label>
+    </div>
+    <div class="grid kpis" id="labOut"></div>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Metodo, ipotesi e fonti</h2>
+  <div class="card">
+    <h3>Demografia</h3>
+    <ul>
+      <li>Nascite, decessi e saldi: ISTAT, bilanci demografici e indicatori demografici. Decessi 2011-2013 ricavati da nascite e saldo naturale ISTAT; il 2020 usa il dato provvisorio. Saldo migratorio con l'estero (iscrizioni meno cancellazioni) dal 2015, serie omogenea ISTAT.</li>
+      <li>Indice di dipendenza: ISTAT (1961-2016 dai censimenti e dagli indicatori, 2025-2080 dalle previsioni, scenario mediano). La ripartizione tra giovani e anziani è calcolata dalle quote per età pubblicate dall'ISTAT; il 2080 riporta solo il totale.</li>
+    </ul>
+    <h3>Quanto rende un euro versato</h3>
+    <ul>
+      <li>Lavoratore dipendente privato, carriera continua, stipendio che cresce ogni anno in termini reali del tasso indicato. Contano i contributi totali (lavoratore e datore), con le aliquote storiche del Fondo pensioni lavoratori dipendenti: 13,3% nel 1952, 20,6% nel 1970, 23,9% nel 1980, 25,9% nel 1990, 27,1% nel 1995, 32,7% dal 1996, 33% dal 2007 (valori intermedi interpolati).</li>
+      <li>Retributivo: 2% dello stipendio medio finale per ogni anno di contributi, fino all'80% (media degli ultimi 5 anni per il retributivo puro, degli ultimi 10 per la quota retributiva dei misti). Chi a fine 1995 aveva almeno 18 anni di contributi resta nel retributivo fino al 2011; gli altri passano al contributivo dal 1996.</li>
+      <li>Contributivo: i contributi si rivalutano ogni anno del tasso indicato e alla pensione si moltiplicano per il coefficiente di trasformazione.</li>
+      <li>La pensione è rivalutata solo con l'inflazione, quindi costante in termini reali. Il rendimento interno è il tasso reale che rende uguali i contributi versati e le pensioni ricevute.</li>
+      <li>Le ipotesi su stipendi, crescita e durata della pensione sono nostre, scelte per essere plausibili e sono tutte modificabili. Il modello non considera reversibilità, integrazioni al minimo, tasse e periodi senza contributi.</li>
+    </ul>
+    <h3>Fonti</h3>
+    <ul>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/03/Report_Indicatori-demografici_Anno-2025.pdf" target="_blank" rel="noopener">ISTAT – Indicatori demografici, anno 2025</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/08/Previsioni-popolazione-residente-famiglie-forze-lavoro.pdf" target="_blank" rel="noopener">ISTAT – Previsioni della popolazione residente, delle famiglie e delle forze di lavoro, base 1/1/2025</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/08/Statistica-report_Migrazioni-interne-e-internazionali-della-popolazione-residente_ANNI-2024-2025.pdf" target="_blank" rel="noopener">ISTAT – Migrazioni interne e internazionali, anni 2024-2025</a></li>
+      <li><a href="https://www.istat.it/it/files/2019/12/C03.pdf" target="_blank" rel="noopener">ISTAT – Annuario statistico, capitolo Popolazione</a> e <a href="https://www.ISTAT.it/it/files//2016/12/2-popolazione.pdf" target="_blank" rel="noopener">Italia in cifre 2016</a></li>
+      <li><a href="https://www.fiscoetasse.com/files/22454/rapporto-2026-n27-sintesi.pdf" target="_blank" rel="noopener">Ragioneria Generale dello Stato – Le tendenze di medio-lungo periodo del sistema pensionistico, rapporto n. 27 (2026)</a></li>
+      <li><a href="https://global.morningstar.com/it/pensioni/le-pensioni-degli-italiani-sono-al-sicuro" target="_blank" rel="noopener">Itinerari Previdenziali – Rapporto sul bilancio del sistema previdenziale (sintesi)</a></li>
+      <li><a href="https://www.pmi.it/economia/lavoro/471659/rapporto-pensionati-lavoratori.html" target="_blank" rel="noopener">CGIA su dati INPS e ISTAT – Pensioni e occupati 2025</a></li>
+      <li><a href="https://www.reforming.it/doc/1557/circolare-inps-n-181-11-ottobre-2001.pdf" target="_blank" rel="noopener">INPS – Circolare 181/2001, aliquote contributive storiche del FPLD</a></li>
+      <li><a href="https://www.greenme.it/?p=1443426" target="_blank" rel="noopener">Coefficienti di trasformazione 2026 e 2027-2028</a></li>
+      <li><a href="https://quifinanza.it/pensioni/pensioni-il-benessere-immeritato-dei-dirigenti-dazienda/42429/amp/" target="_blank" rel="noopener">INPS 2015 – Ricalcolo contributivo delle pensioni in essere</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>Dati aggiornati a novembre 2026. Tutti i calcoli avvengono nel tuo browser. Le stime servono a dare un ordine di grandezza e non sono consulenza previdenziale.</footer>
+</main>
+
+<script>
+/* ================= DATI ================= */
+const YRS_BD=[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const BIRTHS=[547,534,514,503,486,473,458,440,420,404,400,393,379,370,355];
+const DEATHS=[594,613,600,598,648,615,649,633,634,746,709,713,661,651,652];
+const YRS_NM=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const MIGR=[133,144,188,175,153,88,160,261,281,263,296];
+const POP=[{y:2025,v:58.9},{y:2030,v:58.7,lo:58.6,hi:58.8},{y:2050,v:55.0,lo:53.0,hi:57.0},{y:2080,v:45.8,lo:39.0,hi:52.8}];
+// Indice di dipendenza: [anno, giovani, anziani] oppure [anno, null, null, totale]
+const DEP=[[1961,null,null,51.6],[1971,null,null,55.5],[1981,null,null,53.1],[1991,null,null,45.7],
+  [2001,14.3/67.3*100,18.4/67.3*100],[2011,14.0/65.7*100,20.3/65.7*100],[2025,11.9/63.4*100,24.7/63.4*100],
+  [2030,10.7/62.1*100,27.2/62.1*100],[2050,10.2/55.3*100,34.5/55.3*100],[2080,null,null,88.0]];
+const SPESA=[[2020,16.9],[2025,15.2],[2030,15.7],[2035,16.6],[2040,17.0],[2041,17.1],[2045,17.0],[2050,16.2],[2060,14.2],[2070,14.0]];
+const ALIQ=[[1950,13.29],[1952,13.29],[1970,20.56],[1975,20.73],[1980,23.89],[1990,25.92],[1995,27.12],[1996,32.7],[2006,32.7],[2007,33],[2100,33]];
+const COHORTS=[
+  {id:'c1',t:'In pensione nel 1986',s:'Retributivo puro',start:1951,N:35,g:3.0,r:0,k:0,D:20,
+    d:'Lavora dal 1951 al 1985 e va in pensione a 60 anni. Stipendi che crescono del 3% l\'anno, come negli anni del boom.'},
+  {id:'c2',t:'In pensione nel 2017',s:'Retributivo fino al 2011',start:1975,N:42,g:1.0,r:0.6,k:4.66,D:24,
+    d:'Lavora dal 1975, nel 1995 ha già 21 anni di contributi: resta nel retributivo fino al 2011. Esce a 61 anni con 42 anni di contributi.'},
+  {id:'c3',t:'In pensione nel 2026',s:'Misto: retributivo fino al 1995',start:1984,N:42,g:0.5,r:0.6,k:5.608,D:19.5,
+    d:'Lavora dal 1984: nel 1995 ha meno di 18 anni di contributi, quindi dal 1996 passa al contributivo. Esce a 67 anni.'},
+  {id:'c4',t:'In pensione verso il 2055',s:'Contributivo puro',start:2011,N:44,g:1.2,r:0.5,k:5.6,D:20,
+    d:'Ha meno di 45 anni oggi e lavora dal 2011. Crescita del PIL reale dello 0,5% l\'anno come nelle ipotesi della Ragioneria.'}
+];
+
+/* ================= UTILITÀ ================= */
+const nf=(v,d=0)=>{try{return v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'})}catch(e){return v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})}};
+const sgn=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v));
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function niceTicks(min,max,n=5){const span=max-min||1,s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0))),e=s0/mag,step=(e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*mag;
+  const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step,t=[];for(let v=lo;v<=hi+step/2;v+=step)t.push(+v.toFixed(10));return t;}
+function tipBox(host){const t=document.createElement('div');t.className='tip';host.appendChild(t);return t;}
+function placeTip(tip,host,x,y){const r=host.getBoundingClientRect();tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let l=x+14;if(l+tw>r.width)l=Math.max(0,x-tw-14);let t=y-th/2;t=Math.max(-8,Math.min(t,r.height-th));tip.style.left=l+'px';tip.style.top=t+'px';}
+function rpath(x,y,w,h,r,up){r=Math.min(r,w/2,h);if(h<=0)return'';
+  return up?`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`
+           :`M${x},${y}V${y+h-r}Q${x},${y+h} ${x+r},${y+h}H${x+w-r}Q${x+w},${y+h} ${x+w},${y+h-r}V${y}Z`;}
+function axesY(svg,ticks,yS,m,W,fmt){ticks.forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:yS(t),y2:yS(t),style:`stroke:${t===0?'var(--axis)':'var(--grid)'}`},svg);
+  el('text',{x:m.l-8,y:yS(t)+4,'text-anchor':'end'},svg).textContent=fmt(t);});}
+function hoverX(svg,host,W,H,m,n,xf,content){
+  const tip=tipBox(host),cross=el('line',{y1:m.t,y2:H-m.b,style:'stroke:var(--axis);opacity:0;pointer-events:none'},svg);
+  const hit=el('rect',{x:m.l-10,y:0,width:W-m.l-m.r+20,height:H,fill:'transparent'},svg);
+  const show=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;let best=0,bd=1e9;for(let i=0;i<n;i++){const d=Math.abs(xf(i)-px);if(d<bd){bd=d;best=i}}
+    cross.setAttribute('x1',xf(best));cross.setAttribute('x2',xf(best));cross.style.opacity=1;tip.innerHTML=content(best);placeTip(tip,host,xf(best)*r.width/W,50);};
+  hit.addEventListener('pointermove',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>{cross.style.opacity=0;tip.style.opacity=0});
+}
+
+/* ================= NASCITE E DECESSI ================= */
+function renderBD(){
+  const host=document.getElementById('chartBD');host.innerHTML='';
+  const W=host.clientWidth||500,H=300,m={l:44,r:14,t:16,b:28},n=YRS_BD.length;
+  const ticks=niceTicks(300,800,5),lo=ticks[0],hi=ticks[ticks.length-1];
+  const x=i=>m.l+i*(W-m.l-m.r)/(n-1),yS=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Nascite e decessi 2011-2025'},host);
+  axesY(svg,ticks,yS,m,W,t=>nf(t));
+  const ev=W<520?3:2;YRS_BD.forEach((y,i)=>{if(i%ev&&i!==n-1)return;el('text',{x:x(i),y:H-8,'text-anchor':'middle'},svg).textContent=y;});
+  el('path',{d:BIRTHS.map((v,i)=>(i?'L':'M')+x(i)+' '+yS(v)).join('')+DEATHS.map((v,i)=>'L'+x(n-1-i)+' '+yS(DEATHS[n-1-i])).join('')+'Z',style:'fill:var(--s2);opacity:.12'},svg);
+  [[BIRTHS,'var(--s1)'],[DEATHS,'var(--s2)']].forEach(([a,c])=>el('path',{d:a.map((v,i)=>(i?'L':'M')+x(i)+' '+yS(v)).join(''),style:`fill:none;stroke:${c};stroke-width:2;stroke-linejoin:round`},svg));
+  [[BIRTHS,'var(--s1)',14],[DEATHS,'var(--s2)',-8]].forEach(([a,c,dy])=>el('text',{x:x(n-1)-2,y:yS(a[n-1])+dy,'text-anchor':'end',style:'fill:var(--text-primary);font-weight:600'},svg).textContent=nf(a[n-1])+'k');
+  hoverX(svg,host,W,H,m,n,x,i=>`<b>${YRS_BD[i]}${YRS_BD[i]===2020?' (provvisorio)':''}</b><div class="row"><span><span class="sw" style="background:var(--s1)"></span>Nascite</span><strong>${nf(BIRTHS[i])}mila</strong></div><div class="row"><span><span class="sw" style="background:var(--s2)"></span>Decessi</span><strong>${nf(DEATHS[i])}mila</strong></div><div class="row"><span>Saldo naturale</span><strong class="neg">${sgn(BIRTHS[i]-DEATHS[i])}mila</strong></div>`);
+}
+function renderNM(){
+  const host=document.getElementById('chartNM');host.innerHTML='';
+  const W=host.clientWidth||500,H=300,m={l:44,r:10,t:16,b:28},n=YRS_NM.length;
+  const nat=YRS_NM.map(y=>{const i=YRS_BD.indexOf(y);return BIRTHS[i]-DEATHS[i]}),tot=nat.map((v,i)=>v+MIGR[i]);
+  const ticks=niceTicks(Math.min(...nat),Math.max(...MIGR),6),lo=ticks[0],hi=ticks[ticks.length-1];
+  const bw=(W-m.l-m.r)/n,w=Math.min(34,bw*.62),cx=i=>m.l+bw*i+bw/2,yS=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Saldo naturale e saldo migratorio 2015-2025'},host);
+  axesY(svg,ticks,yS,m,W,t=>(t<0?'−':t>0?'+':'')+nf(Math.abs(t)));
+  YRS_NM.forEach((y,i)=>{const x=cx(i)-w/2,y0=yS(0);
+    el('path',{d:rpath(x,yS(MIGR[i]),w,y0-yS(MIGR[i])-1,3,true),style:'fill:var(--s3)'},svg);
+    el('path',{d:rpath(x,y0+1,w,yS(nat[i])-y0-1,3,false),style:'fill:var(--s2)'},svg);
+    if(i%(W<460?2:1)===0||i===n-1)el('text',{x:cx(i),y:H-8,'text-anchor':'middle'},svg).textContent=W<460?String(y).slice(2):y;});
+  el('path',{d:tot.map((v,i)=>(i?'L':'M')+cx(i)+' '+yS(v)).join(''),style:'fill:none;stroke:var(--text-primary);stroke-width:2'},svg);
+  tot.forEach((v,i)=>el('circle',{cx:cx(i),cy:yS(v),r:3.5,style:'fill:var(--text-primary);stroke:var(--surface-1);stroke-width:2'},svg));
+  hoverX(svg,host,W,H,m,n,cx,i=>`<b>${YRS_NM[i]}</b><div class="row"><span><span class="sw" style="background:var(--s2)"></span>Saldo naturale</span><strong>${sgn(nat[i])}mila</strong></div><div class="row"><span><span class="sw" style="background:var(--s3)"></span>Saldo migratorio</span><strong>${sgn(MIGR[i])}mila</strong></div><div class="row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px"><span>Somma</span><strong>${sgn(tot[i])}mila</strong></div>`);
+}
+
+/* ================= PROIEZIONE POPOLAZIONE ================= */
+function renderPop(){
+  const host=document.getElementById('chartPop');host.innerHTML='';
+  const W=host.clientWidth||500,H=280,m={l:40,r:16,t:16,b:28};
+  const x=y=>m.l+(y-2025)/(2080-2025)*(W-m.l-m.r),lo=35,hi=60,yS=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Popolazione prevista 2025-2080'},host);
+  axesY(svg,[35,40,45,50,55,60],yS,m,W,t=>t+' mln');
+  [2025,2030,2050,2080].forEach(y=>{if(W<520&&y===2030)return;el('text',{x:x(y),y:H-8,'text-anchor':'middle'},svg).textContent=y;});
+  const band=POP.map(p=>[x(p.y),yS(p.hi??p.v)]).concat(POP.slice().reverse().map(p=>[x(p.y),yS(p.lo??p.v)]));
+  el('path',{d:band.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('')+'Z',style:'fill:var(--s1);opacity:.15'},svg);
+  el('path',{d:POP.map((p,i)=>(i?'L':'M')+x(p.y)+' '+yS(p.v)).join(''),style:'fill:none;stroke:var(--s1);stroke-width:2'},svg);
+  POP.forEach(p=>{el('circle',{cx:x(p.y),cy:yS(p.v),r:4.5,style:'fill:var(--s1);stroke:var(--surface-1);stroke-width:2'},svg);
+    el('text',{x:x(p.y)+(p.y===2080?-6:p.y===2025?-2:0),y:yS(p.v)+(p.y===2030?20:-10),'text-anchor':p.y===2080?'end':p.y===2025?'start':'middle',style:'fill:var(--text-primary);font-weight:600;paint-order:stroke;stroke:var(--surface-1);stroke-width:3px'},svg).textContent=nf(p.v,1);});
+  hoverX(svg,host,W,H,m,POP.length,i=>x(POP[i].y),i=>{const p=POP[i];return `<b>${p.y}</b><div class="row"><span>Popolazione</span><strong>${nf(p.v,1)} mln</strong></div>`+(p.lo?`<div class="row"><span>Intervallo al 90%</span><strong>${nf(p.lo,1)}–${nf(p.hi,1)}</strong></div>`:'');});
+}
+
+/* ================= DIPENDENZA ================= */
+function renderDep(){
+  const host=document.getElementById('chartDep');host.innerHTML='';
+  const W=host.clientWidth||800,H=Math.max(280,Math.min(360,W*.42)),m={l:40,r:10,t:22,b:28},n=DEP.length;
+  const yS=v=>m.t+(1-v/100)*(H-m.t-m.b),bw=(W-m.l-m.r)/n,w=Math.min(46,bw*.6);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Indice di dipendenza strutturale 1961-2080'},host);
+  axesY(svg,[0,20,40,60,80,100],yS,m,W,t=>t);
+  const tip=tipBox(host);
+  DEP.forEach((d,i)=>{const [y,yo,ol,tt]=d,cx=m.l+bw*i+bw/2,x=cx-w/2,total=tt??(yo+ol),proj=y>2025;
+    if(tt!=null){el('path',{d:rpath(x,yS(tt),w,yS(0)-yS(tt),4,true),style:'fill:var(--ref);opacity:.55'},svg);}
+    else{el('path',{d:`M${x},${yS(yo)}H${x+w}V${yS(0)}H${x}Z`,style:'fill:var(--q2)'},svg);
+      el('path',{d:rpath(x,yS(yo+ol),w,yS(yo)-yS(yo+ol)-2,4,true),style:'fill:var(--s1)'},svg);}
+    if(proj)el('rect',{x:x-2,y:yS(total)-2,width:w+4,height:yS(0)-yS(total)+2,rx:5,style:'fill:none;stroke:var(--text-secondary);stroke-dasharray:3 3'},svg);
+    if(W>=520||[1961,2001,2025,2050,2080].includes(y))el('text',{x:cx,y:yS(total)-7,'text-anchor':'middle',style:'fill:var(--text-primary);font-weight:600'},svg).textContent=nf(total,1);
+    el('text',{x:cx,y:H-8,'text-anchor':'middle'},svg).textContent=W<520?"'"+String(y).slice(2):y;
+    const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:H-m.t-m.b,fill:'transparent'},svg);
+    const show=()=>{tip.innerHTML=`<b>${y}${proj?' (previsione)':''}</b>`+(tt!=null?`<div class="row"><span>Non in età lavorativa ogni 100</span><strong>${nf(tt,1)}</strong></div>`:
+      `<div class="row"><span><span class="sw" style="background:var(--q2)"></span>Under 15</span><strong>${nf(yo,1)}</strong></div><div class="row"><span><span class="sw" style="background:var(--s1)"></span>65 anni e più</span><strong>${nf(ol,1)}</strong></div><div class="row"><span>Totale</span><strong>${nf(total,1)}</strong></div>`);
+      const rc=host.getBoundingClientRect();placeTip(tip,host,cx*rc.width/W,yS(total)*rc.width/W);};
+    hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  });
+}
+
+/* ================= SPESA PENSIONI ================= */
+function renderSpesa(){
+  const host=document.getElementById('chartSpesa');host.innerHTML='';
+  const W=host.clientWidth||800,H=Math.max(260,Math.min(320,W*.36)),m={l:44,r:16,t:20,b:28};
+  const x=y=>m.l+(y-2020)/(2070-2020)*(W-m.l-m.r),lo=13,hi=18,yS=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Spesa pensionistica in percentuale del PIL 2020-2070'},host);
+  axesY(svg,[13,14,15,16,17,18],yS,m,W,t=>t+'%');
+  [2020,2025,2030,2035,2040,2045,2050,2055,2060,2065,2070].forEach(y=>{if(W<560&&y%10)return;el('text',{x:x(y),y:H-8,'text-anchor':'middle'},svg).textContent=y;});
+  el('line',{x1:x(2025),x2:x(2025),y1:m.t,y2:H-m.b,style:'stroke:var(--axis);stroke-dasharray:3 4'},svg);
+  el('text',{x:x(2025)+6,y:m.t+10,style:'fill:var(--text-secondary)'},svg).textContent='previsioni →';
+  el('path',{d:SPESA.map((p,i)=>(i?'L':'M')+x(p[0])+' '+yS(p[1])).join(''),style:'fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round'},svg);
+  SPESA.forEach(p=>{if([2025,2041,2070].includes(p[0])){el('circle',{cx:x(p[0]),cy:yS(p[1]),r:4.5,style:'fill:var(--s1);stroke:var(--surface-1);stroke-width:2'},svg);
+    el('text',{x:x(p[0]),y:yS(p[1])-10,'text-anchor':p[0]===2070?'end':'middle',style:'fill:var(--text-primary);font-weight:600'},svg).textContent=nf(p[1],1)+'%'+(p[0]===2041?' (picco)':'');}});
+  hoverX(svg,host,W,H,m,SPESA.length,i=>x(SPESA[i][0]),i=>`<b>${SPESA[i][0]}</b><div class="row"><span>Spesa per pensioni</span><strong>${nf(SPESA[i][1],1)}% del PIL</strong></div>`);
+}
+
+/* ================= MODELLO RENDIMENTO ================= */
+function aliq(y){for(let i=0;i<ALIQ.length-1;i++){const [y0,a0]=ALIQ[i],[y1,a1]=ALIQ[i+1];if(y>=y0&&y<=y1)return(a0+(a1-a0)*(y-y0)/(y1-y0))/100}return .33;}
+function model(p){
+  const N=Math.round(p.N),g=p.g/100,r=p.r/100,k=p.k/100,D=p.D,yrs=[...Array(N)].map((_,i)=>p.start+i);
+  const w=yrs.map((_,i)=>Math.pow(1+g,i-(N-1))),c=yrs.map((y,i)=>aliq(y)*w[i]),C=c.reduce((a,b)=>a+b,0);
+  const last=yrs[N-1],pre95=yrs.filter(y=>y<=1995).length;
+  let sys,P;
+  if(last<1996){sys='Retributivo puro';P=Math.min(.8,.02*N)*w.slice(-5).reduce((a,b)=>a+b,0)/5;}
+  else{const cut=pre95>=18?2012:p.start<1996?1996:null;const nr=cut?yrs.filter(y=>y<cut).length:0;
+    const qa=nr?Math.min(.8,.02*nr)*w.slice(-10).reduce((a,b)=>a+b,0)/10:0;
+    const M=c.reduce((a,ci,i)=>a+(!cut||yrs[i]>=cut?ci*Math.pow(1+r,N-1-i):0),0);P=qa+k*M;
+    sys=cut===2012?'Retributivo fino al 2011':cut===1996?'Misto: retributivo fino al 1995':'Contributivo puro';}
+  const f=i=>{let fv=0;c.forEach((ci,j)=>fv+=ci*Math.pow(1+i,N-1-j+.5));let pv=0;const Di=Math.floor(D);for(let j=0;j<Di;j++)pv+=P/Math.pow(1+i,j+.5);pv+=(D-Di)*P/Math.pow(1+i,Di+.5);return pv-fv;};
+  let lo=-.05,hi=.15;for(let t=0;t<80;t++){const mid=(lo+hi)/2;if(f(mid)>0)lo=mid;else hi=mid;}
+  return {sys,ratio:P*D/C,irr:lo*100,repl:P*100,retire:last+1};
+}
+function renderCohorts(){
+  const res=COHORTS.map(c=>({c,m:model(c)}));
+  document.getElementById('cohortCards').innerHTML=res.map(({c,m})=>`<div class="card kpi"><div class="label">${c.t}</div><div style="font-size:13px;font-weight:600;margin-top:2px">${c.s}</div><div class="value">${nf(m.ratio,2)} €</div><div class="note">per ogni euro versato · rendimento reale ${nf(m.irr,1)}% l'anno</div><p style="font-size:13px;color:var(--text-secondary);margin:8px 0 0">${c.d}</p></div>`).join('');
+  const host=document.getElementById('chartRet');host.innerHTML='';
+  const W=host.clientWidth||800,bh=26,gap=14,m={l:W<560?10:200,r:60,t:4,b:4},H=m.t+m.b+res.length*(bh+gap)+(W<560?res.length*18:0);
+  const max=Math.ceil(Math.max(...res.map(r=>r.m.ratio))),xS=v=>m.l+v/max*(W-m.l-m.r);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Euro ricevuti per euro versato per generazione'},host);
+  el('line',{x1:xS(1),x2:xS(1),y1:0,y2:H,style:'stroke:var(--text-secondary);stroke-dasharray:3 4'},svg);
+  el('text',{x:xS(1)+4,y:H-4,style:'fill:var(--text-secondary)'},svg).textContent='1 € = riprendi quanto hai versato';
+  res.forEach((r,i)=>{const extra=W<560?18:0,y=m.t+i*(bh+gap+extra)+extra;
+    if(W<560)el('text',{x:m.l,y:y-5,style:'fill:var(--text-primary);font-size:13px'},svg).textContent=r.c.t;
+    else el('text',{x:m.l-10,y:y+bh/2+4,'text-anchor':'end',style:'fill:var(--text-primary);font-size:13px'},svg).textContent=r.c.t;
+    const x1=xS(r.m.ratio);el('path',{d:`M${m.l},${y}H${x1-4}Q${x1},${y} ${x1},${y+4}V${y+bh-4}Q${x1},${y+bh} ${x1-4},${y+bh}H${m.l}Z`,style:'fill:var(--s1)'},svg);
+    el('text',{x:x1+6,y:y+bh/2+5,style:'fill:var(--text-primary);font-weight:700'},svg).textContent=nf(r.m.ratio,2)+' €';});
+}
+function initLab(){
+  const sel=document.getElementById('labPreset');sel.innerHTML=COHORTS.map((c,i)=>`<option value="${i}">${c.t} – ${c.s}</option>`).join('');
+  const ids={start:'labStart',N:'labN',g:'labG',r:'labR',k:'labK',D:'labD'};
+  const load=i=>{const c=COHORTS[i];for(const k in ids)document.getElementById(ids[k]).value=c[k];renderLab();};
+  sel.addEventListener('change',()=>load(+sel.value));
+  Object.values(ids).forEach(id=>document.getElementById(id).addEventListener('input',renderLab));
+  load(3);sel.value=3;
+}
+function renderLab(){
+  const v=id=>+document.getElementById(id).value||0;
+  const p={start:v('labStart'),N:Math.max(1,v('labN')),g:v('labG'),r:v('labR'),k:v('labK'),D:Math.max(1,v('labD'))};
+  const m=model(p);
+  document.getElementById('labOut').innerHTML=
+    `<div class="card kpi"><div class="label">Sistema di calcolo</div><div class="value" style="font-size:20px">${m.sys}</div><div class="note">Pensione dal ${m.retire}</div></div>`+
+    `<div class="card kpi"><div class="label">Per ogni euro versato ricevi</div><div class="value">${nf(m.ratio,2)} €</div><div class="note">A prezzi costanti, senza attualizzare</div></div>`+
+    `<div class="card kpi"><div class="label">Rendimento reale implicito</div><div class="value">${nf(m.irr,1)}%</div><div class="note">All'anno, al netto dell'inflazione</div></div>`+
+    `<div class="card kpi"><div class="label">Prima pensione su ultimo stipendio</div><div class="value">${nf(m.repl,0)}%</div><div class="note">Tasso di sostituzione lordo</div></div>`;
+}
+
+/* ================= AVVIO ================= */
+function renderAllCharts(){renderBD();renderNM();renderPop();renderDep();renderSpesa();renderCohorts();}
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderAllCharts,120)});
+const links=[...document.querySelectorAll('nav.menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+renderAllCharts();initLab();
+</script>
+</body>
+</html>
