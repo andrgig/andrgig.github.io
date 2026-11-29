@@ -107,7 +107,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12p
 .map .ita{fill:var(--s2)}
 .map text.lbl{font-size:11px;font-weight:600;fill:var(--text-primary);paint-order:stroke;stroke:var(--surface-1);stroke-width:3px}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
-label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)}
+.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)}
 input[type=number],select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:9px 12px;width:100%}
 .check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text-secondary)}
 .stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 6px;gap:2px}
@@ -197,7 +197,7 @@ small.muted{color:var(--text-secondary)}
 
 <section id="viaggio">
   <h2>Chi paga il tuo viaggio</h2>
-  <p class="sub">Scegli il biglietto che usi. Il calcolo divide il costo medio di un viaggio tra quello che paghi tu e quello che mette il settore pubblico. Il costo medio è una stima nazionale: in una metropoli con la metro è diverso che su una linea extraurbana poco frequentata.</p>
+  <p class="sub">Scegli il biglietto che usi. Quanto paghi a viaggio si calcola dal prezzo del titolo diviso i viaggi che fai. Il costo di un viaggio è invece quanto spende l'azienda per trasportarti, uguale qualunque biglietto usi: la differenza tra i due la mette il settore pubblico. Il costo medio è una stima nazionale: in una metropoli con la metro è diverso che su una linea extraurbana poco frequentata.</p>
   <div class="card">
     <div class="controls">
       <label class="ctl">Che titolo usi<select id="vTicket">
@@ -208,7 +208,8 @@ small.muted{color:var(--text-secondary)}
       </select></label>
       <label class="ctl">Prezzo pagato (€)<input type="number" id="vPrice" min="0" step="0.1"></label>
       <label class="ctl" id="vTripsLbl">Viaggi coperti<input type="number" id="vTrips" min="1" step="1"><small class="muted" id="vTripsNote"></small></label>
-      <label class="ctl">Costo medio di un viaggio (€)<input type="number" id="vCost" min="0.1" step="0.1" value="2.3"><small class="muted">12 miliardi di costi / circa 5,2 miliardi di viaggi</small></label>
+      <div class="ctl"><span>Quanto paghi a viaggio</span><strong id="vYou" style="font-size:22px;color:var(--text-primary);padding:6px 0">–</strong><small class="muted" id="vYouNote"></small></div>
+      <label class="ctl">Quanto costa produrre un viaggio (€)<input type="number" id="vCost" min="0.1" step="0.1" value="2.3"><small class="muted">Costo per l'azienda, uguale per tutti i biglietti: 12 miliardi di costi / circa 5,2 miliardi di viaggi</small></label>
     </div>
     <div class="chart" id="chartTrip"></div>
     <div class="stack-legend" id="legTrip"></div>
@@ -404,6 +405,8 @@ function initTrip(){
 function renderTrip(){
   const v=id=>Math.max(0,+document.getElementById(id).value||0),sel=document.getElementById('vTicket').value;
   const trips=sel==='s'?1:Math.max(1,v('vTrips')),you=v('vPrice')/trips,cost=Math.max(.01,v('vCost'));
+  document.getElementById('vYou').textContent=nf(you,2)+' €';
+  document.getElementById('vYouNote').textContent=sel==='s'?'Il prezzo del biglietto':nf(v('vPrice'),v('vPrice')%1?2:0)+' € / '+nf(trips)+' viaggi';
   const yours=Math.min(you,cost),pub=Math.max(0,cost-you),st=pub*STATE_SHARE,reg=pub-st;
   const parts=[['Tu',yours,'var(--s1)'],['Stato',st,'var(--s2)'],['Regione e Comune',reg,'var(--s3)']];
   const host=document.getElementById('chartTrip');host.innerHTML='';
