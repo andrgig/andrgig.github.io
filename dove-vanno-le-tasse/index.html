@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dove vanno le tasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: la pagina di grafica di un grande quotidiano economico, densa e ordinata
+   IDEA il diagramma dei flussi di un rendiconto pubblico: entrate, capitoli, destinatari
+   PICTURE un Sankey a tutta larghezza a tre colonne; clic su una voce per seguirne i soldi
+   COLOUR bianco, inchiostro #14110f, oltremare #1d2bd8 per la selezione, otto tinte per i capitoli
+   TYPE Spectral 500 per titoli e cifre grandi, Inter per tutto il resto
+   LAYOUT titolo e cifre chiave in alto; grafico a sinistra e scheda di dettaglio a destra; su telefono impilati */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef5);--mute:light-dark(#5b5e66,#a0a4b4);--line:light-dark(#e4e5ea,#272a3a);--soft:light-dark(#f4f5f8,#161827);--acc:light-dark(#1d2bd8,#8d98ff);--node:light-dark(#3b3e46,#c4c8d6);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:.5em 0;max-width:70ch}
+.lead{color:var(--mute);font-size:17px;margin-top:12px}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;border-top:2px solid var(--ink);padding-top:12px}
+.kpi b{display:block;font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(26px,2.8vw,34px);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 10px}
+.bar label{font-size:14px;color:var(--mute)}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;min-height:44px;padding:0 12px}
+select{max-width:100%}
+button{cursor:pointer}
+button:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start}
+.fig{position:relative;height:680px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .v{fill:var(--mute)}
+svg .ch{font-weight:600;font-size:13px;fill:var(--mute)}
+svg .hit{cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
+.panel{border-top:2px solid var(--ink);padding-top:12px;position:sticky;top:12px}
+.panel .big{font-family:Spectral,Georgia,serif;font-size:40px;line-height:1.05;margin:6px 0 2px}
+.panel .sub{color:var(--mute);font-size:14px}
+.panel p{font-size:15px}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px 52px;gap:4px 10px;align-items:center;text-align:left;border:0;border-radius:6px;min-height:40px;padding:4px 6px;background:none;font-size:14px;line-height:1.25}
+.row:hover{background:var(--soft)}
+.row .t{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px}
+.row .m{grid-column:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.row .m i{display:block;height:100%;border-radius:3px}
+.row .n,.row .p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .p{color:var(--mute)}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:11em}
+thead th{font-weight:600;color:var(--mute);vertical-align:bottom;white-space:normal;min-width:5.2em}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.hl{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.src li{margin:4px 0;font-size:15px}
+a{color:var(--acc)}
+@media(max-width:1080px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:760px){.head,.cols{grid-template-columns:minmax(0,1fr)}.fig{height:600px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.panel .big{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="head">
+    <div>
+      <h1>Un terzo di ogni euro pubblico paga le pensioni</h1>
+      <p class="lead">Spesa delle amministrazioni pubbliche italiane nel 2025: circa 1.159 miliardi. Scegli un'entrata, un capitolo di spesa o un destinatario per vedere da dove arrivano i soldi e dove finiscono.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>1.089 mld</b><span>entrate, 48,1% del Pil</span></div>
+      <div class="kpi"><b>1.159 mld</b><span>spesa totale</span></div>
+      <div class="kpi"><b>69,7 mld</b><span>deficit coperto con debito, 3,1% del Pil</span></div>
+      <div class="kpi"><b>201 mld</b><span>stipendi di 3,39 milioni di dipendenti pubblici</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="bar">
+    <label for="pick">Segui i soldi di</label>
+    <select id="pick"></select>
+    <button id="all" type="button">Mostra tutto</button>
+    <span class="hint">oppure clicca una voce nel grafico</span>
+  </div>
+  <div class="main">
+    <div class="fig" id="fig"><svg id="sk" role="img" aria-label="Diagramma dei flussi: entrate, capitoli di spesa e destinatari della spesa pubblica italiana"></svg><div class="tip" id="tip"></div></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</main>
+
+<section class="band">
+  <div class="note"><strong>Come leggere i flussi.</strong> In Italia quasi tutte le imposte non sono legate a una spesa precisa: confluiscono nel bilancio e pagano tutto insieme. Per questo l'IRPEF, l'IVA e le altre entrate generali sono ripartite sui capitoli in proporzione a quanto resta da coprire. Fanno eccezione i contributi sociali (vanno a pensioni e prestazioni), IRAP e addizionale regionale (finanziano la sanità) e IMU e addizionale comunale (pagano i servizi dei Comuni). I valori sono stime arrotondate.</div>
+  <h2 style="margin-top:36px">Tabella: entrate per capitolo di spesa</h2>
+  <p class="hint">Miliardi di euro, 2025. Le righe sommano al gettito di ogni entrata, le colonne alla spesa di ogni capitolo.</p>
+  <div class="scroll"><table id="t1"></table></div>
+  <h2 style="margin-top:36px">Tabella: a chi va ogni capitolo</h2>
+  <p class="hint">Miliardi di euro, 2025. "Stipendi" comprende retribuzioni lorde e contributi a carico dell'amministrazione.</p>
+  <div class="scroll"><table id="t2"></table></div>
+</section>
+
+<section class="band">
+  <div class="cols">
+    <div>
+      <h2>Metodo</h2>
+      <p>Entrate: gettito 2025 del bilancio dello Stato e degli enti territoriali (MEF, Bollettino delle entrate tributarie, dicembre 2025). Contributi sociali stimati in circa 270 miliardi; "altre entrate" (tariffe, ticket, TARI, bollo auto, vendite di servizi, fondi UE, dividendi) calcolate per differenza con le entrate totali Istat (48,1% del Pil).</p>
+      <p>Spesa per capitolo: quote della classificazione COFOG 2024 (Eurostat) applicate alla spesa totale 2025, pari a entrate più deficit. La divisione di ogni capitolo tra stipendi, pensioni, acquisti, investimenti e interessi è una stima costruita su dati RGS, Istat e Corte dei conti; il totale degli stipendi torna con i 201 miliardi stimati per il 2025.</p>
+      <p>Il gettito dei Comuni (IMU e addizionale) è ripartito così: servizi generali 30%, ambiente e cultura 20%, protezione sociale 15%, trasporti e strade 15%, scuola 12%, polizia locale 8%.</p>
+    </div>
+    <div>
+      <h2>Fonti</h2>
+      <ul class="src">
+        <li><a href="https://www.astrid-online.it/static/upload/boll/bollettino-entrate-dicembre2025.pdf">MEF, Bollettino delle entrate tributarie, dicembre 2025</a></li>
+        <li><a href="https://www.istat.it/comunicato-stampa/notifica-dellindebitamento-netto-e-del-debito-delle-amministrazioni-pubbliche-secondo-il-trattato-di-maastricht-anni-2022-2025/">Istat, indebitamento netto e debito delle AP 2022-2025</a></li>
+        <li><a href="https://www.istat.it/wp-content/uploads/2026/04/comunicatoQSA2025Q4.pdf">Istat, conto trimestrale delle AP, IV trimestre 2025</a></li>
+        <li><a href="https://pagellapolitica.it/articoli/dove-finiscono-soldi-pubblici-italia">Pagella Politica su dati Eurostat COFOG 2024</a></li>
+        <li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2025.11.osservatorio-sui-lavoratori-pubblici-i-dati-del-2024.html">INPS, Osservatorio sui lavoratori pubblici 2024</a></li>
+        <li><a href="https://lentepubblica.it/personale-e-previdenza/assunzioni-pa-2024-piu-personale-piu-donne-ma-resta-nodo-eta/">RGS, Conto annuale 2024 (sintesi)</a></li>
+        <li><a href="https://www.quotidianosanita.it/governo-e-parlamento/manovra-ok-anche-dalla-camera-il-testo-ora-e-legge-oltre-6-miliardi-in-piu-per-la-sanita-dalle-assunzioni-ai-nuovi-tetti-per-la-farmaceutica-fino-alla-prevenzione-ecco-tutte-le-novita/">Legge di bilancio 2026, Fondo sanitario nazionale</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const TOT=1159;
+const S=[
+ {id:'contr',n:'Contributi sociali',sn:'Contributi sociali',v:270,d:'Versati da lavoratori e datori di lavoro a INPS e alle altre casse previdenziali. Sono vincolati: pagano pensioni e prestazioni sociali. Valore stimato.'},
+ {id:'irpef',n:'IRPEF',sn:'IRPEF',v:231.3,d:'Imposta sul reddito delle persone fisiche: ritenute su stipendi e pensioni, saldi e acconti di autonomi e professionisti. È la prima imposta italiana.'},
+ {id:'iva',n:'IVA',sn:'IVA',v:186.8,d:'Imposta sul valore aggiunto, pagata su quasi ogni acquisto di beni e servizi.'},
+ {id:'ires',n:'IRES',sn:'IRES',v:60.1,d:'Imposta sugli utili delle società di capitali.'},
+ {id:'acc',n:'Accise su energia',sn:'Accise energia',v:26.1,d:'Accise su carburanti e altri prodotti energetici (oli minerali).'},
+ {id:'alts',n:'Altre imposte statali',sn:'Altre imp. statali',v:117.9,d:'Imposte sostitutive su interessi e plusvalenze (21,1 mld), altre imposte dirette (39,5) e altre indirette (57,3): giochi, tabacchi, registro, bollo, energia elettrica.'},
+ {id:'irap',n:'IRAP',sn:'IRAP',v:33.3,d:'Imposta regionale sulle attività produttive. Per legge concorre a finanziare il Servizio sanitario nazionale.'},
+ {id:'addr',n:'Addizionale regionale IRPEF',sn:'Add. regionale',v:16.0,d:'Quota di IRPEF decisa da ogni Regione, destinata in larga parte alla sanità.'},
+ {id:'imu',n:'IMU',sn:'IMU',v:18.2,d:'Imposta comunale sugli immobili diversi dall\'abitazione principale (quota dei Comuni).'},
+ {id:'addc',n:'Addizionale comunale IRPEF',sn:'Add. comunale',v:6.4,d:'Quota di IRPEF decisa da ogni Comune.'},
+ {id:'altre',n:'Altre entrate',sn:'Altre entrate',v:0,d:'Tariffe e vendite di servizi, ticket, TARI, bollo auto, dividendi, fondi europei. Calcolate per differenza.'},
+ {id:'debt',n:'Nuovo debito (deficit)',sn:'Nuovo debito',v:69.7,d:'La spesa 2025 non coperta dalle entrate, finanziata emettendo BTP, BOT e altri titoli di Stato.'}];
+S.find(s=>s.id==='altre').v=+(TOT-S.reduce((a,s)=>a+s.v,0)).toFixed(1);
+const F=[
+ {id:'ps',n:'Protezione sociale',sn:'Prot. sociale',v:490,c:1,d:'Pensioni di vecchiaia, anticipate, ai superstiti e di invalidità; Assegno unico, NASpI, assistenza sociale.'},
+ {id:'san',n:'Sanità',sn:'Sanità',v:152,c:2,d:'Ospedali e ASL, medicina di base, farmaci, prestazioni comprate da strutture private accreditate.'},
+ {id:'ist',n:'Istruzione',sn:'Istruzione',v:92,c:3,d:'Scuola dall\'infanzia alle superiori, università, diritto allo studio.'},
+ {id:'op',n:'Ordine pubblico e giustizia',sn:'Ordine pubblico',v:41,c:4,d:'Forze di polizia, Vigili del fuoco, tribunali e carceri, polizia locale.'},
+ {id:'dif',n:'Difesa',sn:'Difesa',v:30,c:5,d:'Forze armate, mezzi e sistemi d\'arma.'},
+ {id:'ae',n:'Affari economici',sn:'Affari economici',v:117,c:6,d:'Trasporti e strade, energia, incentivi alle imprese, agricoltura, politiche del lavoro.'},
+ {id:'alt',n:'Ambiente, casa, cultura',sn:'Ambiente, cultura',v:60,c:7,d:'Rifiuti e tutela dell\'ambiente, casa e territorio, cultura, sport.'},
+ {id:'sg',n:'Servizi generali e interessi',sn:'Servizi generali',v:177,c:8,d:'Organi istituzionali, ministeri e amministrazione generale, interessi sul debito, contributo al bilancio UE, aiuti esteri.'}];
+const D=[
+ {id:'pens',n:'Pensionati',sn:'Pensionati',d:'Pensioni di vecchiaia e anticipate, ai superstiti e di invalidità.'},
+ {id:'fam',n:'Famiglie, disoccupati, assistenza',sn:'Famiglie e sussidi',d:'Assegno unico, NASpI e cassa integrazione, invalidità civile, servizi sociali.'},
+ {id:'ssn',n:'Medici, infermieri e personale SSN',sn:'Personale SSN',d:'Stipendi di circa 701.000 dipendenti del Servizio sanitario: medici, infermieri, OSS, tecnici, amministrativi.'},
+ {id:'base',n:'Medici di base e farmacie',sn:'Medici di base',d:'Medici di famiglia e pediatri convenzionati, farmacie per i farmaci in convenzione: lavoratori autonomi pagati dal SSN, non dipendenti.'},
+ {id:'clin',n:'Cliniche private accreditate',sn:'Cliniche accreditate',d:'Ricoveri, specialistica, riabilitazione e RSA comprati da strutture private convenzionate.'},
+ {id:'doc',n:'Docenti e personale di scuola e università',sn:'Scuola e università',d:'Circa 1,3 milioni di persone, il 39,6% dei dipendenti pubblici: docenti, personale ATA, dirigenti scolastici, docenti e ricercatori universitari.'},
+ {id:'pol',n:'Polizia, Carabinieri, Vigili del fuoco, giustizia',sn:'Polizia e VVF',d:'Polizia di Stato, Carabinieri, Guardia di Finanza e Polizia penitenziaria (circa 304.000), Vigili del fuoco (circa 36.000), magistrati e personale della giustizia.'},
+ {id:'mil',n:'Forze armate',sn:'Forze armate',d:'Esercito, Marina e Aeronautica: circa 175.000 persone.'},
+ {id:'imp',n:'Impiegati di ministeri, Regioni, Comuni, enti',sn:'Impiegati PA',d:'Personale di ministeri, agenzie fiscali, INPS, Regioni, Province e Comuni (compresi polizia locale ed educatori).'},
+ {id:'forn',n:'Imprese fornitrici di beni e servizi',sn:'Fornitori',d:'Farmaci e dispositivi per gli ospedali, energia, mense, pulizie, informatica, manutenzioni: soldi che diventano stipendi di lavoratori privati.'},
+ {id:'inv',n:'Opere pubbliche e investimenti',sn:'Investimenti',d:'Strade, ferrovie, scuole e ospedali, sistemi d\'arma, progetti del PNRR.'},
+ {id:'inc',n:'Incentivi e contributi a imprese ed enti',sn:'Incentivi',d:'Contributi e crediti d\'imposta alle imprese, trasporto pubblico locale, agricoltura, scuole paritarie, ricerca.'},
+ {id:'int',n:'Interessi ai detentori di titoli di Stato',sn:'Interessi',d:'Interessi su BTP, BOT e altri titoli, pagati a famiglie, banche, fondi e investitori esteri.'},
+ {id:'ue',n:'Bilancio UE, cooperazione e altro',sn:'UE e altro',d:'Contributo al bilancio dell\'Unione europea, cooperazione allo sviluppo, altre spese generali.'}];
+const SPLIT={ps:{pens:390,fam:92,imp:8},san:{ssn:42,base:17,clin:28,forn:53,inv:12},ist:{doc:62,forn:14,inv:7,inc:9},op:{pol:28,forn:9,inv:4},dif:{mil:11,forn:7,inv:12},ae:{imp:10,inc:52,inv:40,forn:15},alt:{imp:8,forn:22,inv:20,inc:10},sg:{int:88,imp:32,forn:25,ue:32}};
+const SAL=['ssn','doc','pol','mil','imp'];
+D.forEach(d=>{d.v=F.reduce((a,f)=>a+(SPLIT[f.id][d.id]||0),0)});
+const COM={sg:.30,alt:.20,ps:.15,ae:.15,ist:.12,op:.08};
+const EAR={contr:{ps:1},irap:{san:1},addr:{san:1},imu:COM,addc:COM};
+const Fv={};F.forEach(f=>Fv[f.id]=f.v);
+const A={};const res={...Fv};
+S.forEach(s=>{A[s.id]={};F.forEach(f=>A[s.id][f.id]=0);const e=EAR[s.id];if(e){for(const k in e){A[s.id][k]=s.v*e[k];res[k]-=s.v*e[k]}}});
+const pool=S.filter(s=>!EAR[s.id]).reduce((a,s)=>a+s.v,0);
+S.filter(s=>!EAR[s.id]).forEach(s=>F.forEach(f=>A[s.id][f.id]=s.v*res[f.id]/pool));
+const COLS=[S,F,D];const byId={};COLS.forEach((c,i)=>c.forEach(n=>{n.col=i;byId[i+':'+n.id]=n}));
+const col=f=>'var(--s'+f.c+')';
+const nf=(v,d)=>v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fm=v=>v>=99.95?nf(Math.round(v),0):nf(v,1);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* flows for a selection */
+function flows(sel){
+ const sv={},fv={},dv={};S.forEach(s=>sv[s.id]=0);F.forEach(f=>fv[f.id]=0);D.forEach(d=>dv[d.id]=0);
+ const share={};F.forEach(f=>share[f.id]=0);
+ if(!sel){S.forEach(s=>sv[s.id]=s.v);F.forEach(f=>{fv[f.id]=f.v;share[f.id]=1});D.forEach(d=>dv[d.id]=d.v);return{sv,fv,dv,share}}
+ if(sel.c===0){F.forEach(f=>{fv[f.id]=A[sel.id][f.id];share[f.id]=fv[f.id]/f.v});sv[sel.id]=byId['0:'+sel.id].v}
+ if(sel.c===1){fv[sel.id]=Fv[sel.id];share[sel.id]=1}
+ if(sel.c===2){F.forEach(f=>{fv[f.id]=SPLIT[f.id][sel.id]||0;share[f.id]=fv[f.id]/f.v})}
+ F.forEach(f=>{const r=share[f.id];if(!r)return;S.forEach(s=>{if(sel.c!==0)sv[s.id]+=A[s.id][f.id]*r});
+  for(const d in SPLIT[f.id]){if(sel.c!==2)dv[d]+=SPLIT[f.id][d]*r}});
+ if(sel.c===2)dv[sel.id]=byId['2:'+sel.id].v;
+ return{sv,fv,dv,share};
+}
+let sel={c:0,id:'irpef'};
+try{const h=location.hash.slice(1);const m=/^([0-2])-([a-z]+)$/.exec(h);if(m&&byId[m[1]+':'+m[2]])sel={c:+m[1],id:m[2]};else if(h==='tutto')sel=null}catch(e){}
+/* select */
+const pick=document.getElementById('pick');
+pick.innerHTML='<option value="">Tutta la spesa</option>'+[['Entrate',S,0],['Capitoli di spesa',F,1],['Destinatari',D,2]].map(([g,arr,c])=>'<optgroup label="'+g+'">'+arr.map(n=>'<option value="'+c+'-'+n.id+'">'+esc(n.n)+'</option>').join('')+'</optgroup>').join('');
+/* sankey */
+const svg=document.getElementById('sk'),tip=document.getElementById('tip'),fig=document.getElementById('fig');
+function layout(W,H){
+ const wide=W>=700,nw=wide?14:12,pad=wide?9:7,top=30,bot=4,av=H-top-bot;
+ const L=wide?150:0,R=wide?168:0;
+ const xs=[L,0,W-R-nw];xs[1]=wide?Math.round((xs[0]+xs[2])/2-45):Math.round((W-nw)/2);
+ const k=Math.min(...COLS.map(c=>(av-(c.length-1)*pad)/TOT));
+ COLS.forEach((c,i)=>{const h=TOT*k+(c.length-1)*pad;let y=top+(av-h)/2;c.forEach(n=>{n.x=xs[i];n.y=y;n.h=Math.max(1.5,n.v*k);y+=n.v*k+pad;n.o=0;n.ii=0})});
+ const links=[];
+ S.forEach(s=>F.forEach(f=>{const v=A[s.id][f.id];if(v>0.01)links.push({a:s,b:f,v,f})}));
+ F.forEach(f=>D.forEach(d=>{const v=SPLIT[f.id][d.id]||0;if(v)links.push({a:f,b:d,v,f})}));
+ links.forEach(l=>{l.w=l.v*k;l.y0=l.a.y+l.a.o;l.a.o+=l.w;l.y1=l.b.y+l.b.ii;l.b.ii+=l.w});
+ return{wide,nw,k,links,xs,top};
+}
+function band(x0,y0,x1,y1,w){const m=(x0+x1)/2;return'M'+x0+','+y0+'C'+m+','+y0+' '+m+','+y1+' '+x1+','+y1+'L'+x1+','+(y1+w)+'C'+m+','+(y1+w)+' '+m+','+(y0+w)+' '+x0+','+(y0+w)+'Z'}
+function spread(items,gap,lo,hi){items.sort((a,b)=>a.ly-b.ly);for(let i=1;i<items.length;i++)items[i].ly=Math.max(items[i].ly,items[i-1].ly+gap);
+ if(items.length&&items[items.length-1].ly>hi){items[items.length-1].ly=hi;for(let i=items.length-2;i>=0;i--)items[i].ly=Math.min(items[i].ly,items[i+1].ly-gap)}
+ if(items.length&&items[0].ly<lo){items[0].ly=lo;for(let i=1;i<items.length;i++)items[i].ly=Math.max(items[i].ly,items[i-1].ly+gap)}}
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const g=layout(W,H),fl=flows(sel);
+ const related=n=>!sel||(n.col===0?fl.sv[n.id]>0.05:n.col===1?fl.fv[n.id]>0.05:fl.dv[n.id]>0.05);
+ let out='';
+ const hd=g.wide?[['Da dove arrivano',g.xs[0]+g.nw,'end'],['Capitoli di spesa',g.xs[1],'start'],['A chi vanno',g.xs[2],'start']]:[['Entrate',g.xs[0],'start'],['Capitoli',g.xs[1]+g.nw/2,'middle'],['Destinatari',g.xs[2]+g.nw,'end']];
+ hd.forEach(([t,x,a])=>out+='<text class="ch" x="'+x+'" y="16" text-anchor="'+a+'">'+t+'</text>');
+ g.links.forEach(l=>{
+  const x0=l.a.x+g.nw,x1=l.b.x,first=l.a.col===0;
+  let r=1;if(sel){if(sel.c===1)r=l.f.id===sel.id?1:0;else if(sel.c===0)r=first?(l.a.id===sel.id?1:0):fl.share[l.f.id];else r=first?fl.share[l.f.id]:(l.b.id===sel.id?1:0)}
+  const tipT=esc(l.a.n)+' → '+esc(l.b.n)+': '+fm(l.v)+' mld';
+  out+='<path d="'+band(x0,l.y0,x1,l.y1,l.w)+'" style="fill:'+col(l.f)+';opacity:'+(sel?0.1:0.32)+'" data-tip="'+tipT+'" data-f="'+l.f.id+'" class="hit"/>';
+  if(sel&&r>0.001)out+='<path d="'+band(x0,l.y0,x1,l.y1,l.w*r)+'" style="fill:'+col(l.f)+';opacity:.62" data-tip="'+(r<1?esc(sel?byId[sel.c+':'+sel.id].n:'')+', quota di '+tipT.replace(/: .*$/,'')+': '+fm(l.v*r)+' mld':tipT)+'" data-f="'+l.f.id+'" class="hit"/>';
+ });
+ const labs=[[],[],[]];
+ COLS.forEach((c,i)=>c.forEach(n=>{
+  const on=related(n),isSel=sel&&sel.c===i&&sel.id===n.id;
+  const fill=i===1?col(n):'var(--node)';
+  out+='<rect x="'+n.x+'" y="'+n.y+'" width="'+g.nw+'" height="'+n.h+'" rx="2" style="fill:'+fill+';opacity:'+(on?1:.3)+(isSel?';stroke:var(--acc);stroke-width:3':'')+'" data-n="'+i+'-'+n.id+'" class="hit"/>';
+  if(g.wide||i!==1)labs[i].push({n,ly:n.y+n.h/2,on,isSel});
+ }));
+ labs.forEach((arr,i)=>{spread(arr,i===1?34:16,g.top+8,H-6);arr.forEach(o=>{
+  const n=o.n;let x,a;
+  if(g.wide){x=i===0?n.x-8:n.x+g.nw+8;a=i===0?'end':'start'}else{x=i===0?n.x+g.nw+5:n.x-5;a=i===0?'start':'end'}
+  const name=n.sn,val=n.v>=10?nf(Math.round(n.v),0):nf(n.v,1);
+  const st=(o.on?'':'opacity:.45;')+(o.isSel?'font-weight:600;fill:var(--acc)':'');
+  const est=(name.length+(g.wide?val.length+1:0))*7.1+8;
+  out+='<rect class="hit" data-n="'+i+'-'+n.id+'" x="'+(a==='end'?x-est:x-4)+'" y="'+(o.ly-10)+'" width="'+est+'" height="20" fill="transparent"/>';
+  if(i===1)out+='<text x="'+x+'" y="'+(o.ly-3)+'" style="'+st+'" data-n="1-'+n.id+'" class="hit">'+esc(name)+'</text><text class="v hit" x="'+x+'" y="'+(o.ly+13)+'" data-n="1-'+n.id+'">'+val+' mld'+(sel&&sel.c!==1&&o.on?' · '+fm(fl.fv[n.id])+' da qui':'')+'</text>';
+  else out+='<text x="'+x+'" y="'+(o.ly+4)+'" text-anchor="'+a+'" style="'+st+'" data-n="'+i+'-'+n.id+'" class="hit">'+esc(name)+(g.wide?' <tspan class="v">'+val+'</tspan>':'')+'</text>';
+ })});
+ svg.innerHTML=out;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t){const [c,id]=t.dataset.n.split('-');setSel({c:+c,id})}else{const p=e.target.closest('[data-f]');if(p)setSel({c:1,id:p.dataset.f})}});
+svg.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+ tip.textContent=t.dataset.tip;const r=fig.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x>r.width-270)x=Math.max(4,x-284);tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1});
+svg.addEventListener('mouseleave',()=>tip.style.opacity=0);
+/* panel */
+const panel=document.getElementById('panel');
+function rows(title,arr,total,colour){
+ const list=arr.filter(o=>o.v>0.05).sort((a,b)=>b.v-a.v),mx=list.length?list[0].v:1;
+ return'<h3>'+title+'</h3><div class="rows">'+list.map(o=>'<button class="row" type="button" data-n="'+o.n.col+'-'+o.n.id+'"><span class="t"><span>'+esc(o.n.n)+'</span></span><span class="m"><i style="width:'+(o.v/mx*100).toFixed(1)+'%;background:'+(colour?colour(o.n):'var(--acc)')+'"></i></span><span class="n">'+fm(o.v)+' mld</span><span class="p">'+nf(o.v/total*100,1)+'%</span></button>').join('')+'</div>';
+}
+function renderPanel(){
+ const fl=flows(sel);let h='';
+ const fc=n=>col(n),toArr=(arr,m)=>arr.map(n=>({n,v:m[n.id]}));
+ if(!sel){
+  h='<h2>Tutta la spesa</h2><div class="big">'+fm(TOT)+' mld</div><div class="sub">spesa delle amministrazioni pubbliche, 2025</div><p>Pensioni e interessi da soli valgono più del 40%. Gli stipendi pubblici sono 201 miliardi, poco più di un sesto del totale.</p>'+rows('Per capitolo',toArr(F,fl.fv),TOT,fc)+rows('A chi va',toArr(D,fl.dv),TOT);
+ }else{
+  const n=byId[sel.c+':'+sel.id],T=n.v;
+  h='<h2>'+esc(n.n)+'</h2><div class="big">'+fm(T)+' mld</div><div class="sub">'+nf(T/TOT*100,1)+'% della spesa pubblica'+(sel.c===2&&SAL.includes(n.id)?' · voce di stipendi pubblici':'')+'</div><p>'+esc(n.d)+'</p>';
+  if(sel.c===0){
+   const sal=SAL.reduce((a,k)=>a+fl.dv[k],0);
+   h+='<p><strong>Su 100 € di '+esc(n.n)+'</strong>, circa '+nf(fl.dv.pens/T*100,0)+' € vanno in pensioni e '+nf(sal/T*100,0)+' € in stipendi pubblici.</p>';
+   h+=rows('Quali capitoli finanzia',toArr(F,fl.fv),T,fc)+rows('A chi arrivano i soldi',toArr(D,fl.dv),T);
+  }else if(sel.c===1){
+   h+=rows('Da quali entrate',toArr(S,fl.sv),T)+rows('A chi va',toArr(D,fl.dv),T);
+  }else{
+   h+=rows('Da quali capitoli',toArr(F,fl.fv),T,fc)+rows('Da quali entrate',toArr(S,fl.sv),T);
+  }
+  h+='<p class="hint">Le percentuali sono sul totale di questa voce.</p>';
+ }
+ panel.innerHTML=h;
+}
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){const [c,id]=b.dataset.n.split('-');setSel({c:+c,id})}});
+/* tables */
+const t1=document.getElementById('t1'),t2=document.getElementById('t2');
+t1.innerHTML='<thead><tr><th>Entrata</th>'+F.map(f=>'<th data-k="1-'+f.id+'">'+esc(f.sn)+'</th>').join('')+'<th>Totale</th></tr></thead><tbody>'+S.map(s=>'<tr data-k="0-'+s.id+'"><td>'+esc(s.n)+'</td>'+F.map(f=>'<td data-k="1-'+f.id+'">'+fm(A[s.id][f.id])+'</td>').join('')+'<td>'+fm(s.v)+'</td></tr>').join('')+'<tr class="tot"><td>Totale</td>'+F.map(f=>'<td data-k="1-'+f.id+'">'+fm(f.v)+'</td>').join('')+'<td>'+fm(TOT)+'</td></tr></tbody>';
+t2.innerHTML='<thead><tr><th>Destinatario</th>'+F.map(f=>'<th data-k="1-'+f.id+'">'+esc(f.sn)+'</th>').join('')+'<th>Totale</th></tr></thead><tbody>'+D.map(d=>'<tr data-k="2-'+d.id+'"><td>'+esc(d.n)+(SAL.includes(d.id)?' (stipendi)':'')+'</td>'+F.map(f=>'<td data-k="1-'+f.id+'">'+(SPLIT[f.id][d.id]?fm(SPLIT[f.id][d.id]):'')+'</td>').join('')+'<td>'+fm(d.v)+'</td></tr>').join('')+'<tr class="tot"><td>Totale</td>'+F.map(f=>'<td data-k="1-'+f.id+'">'+fm(f.v)+'</td>').join('')+'<td>'+fm(TOT)+'</td></tr></tbody>';
+function markTables(){const k=sel?sel.c+'-'+sel.id:'';document.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('hl',el.dataset.k===k))}
+function setSel(s){sel=s;pick.value=s?s.c+'-'+s.id:'';try{history.replaceState(null,'',s?'#'+s.c+'-'+s.id:'#tutto')}catch(e){}draw();renderPanel();markTables()}
+pick.addEventListener('change',()=>{const v=pick.value;if(!v)setSel(null);else{const [c,id]=v.split('-');setSel({c:+c,id})}});
+document.getElementById('all').addEventListener('click',()=>setSel(null));
+window.addEventListener('hashchange',()=>{const m=/^([0-2])-([a-z]+)$/.exec(location.hash.slice(1));if(m&&byId[m[1]+':'+m[2]]&&!(sel&&sel.c===+m[1]&&sel.id===m[2]))setSel({c:+m[1],id:m[2]})});
+pick.value=sel?sel.c+'-'+sel.id:'';renderPanel();markTables();draw();
+window.__check={A,S,F,D,flows};
+}
+</script>
+</body>
+</html>
