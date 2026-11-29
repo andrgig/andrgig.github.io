@@ -3,87 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'Italia in numeri</title>
-<meta name="description" content="Pagine informative e interattive sull'Italia: tasse, spesa pubblica, inflazione e salari spiegati con i dati ufficiali.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>andrgig · Progetti</title>
+<meta name="description" content="I progetti di andrgig: Leggi per me, l'app che legge ad alta voce i documenti fotografati, e L'Italia in numeri, pagine interattive su tasse, prezzi e stipendi.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef5);--mute:light-dark(#5b5e66,#a0a4b4);
-  --line:light-dark(#e4e5ea,#272a3a);--soft:light-dark(#f4f5f8,#161827);--acc:light-dark(#1d2bd8,#8d98ff)}
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f7f5,#111111);--surface:light-dark(#ffffff,#191919);--soft:light-dark(#f0f0ee,#222222);
+  --border:light-dark(#e2e2df,#2e2e2e);--ink:light-dark(#191919,#efefef);--mute:light-dark(#666666,#9c9c9c);
+  --acc:light-dark(#257de0,#338ced);--acc2:light-dark(#00866b,#00a888)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px);max-width:1120px;margin:0 auto}
-h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,5vw,60px)}
-.lead{color:var(--mute);font-size:18px;max-width:62ch;margin:14px 0 0}
-.masthead{border-bottom:2px solid var(--ink);padding-bottom:20px}
-.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
-.list{list-style:none;margin:0;padding:0}
-.item{border-bottom:1px solid var(--line)}
-.item a{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,220px);gap:8px 28px;align-items:start;
-  padding:28px 8px;color:inherit;text-decoration:none;border-radius:6px;transition:background .15s}
-.item a:hover{background:var(--soft)}
-.item a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.num{font-family:Spectral,Georgia,serif;font-size:28px;color:var(--mute);line-height:1}
-.item h2{font-size:clamp(24px,2.8vw,32px)}
-.item a:hover h2{color:var(--acc)}
-.desc{color:var(--mute);margin:8px 0 10px;max-width:62ch}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
-.stat{border-top:2px solid var(--ink);padding-top:8px}
-.stat b{display:block;font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,40px);line-height:1.05;white-space:nowrap}
-.stat span{font-size:14px;color:var(--mute)}
-.go{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--acc)}
-footer{color:var(--mute);font-size:13px}
-@media (max-width:720px){
-  .item a{grid-template-columns:36px minmax(0,1fr)}
-  .stat{grid-column:2}
-  .num{font-size:22px}
-}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(32px,6vw,72px) 20px 48px}
+h1,h2,h3{margin:0;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(34px,5vw,52px)}
+.lead{color:var(--mute);font-size:19px;max-width:60ch;margin:14px 0 0}
+.hello{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:14px}
+.badge i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.card h2{font-size:26px}
+.card p{margin:10px 0 0;color:var(--mute)}
+.card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.card li{display:flex;gap:10px;align-items:baseline}
+.card li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--border);transform:translateY(-2px)}
+.card li a{color:var(--ink);font-weight:600;text-decoration:none}
+.card li a:hover{color:var(--acc)}
+.card li span{color:var(--mute);font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.primary{background:var(--acc);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border:1px solid var(--border);color:var(--ink)}
+.btn.ghost:hover{background:var(--soft)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--border);margin-top:48px;padding-top:18px}
+footer a{color:var(--mute)}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="masthead">
-    <p class="kicker">Pagine informative</p>
-    <h1>L'Italia in numeri</h1>
-    <p class="lead">Tasse, spesa pubblica, prezzi e stipendi raccontati con i dati ufficiali. Ogni pagina è interattiva: scegli una voce, inserisci i tuoi numeri e guarda cosa cambia.</p>
-  </div>
-</header>
+<div class="wrap">
+  <header>
+    <p class="hello">Benvenuto</p>
+    <h1>I progetti di andrgig</h1>
+    <p class="lead">Piccole app e pagine informative, gratuite e senza registrazione. Funzionano dal browser, anche sul telefono.</p>
+  </header>
 
-<main class="band" style="padding-top:0">
-  <!-- Per aggiungere una pagina: copia un <li class="item">, cambia link, numero, testi e cifra. -->
-  <ol class="list">
-    <li class="item">
-      <a href="dove-vanno-le-tasse/">
-        <span class="num">01</span>
-        <div>
-          <h2>Dove vanno le tasse</h2>
-          <p class="desc">Circa 1.159 miliardi di spesa pubblica nel 2025: da dove arrivano i soldi, in quali capitoli finiscono e chi li riceve. Un terzo di ogni euro pubblico paga le pensioni.</p>
-          <div class="tags"><span class="tag">Finanza pubblica</span><span class="tag">Dati 2025</span></div>
-          <span class="go">Apri la pagina →</span>
-        </div>
-        <div class="stat"><b>1.159 mld</b><span>spesa delle amministrazioni pubbliche</span></div>
-      </a>
-    </li>
-    <li class="item">
-      <a href="impatto-inflazione-su-salari/">
-        <span class="num">02</span>
-        <div>
-          <h2>L'impatto dell'inflazione sui salari</h2>
-          <p class="desc">Quanto dovresti guadagnare oggi per avere lo stesso potere d'acquisto del 2011? Calcolatore con l'inflazione ISTAT e il fiscal drag: IRPEF, contributi, bonus e cuneo fiscale.</p>
-          <div class="tags"><span class="tag">Prezzi e salari</span><span class="tag">Calcolatore</span><span class="tag">Dati a ottobre 2026</span></div>
-          <span class="go">Apri la pagina →</span>
-        </div>
-        <div class="stat"><b>+33%</b><span>prezzi saliti dal 2011 (FOI, ottobre 2026)</span></div>
-      </a>
-    </li>
-  </ol>
-</main>
+  <main class="projects">
+    <!-- Per aggiungere un progetto: copia un <article class="card"> e cambia testi e link. -->
+    <article class="card">
+      <div class="badge"><i style="background:var(--acc2)"></i>App web</div>
+      <h2>Leggi per me</h2>
+      <p>Un'app per persone anziane o ipovedenti che faticano a leggere testi su carta. Fotografi un documento, come una ricetta medica, una lettera o una bolletta, e l'app lo legge ad alta voce. Poi puoi fare domande a voce sul documento, per esempio "puoi ripetere?" o "cosa significa…?".</p>
+      <ul>
+        <li><span>Si usa dal browser del telefono e si aggiunge alla schermata Home come un'app normale.</span></li>
+        <li><span>Usa l'intelligenza artificiale di Anthropic (Claude): serve una chiave API personale, salvata solo sul telefono.</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="Leggi-per-me/">Apri l'app</a>
+        <a class="btn ghost" href="https://github.com/andrgig/Leggi-per-me" target="_blank" rel="noopener">Istruzioni e codice</a>
+      </div>
+    </article>
 
-<footer class="band" style="padding-top:0">
-  Fonti indicate in ogni pagina. Le stime servono a dare un ordine di grandezza e non sono consulenza fiscale o finanziaria.
-</footer>
+    <article class="card">
+      <div class="badge"><i style="background:var(--acc)"></i>Pagine informative</div>
+      <h2>L'Italia in numeri</h2>
+      <p>Pagine interattive che spiegano l'Italia con i dati ufficiali: tasse, spesa pubblica, prezzi e stipendi. In ogni pagina puoi scegliere le voci o inserire i tuoi numeri. Per ora contiene:</p>
+      <ul>
+        <li><div><a href="italia-in-numeri/dove-vanno-le-tasse/">Dove vanno le tasse</a><br><span>Da dove arrivano i soldi pubblici e dove finiscono.</span></div></li>
+        <li><div><a href="italia-in-numeri/impatto-inflazione-su-salari/">L'impatto dell'inflazione sui salari</a><br><span>Quanto dovresti guadagnare oggi rispetto al 2011, fiscal drag incluso.</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="italia-in-numeri/">Vai alla sezione</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    I progetti sono pubblicati su <a href="https://github.com/andrgig" target="_blank" rel="noopener">github.com/andrgig</a>.
+  </footer>
+</div>
 </body>
 </html>

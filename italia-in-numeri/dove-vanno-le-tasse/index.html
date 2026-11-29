@@ -4,24 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dove vanno le tasse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: la pagina di grafica di un grande quotidiano economico, densa e ordinata
    IDEA il diagramma dei flussi di un rendiconto pubblico: entrate, capitoli, destinatari
    PICTURE un Sankey a tutta larghezza a tre colonne; clic su una voce per seguirne i soldi
    COLOUR bianco, inchiostro #14110f, oltremare #1d2bd8 per la selezione, otto tinte per i capitoli
-   TYPE Spectral 500 per titoli e cifre grandi, Inter per tutto il resto
+   TYPE font di sistema (come le altre pagine di L'Italia in numeri), 700 per titoli e cifre grandi
    LAYOUT titolo e cifre chiave in alto; grafico a sinistra e scheda di dettaglio a destra; su telefono impilati */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef5);--mute:light-dark(#5b5e66,#a0a4b4);--line:light-dark(#e4e5ea,#272a3a);--soft:light-dark(#f4f5f8,#161827);--acc:light-dark(#1d2bd8,#8d98ff);--node:light-dark(#3b3e46,#c4c8d6);
 --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,3.5vw,52px) max(4vw,16px);max-width:1320px;margin:0 auto}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1,h2,h3{font-family:inherit;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
 h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance;max-width:20ch}
 h2{font-size:clamp(24px,2.6vw,32px)}
 h3{font-size:19px;margin:22px 0 8px}
@@ -29,7 +26,7 @@ p{margin:.5em 0;max-width:70ch}
 .lead{color:var(--mute);font-size:17px;margin-top:12px}
 .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;border-top:2px solid var(--ink);padding-top:12px}
-.kpi b{display:block;font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(26px,2.8vw,34px);line-height:1.1;white-space:nowrap}
+.kpi b{display:block;font-family:inherit;font-weight:700;font-size:clamp(26px,2.8vw,34px);line-height:1.1;white-space:nowrap}
 .kpi span{font-size:14px;color:var(--mute)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 10px}
 .bar label{font-size:14px;color:var(--mute)}
@@ -42,13 +39,13 @@ button:hover{background:var(--soft)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start}
 .fig{position:relative;height:680px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 svg .v{fill:var(--mute)}
 svg .ch{font-weight:600;font-size:13px;fill:var(--mute)}
 svg .hit{cursor:pointer}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
 .panel{border-top:2px solid var(--ink);padding-top:12px;position:sticky;top:12px}
-.panel .big{font-family:Spectral,Georgia,serif;font-size:40px;line-height:1.05;margin:6px 0 2px}
+.panel .big{font-family:inherit;font-weight:700;font-size:40px;line-height:1.05;margin:6px 0 2px}
 .panel .sub{color:var(--mute);font-size:14px}
 .panel p{font-size:15px}
 .rows{display:grid;gap:2px}
