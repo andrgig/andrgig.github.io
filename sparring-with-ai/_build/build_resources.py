@@ -1,5 +1,7 @@
 """Builds sparring-with-ai/resources/index.html from the English prompts and templates."""
 import html, re, sys
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from nav_patch import patch
 
 OUT = sys.argv[1]
 
@@ -539,5 +541,8 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {{
 </body>
 </html>
 '''
+BASE = "https://andrgig.github.io"
+page = patch(page, "../../sparring-con-ai/risorse/", "Italiano", "it", "Back to top",
+             [("en", f"{BASE}/sparring-with-ai/resources/"), ("it", f"{BASE}/sparring-con-ai/risorse/")])
 open(OUT, "w").write(page)
 print("written", OUT, len(page))

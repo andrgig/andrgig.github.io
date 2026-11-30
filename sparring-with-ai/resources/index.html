@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompts and templates: Sparring with AI</title>
 <meta name="description" content="Every prompt and template from Sparring with AI by Andrea Gigli, free to use: Minimal S-P-R-I-N-G, the full S-P-R-I-N-G protocol, the AI Advisory Board, Evidence Triage, the Decision Canvas and the Decision Journal.">
+<link rel="alternate" hreflang="en" href="https://andrgig.github.io/sparring-with-ai/resources/">
+<link rel="alternate" hreflang="it" href="https://andrgig.github.io/sparring-con-ai/risorse/">
 <link rel="canonical" href="https://andrgig.github.io/sparring-with-ai/resources/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prompts and templates: Sparring with AI">
@@ -196,11 +198,37 @@ mark.fill{background:var(--fillbg);color:var(--you);border-radius:3px;padding:0 
   .tpl-notes{color:#4b5468}
 }
 
+
+/* sticky top bar, language switch, back to top */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topbar.scrolled{border-bottom-color:var(--rule)}
+[id]{scroll-margin-top:84px}
+.lang{font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--rule);border-radius:6px;padding:3px 10px;color:var(--ink);white-space:nowrap}
+.lang:hover{border-color:var(--ink)}
+.totop{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border-radius:999px;background:var(--ink);color:var(--paper);font:600 15px var(--sans);text-decoration:none;
+  box-shadow:0 8px 24px -10px rgba(15,26,51,.55);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--you);color:#fff}
+.totop svg{width:14px;height:14px;flex:none}
+@media (max-width:760px){
+  .topbar{position:static}
+  [id]{scroll-margin-top:12px}
+  .top{flex-wrap:wrap;gap:8px 16px;padding-bottom:12px}
+  .lang{margin-left:auto}
+  .top .nav{display:flex;order:3;width:100%;margin-left:0;gap:20px;overflow-x:auto;white-space:nowrap;padding:4px 0 6px;font-size:15px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  .top .nav::-webkit-scrollbar{display:none}
+  .top .nav a{flex:none}
+  .totop{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.totop,.topbar{transition:none}}
+@media print{.topbar,.totop{display:none !important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="topbar">
 <header class="wrap top">
   <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>Sparring with AI</a>
   <nav class="nav" aria-label="Sections">
@@ -209,7 +237,9 @@ mark.fill{background:var(--fillbg);color:var(--you);border-radius:3px;padding:0 
     <a href="#templates">Templates</a>
     <a href="../">The method</a>
   </nav>
+  <a class="lang" href="../../sparring-con-ai/risorse/" hreflang="it" lang="it">Italiano</a>
 </header>
+</div>
 
 <main id="main">
   <section class="wrap intro-block">
@@ -669,6 +699,8 @@ Short answers.</pre>
   </p>
 </footer>
 
+<a class="totop" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</a>
+
 <script>
 document.querySelectorAll('[data-copy]').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -680,6 +712,17 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
     } else { done('Select the text to copy it'); }
   });
 });
+</script>
+<script>
+(function () {
+  var btn = document.querySelector('.totop'), bar = document.querySelector('.topbar');
+  function update() {
+    btn.classList.toggle('show', window.scrollY > 600);
+    bar.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 </script>
 </body>
 </html>

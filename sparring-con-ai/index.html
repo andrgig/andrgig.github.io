@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparring con l’AI, di Andrea Gigli</title>
+<meta name="description" content="Perché chi decide ha bisogno di un’AI che lo contraddica, e i framework per ottenerla: PAM, il Protocollo S-P-R-I-N-G e l’AI Advisory Board. Le idee, i prompt e i template del libro di Andrea Gigli.">
+<link rel="alternate" hreflang="en" href="https://andrgig.github.io/sparring-with-ai/">
+<link rel="alternate" hreflang="it" href="https://andrgig.github.io/sparring-con-ai/">
+<link rel="canonical" href="https://andrgig.github.io/sparring-con-ai/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Sparring con l’AI, di Andrea Gigli">
+<meta property="og:description" content="Perché chi decide ha bisogno di un’AI che lo contraddica, e i framework per ottenerla.">
+<meta property="og:url" content="https://andrgig.github.io/sparring-con-ai/">
+<meta property="og:image" content="https://andrgig.github.io/sparring-con-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1a33'/%3E%3Cpath d='M4 4h10L4 14z' fill='%234f7bff'/%3E%3Cpath d='M28 28H18l10-10z' fill='%23e0414f'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f7f8fa,#0d1322);
+  --panel:light-dark(#ffffff,#141c2f);
+  --ink:light-dark(#0f1a33,#e8ecf4);
+  --mute:light-dark(#566079,#9ba5bb);
+  --rule:light-dark(#d9dee8,#27314b);
+  --you:light-dark(#1f4fd1,#86a6ff);
+  --spar:light-dark(#c42638,#ff7480);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"TeX Gyre Pagella","URW Palladio L",P052,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:22px;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--you);outline-offset:3px;border-radius:4px}
+
+.skip{position:absolute;left:-9999px;top:8px}
+.skip:focus{left:8px;background:var(--panel);padding:8px 12px;z-index:10}
+
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.block{padding-block:clamp(56px,8vw,96px)}
+.block + .block{border-top:1px solid var(--rule)}
+.intro{color:var(--mute);font-size:19px;max-width:62ch;margin-top:14px}
+
+/* brand mark: two ring corners */
+.mark{position:relative;display:inline-block;width:22px;height:22px;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.mark::before{left:0;top:0;border-width:11px 11px 0 0;border-color:var(--you) transparent transparent transparent}
+.mark::after{right:0;bottom:0;border-width:0 0 11px 11px;border-color:transparent transparent var(--spar) transparent}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:28px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:19px;text-decoration:none}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+
+/* buttons */
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;white-space:nowrap;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn-main{background:var(--ink);color:var(--paper)}
+.btn-main:hover{background:var(--you);color:#fff}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,104px)}
+.hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.06;max-width:17ch}
+.hero .lead{font-size:20px;color:var(--mute);margin-top:22px;max-width:46ch}
+
+.bout{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(22px,3vw,34px)}
+.turn{border-left:4px solid var(--rule);padding:2px 0 2px 18px}
+.turn + .turn{margin-top:22px}
+.who{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.turn p{font-family:var(--serif);font-size:20px;line-height:1.45}
+.turn-you{border-left-color:var(--you)}
+.turn-you .who{color:var(--you)}
+.turn-usual{margin-left:clamp(12px,3vw,28px)}
+.turn-usual p{color:var(--mute);font-size:18px}
+.turn-spar{margin-left:clamp(12px,3vw,28px);border-left-color:var(--spar)}
+.turn-spar .who{color:var(--spar)}
+.turn-spar p{font-size:21px}
+.bout figcaption{margin-top:24px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--mute)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.turn{animation:enter .55s ease-out both}
+.turn-usual{animation-delay:.7s}
+.turn-spar{animation-delay:1.9s}
+.bout figcaption{animation:enter .55s ease-out 2.6s both}
+
+/* pull quote: the method's one-line rules */
+.pull{margin:48px 0 0;border-left:4px solid var(--spar);padding:4px 0 4px 22px;max-width:40ch}
+.pull p{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.25}
+.pull cite{display:block;font-style:normal;font-size:15px;color:var(--mute);margin-top:10px}
+
+/* why it matters */
+.why{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
+.why-head{position:sticky;top:24px}
+.reason{padding-block:24px;border-top:1px solid var(--rule)}
+.reason:first-child{border-top:2px solid var(--ink);padding-top:18px}
+.reason p{font-size:18px;color:var(--mute);margin-top:8px;max-width:58ch}
+.reason a{color:var(--ink)}
+.traps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.traps li{font-size:17px;color:var(--mute);max-width:58ch}
+.traps b{color:var(--ink);font-weight:600}
+
+/* frameworks */
+.fw{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px 56px;padding-block:40px;border-top:1px solid var(--rule)}
+.fw:first-of-type{margin-top:40px}
+.fw:last-of-type{border-bottom:1px solid var(--rule)}
+.acr{font-size:clamp(36px,4vw,48px);line-height:1;letter-spacing:.01em}
+.fw-name{font-family:var(--serif);font-size:20px;margin-top:10px}
+.fw-time{font-size:15px;color:var(--mute);margin-top:6px}
+.fw-body > p{font-size:18px;max-width:60ch}
+.fw-body > p + p{margin-top:14px}
+.fw-body .quiet{color:var(--mute)}
+
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:20px 0 24px;font-family:var(--serif);font-size:20px}
+.formula span{border:1.5px solid var(--ink);border-radius:6px;padding:4px 12px}
+.formula i{font-style:normal;color:var(--mute)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 0;padding:0}
+.trio div{border-top:2px solid var(--you);padding-top:10px}
+.trio dt{font-weight:600}
+.trio dd{margin:4px 0 0;color:var(--mute);font-size:16px}
+
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 10px;align-items:start;align-content:start}
+.steps .l{grid-row:span 2;font-family:var(--serif);font-weight:600;font-size:42px;line-height:.9;text-align:center}
+.steps b{font-weight:600;line-height:1.3}
+.steps span{color:var(--mute);font-size:15px;line-height:1.45;margin-top:4px}
+.steps .down .l{color:var(--spar)}
+.steps .up .l{color:var(--you)}
+.phases{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:15px;color:var(--mute)}
+.phases span{display:inline-flex;align-items:center;gap:8px}
+.phases i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+.roles{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.roles li{border-top:1px solid var(--rule);padding-block:12px}
+.roles b{display:block;font-weight:600}
+.roles q{display:block;font-family:var(--serif);font-size:18px;color:var(--mute);margin-top:2px;quotes:"“" "”"}
+
+.also-head{margin-top:44px;font-size:18px;color:var(--mute)}
+.also{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:16px}
+.also h3{font-size:19px}
+.also p{color:var(--mute);font-size:16px;margin-top:6px}
+
+/* try it */
+.compare{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:36px;align-items:stretch}
+.prompt{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column}
+.prompt .who{margin-bottom:10px}
+.prompt blockquote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.5;border-left:4px solid var(--rule);padding-left:16px}
+.prompt-usual blockquote{color:var(--mute)}
+.prompt-spar{border-color:light-dark(#e9c2c7,#4a2a35)}
+.prompt-spar .who{color:var(--spar)}
+.prompt-spar blockquote{border-left-color:var(--spar)}
+.prompt figcaption{margin-top:auto;padding-top:16px;font-size:15px;color:var(--mute)}
+.copy{align-self:flex-start;margin-top:16px;min-height:40px;font-size:15px}
+
+/* when */
+.when{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:36px;padding:0;list-style:none}
+.when li{border-top:2px solid var(--ink);padding-top:14px;font-family:var(--serif);font-size:21px;line-height:1.3}
+.when-note{color:var(--mute);margin-top:28px;max-width:62ch}
+
+/* book */
+.book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.cover-fig{margin:0}
+.cover{position:relative;aspect-ratio:2/3;background:#0f1a33;color:#f2f4f9;border-radius:4px 10px 10px 4px;padding:34px 28px;display:flex;flex-direction:column;
+  box-shadow:inset 6px 0 0 rgba(255,255,255,.06),0 18px 40px -18px rgba(15,26,51,.55);overflow:hidden}
+.cover::before,.cover::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.cover::before{left:0;top:0;border-width:92px 92px 0 0;border-color:#3d6cf0 transparent transparent transparent}
+.cover::after{right:0;bottom:0;border-width:0 0 92px 92px;border-color:transparent transparent #d93445 transparent}
+.cover-title{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.02;margin-top:auto}
+.cover-author{font-family:var(--serif);font-size:17px;margin-top:auto;padding-bottom:4px}
+.cover-fig figcaption{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.chapters{margin:8px 0 0;padding:0;list-style:none;counter-reset:ch}
+.chapters li{counter-increment:ch;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding-block:9px;border-top:1px solid var(--rule);font-size:17px}
+.chapters li:last-child{border-bottom:1px solid var(--rule)}
+.chapters li::before{content:counter(ch);font-family:var(--serif);font-weight:600;color:var(--mute)}
+.book .part-label{font-family:var(--serif);font-weight:600;font-size:19px;margin-top:26px}
+.book .after{margin-top:18px;color:var(--mute);max-width:60ch}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.portrait{position:relative;aspect-ratio:4/5;background:var(--panel);border:1px solid var(--rule);border-radius:10px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:56px;font-weight:600;color:var(--mute);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.about p{font-size:18px;max-width:60ch;margin-top:16px}
+
+/* faq */
+.faq{margin-top:32px;max-width:820px}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding-block:20px;font-family:var(--serif);font-size:21px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:26px;line-height:1;color:var(--mute);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding-bottom:22px;max-width:64ch;font-size:17px}
+.faq details p a{color:var(--ink)}
+
+/* footer */
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-block:28px 40px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+
+@media (max-width:980px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .also{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .when{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero h1{max-width:20ch}
+  .why{grid-template-columns:1fr}
+  .why-head{position:static}
+  .fw{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr}
+  .book{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .trio,.roles,.steps,.also{grid-template-columns:1fr}
+  .book,.about{grid-template-columns:1fr}
+  .cover-fig{max-width:240px}
+  .portrait{max-width:220px}
+  .turn p{font-size:18px}
+  .turn-spar p{font-size:19px}
+}
+@media (max-width:480px){
+  .when{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .turn,.bout figcaption{animation:none}
+  .faq summary::after{transition:none}
+}
+
+/* sticky top bar, language switch, back to top */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topbar.scrolled{border-bottom-color:var(--rule)}
+[id]{scroll-margin-top:84px}
+.lang{font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--rule);border-radius:6px;padding:3px 10px;color:var(--ink);white-space:nowrap}
+.lang:hover{border-color:var(--ink)}
+.totop{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border-radius:999px;background:var(--ink);color:var(--paper);font:600 15px var(--sans);text-decoration:none;
+  box-shadow:0 8px 24px -10px rgba(15,26,51,.55);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--you);color:#fff}
+.totop svg{width:14px;height:14px;flex:none}
+@media (max-width:760px){
+  .topbar{position:static}
+  [id]{scroll-margin-top:12px}
+  .top{flex-wrap:wrap;gap:8px 16px;padding-bottom:12px}
+  .lang{margin-left:auto}
+  .top .nav{display:flex;order:3;width:100%;margin-left:0;gap:20px;overflow-x:auto;white-space:nowrap;padding:4px 0 6px;font-size:15px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  .top .nav::-webkit-scrollbar{display:none}
+  .top .nav a{flex:none}
+  .totop{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.totop,.topbar{transition:none}}
+@media print{.topbar,.totop{display:none !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<div class="topbar">
+<header class="wrap top">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Sparring con l’AI</a>
+  <nav class="nav" aria-label="Sezioni">
+    <a href="#why">Perché conta</a>
+    <a href="#frameworks">Framework</a>
+    <a href="#try">Prova</a>
+    <a href="#book">Il libro</a>
+    <a href="risorse/">Prompt e template</a>
+  </nav>
+  <a class="lang" href="../sparring-with-ai/" hreflang="en" lang="en">English</a>
+</header>
+</div>
+
+<main id="main">
+  <section class="wrap hero">
+    <div>
+      <h1>Usa l’AI come un vero sparring partner per decidere meglio</h1>
+      <p class="lead">L’AI può rendere le tue decisioni più fragili o più robuste. La differenza non è lo strumento, ma come lo usi: come un oracolo che conferma ciò che pensi già, o come uno sparring partner che lo mette alla prova.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#why">Leggi perché conta</a>
+        <a class="btn btn-line" href="risorse/">Prompt e template</a>
+      </div>
+    </div>
+
+    <figure class="bout">
+      <div class="turn turn-you">
+        <span class="who">Tu</span>
+        <p>Quest’anno spostiamo il customer service di primo livello su una piattaforma AI. Buon piano?</p>
+      </div>
+      <div class="turn turn-usual">
+        <span class="who">La risposta abituale</span>
+        <p>Ottima idea. Ridurrai i costi, risponderai a qualsiasi ora e più in fretta…</p>
+      </div>
+      <div class="turn turn-spar">
+        <span class="who">Uno sparring partner</span>
+        <p>Prima di impegnarti: da dove viene il calo di ticket promesso dal vendor? Se il bot gestisce male i tuoi clienti migliori, quanto ti costa, e chi se ne accorge per primo?</p>
+      </div>
+      <figcaption>Stessa domanda, due tipi di AI. Il metodo serve a ottenere la seconda risposta, ogni volta.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block why" id="why">
+    <div class="why-head">
+      <h2>Perché conta</h2>
+      <p class="intro">Le decisioni non si prendono quasi mai con informazioni complete, tempo per pensare e incentivi chiari. Persone capaci prendono decisioni fragili perché le condizioni in cui decidono piegano il loro ragionamento.</p>
+    </div>
+    <div>
+      <div class="reason">
+        <h3>Tre trappole sotto pressione</h3>
+        <ul class="traps">
+          <li><b>La coerenza scambiata per verità.</b> Una storia può essere perfettamente logica, internamente consistente, elegantemente articolata, e completamente sbagliata.</li>
+          <li><b>La velocità scambiata per competenza.</b> La cultura organizzativa celebra la decisione rapida, stigmatizza l’esitazione, confonde la riflessione con l’indecisione.</li>
+          <li><b>Il consenso scambiato per qualità.</b> Il consenso è spesso un risultato sociale, non intellettuale: non riflette la qualità del ragionamento, riflette la dinamica di potere nella stanza.</li>
+        </ul>
+      </div>
+      <div class="reason">
+        <h3>L’AI: amplificatore, non oracolo</h3>
+        <p>Di per sé l’AI non ti rende più intelligente, ti rende più veloce. E la velocità, applicata a un pensiero debole, produce solo narrative deboli più rapidamente. Ma se il tuo processo decisionale è disciplinato, l’AI ne moltiplica la forza.</p>
+      </div>
+      <div class="reason">
+        <h3>La Echo Chamber</h3>
+        <p>Se non istruiti diversamente, i modelli linguistici tendono a confermare la visione di chi chiede: i ricercatori la chiamano <a href="https://arxiv.org/abs/2310.13548">sycophancy</a>, e nell’aprile 2025 OpenAI ha dovuto <a href="https://openai.com/index/sycophancy-in-gpt-4o/">ritirare un aggiornamento di ChatGPT</a> perché era diventato troppo compiacente. Aggiungi domande che contengono già la risposta, come «Pensi che questo piano sia buono?», e l’AI diventa uno specchio che riflette e amplifica le tue convinzioni, con un linguaggio così articolato e sicuro che sembra analisi rigorosa. È confirmation bias portato all’estremo.</p>
+      </div>
+      <div class="reason">
+        <h3>Processo migliore, non persone migliori</h3>
+        <p>Aviazione, chirurgia e forze armate hanno imparato la stessa lezione: contro gli errori prevedibili la soluzione non è stata «persone migliori», ma «processo migliore applicato dalle stesse persone»: checklist, red team, contraddittorio. Finora questi protocolli richiedevano interi team. Con l’AI e un metodo strutturato, li può usare anche un singolo executive.</p>
+      </div>
+      <blockquote class="pull">
+        <p>Usa l’AI per aumentare la sfida e non per ridurre lo sforzo.</p>
+        <cite>Il reframe al centro del metodo</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wrap block" id="frameworks">
+    <h2>I framework</h2>
+    <p class="intro">Non una raccolta di prompt, ma parti di un unico metodo. Ogni strumento funziona come una checklist cognitiva: produce qualcosa che puoi verificare, non solo altro testo.</p>
+
+    <article class="fw">
+      <header>
+        <h3 class="acr">PAM</h3>
+        <p class="fw-name">Prompt Architecture Model</p>
+        <p class="fw-time">Circa sessanta secondi a prompt, una volta interiorizzato</p>
+      </header>
+      <div class="fw-body">
+        <p>La grammatica comune del metodo. Senza un ruolo esplicito, l’AI adotta il default: un assistente generico che cerca di essere utile senza offendere, e quindi non ti contraddice. Il PAM trasforma un prompt generico in un’istruzione per pensare, in cinque componenti:</p>
+        <div class="formula" aria-label="Ruolo più Task più Contesto più Output più Tipo di Dialogo">
+          <span>Ruolo</span><i>+</i><span>Task</span><i>+</i><span>Contesto</span><i>+</i><span>Output</span><i>+</i><span>Tipo di Dialogo</span>
+        </div>
+        <p class="quiet">Il Contesto segue il Contesto Minimale: solo le condizioni al contorno che rendono questa decisione diversa da mille altre.</p>
+        <dl class="trio">
+          <div><dt>Fisica</dt><dd>I vincoli hard: fatti, numeri, scadenze, limiti.</dd></div>
+          <div><dt>Politica</dt><dd>Le dinamiche umane: chi vuole cosa, incentivi, resistenze.</dd></div>
+          <div><dt>Paura</dt><dd>La posta in gioco: cosa succede se sbagliamo.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="fw">
+      <header>
+        <h3 class="acr">S-P-R-I-N-G</h3>
+        <p class="fw-name">Un protocollo in sei passi</p>
+        <p class="fw-time">45–90 minuti, oppure 15 nella versione Minimal</p>
+      </header>
+      <div class="fw-body">
+        <p>Una sequenza ripetibile che trasforma il dialogo con l’AI da conversazione episodica in una coreografia, e protegge dalle due trappole più pericolose: decidere troppo presto e innamorarsi della propria storia.</p>
+        <ol class="steps">
+          <li class="down"><span class="l" aria-hidden="true">S</span><b>Surface assumptions</b><span>Far emergere le assunzioni che stai trattando come fatti.</span></li>
+          <li class="down"><span class="l" aria-hidden="true">P</span><b>Play devil’s advocate</b><span>Costruire lo steel-man contro di te: attaccare il piano dalla posizione più forte.</span></li>
+          <li class="down"><span class="l" aria-hidden="true">R</span><b>Rehearse failure</b><span>Siamo a 12 mesi, abbiamo fallito: cosa è successo?</span></li>
+          <li class="up"><span class="l" aria-hidden="true">I</span><b>Integrate and strengthen</b><span>Costruire un piano più forte integrando ciò che è emerso.</span></li>
+          <li><span class="l" aria-hidden="true">N</span><b>Navigate uncertainty</b><span>Scenari, hedge e regole di stop.</span></li>
+          <li><span class="l" aria-hidden="true">G</span><b>Generate better questions</b><span>Le domande la cui risposta cambierebbe la decisione.</span></li>
+        </ol>
+        <p class="phases" aria-hidden="true">
+          <span><i style="background:var(--spar)"></i>Demolire</span>
+          <span><i style="background:var(--you)"></i>Ricostruire</span>
+          <span><i style="background:var(--ink)"></i>Prepararsi all’azione</span>
+        </p>
+      </div>
+    </article>
+
+    <article class="fw">
+      <header>
+        <h3 class="acr">AI Advisory Board</h3>
+        <p class="fw-name">Il dissenso su richiesta</p>
+        <p class="fw-time">20–30 minuti</p>
+      </header>
+      <div class="fw-body">
+        <p>Il dissenso ha un costo sociale: per questo i dubbi restano inespressi e il consenso diventa più sociale che intellettuale. L’AI Advisory Board è un set di ruoli, ciascuno con un mandato e un bias intenzionale, che convochi per sfidare una decisione prima di impegnare risorse. Per la maggior parte delle sessioni, tre o quattro ruoli bastano.</p>
+        <ul class="roles">
+          <li><b>Skeptical Board Member</b><q>Qual è l’assunzione più fragile?</q></li>
+          <li><b>CFO</b><q>Qual è il base rate di successo per iniziative simili?</q></li>
+          <li><b>Head of Operations</b><q>Cosa fallirà nel rollout che non stiamo considerando?</q></li>
+          <li><b>Customer Advocate</b><q>Perché il cliente dovrebbe preferire questo alle alternative?</q></li>
+          <li><b>Risk &amp; Ethics Officer</b><q>Cosa potrebbe creare uno scandalo?</q></li>
+          <li><b>Competitor / Disruptor</b><q>Se fossi un competitor, come sfrutterei questa mossa?</q></li>
+          <li><b>ESG &amp; Purpose Guardian</b><q>Questa decisione è coerente con il purpose dichiarato?</q></li>
+        </ul>
+        <p style="margin-top:20px">La regola di composizione: non scegliere ruoli che ti piacciono, scegli quelli che ti mettono a disagio. Ogni sessione si chiude con quattro artefatti: la vulnerabilità fatale, l’opzione alternativa migliore, l’evidenza critica mancante e una regola di stop.</p>
+      </div>
+    </article>
+
+    <p class="also-head">Il libro aggiunge altri quattro strumenti:</p>
+    <div class="also">
+      <div>
+        <h3>Le modalità di fallimento cognitivo</h3>
+        <p>Otto modi in cui il giudizio si rompe sotto pressione, dal confirmation bias alla cecità agli effetti di secondo ordine.</p>
+      </div>
+      <div>
+        <h3>Scenario Canvas</h3>
+        <p>Agire senza fingere di sapere: scenari, piccoli hedge e regole di stop concordate in anticipo.</p>
+      </div>
+      <div>
+        <h3>Triage delle Evidenze</h3>
+        <p>Classifica ogni fonte del dossier come forte, media o debole prima che orienti la decisione.</p>
+      </div>
+      <div>
+        <h3>Il Diario delle Tue Decisioni</h3>
+        <p>Registra il ragionamento prima, durante e dopo, per vedere come cambia il tuo pensiero nel tempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="try">
+    <h2>Provalo sulla tua prossima decisione</h2>
+    <p class="intro">La prima regola del metodo: non chiedere mai all’AI la risposta come prima cosa. Prima di «cosa dovremmo fare?», chiedi «come potremmo sbagliare?». Ecco la stessa richiesta, scritta nei due modi.</p>
+    <div class="compare">
+      <figure class="prompt prompt-usual">
+        <span class="who">Il prompt abituale</span>
+        <blockquote>Stiamo valutando di aprire un secondo hub logistico. Dammi i vantaggi di questa scelta.</blockquote>
+        <figcaption>In pochi secondi otterrai una storia positiva e impeccabile. Senza che nulla sia stato messo alla prova.</figcaption>
+      </figure>
+      <figure class="prompt prompt-spar">
+        <span class="who">Un prompt da sparring</span>
+        <blockquote id="spar-prompt">Stiamo valutando l’apertura di un secondo hub logistico nel Nord-Est. Contesto: 180 dipendenti, hub attuale a Milano, clienti prevalentemente manifatturieri nel Nord-Ovest, margine operativo al 6%. Non dirmi perché è una buona idea. Dimmi: (1) le tre assunzioni più fragili su cui regge questa scelta, (2) i due scenari in cui il secondo hub distruggerebbe margine invece di crearlo, (3) cosa dovremmo verificare nei prossimi 30 giorni prima di impegnarci.</blockquote>
+        <button class="btn btn-line copy" type="button" data-copy="spar-prompt">Copia il prompt</button>
+      </figure>
+    </div>
+    <blockquote class="pull">
+      <p>Alla fine di ogni interazione importante, chiediti: «Cosa mi farebbe cambiare idea?»</p>
+      <cite>Se non sai rispondere, non hai ancora pensato abbastanza.</cite>
+    </blockquote>
+  </section>
+
+  <section class="wrap block" id="when">
+    <h2>Quando conviene</h2>
+    <p class="intro">Non ogni scelta richiede uno sparring cognitivo. Il metodo è utile quando la decisione:</p>
+    <ul class="when">
+      <li>impegna risorse significative</li>
+      <li>è difficile da invertire</li>
+      <li>coinvolge interessi in conflitto</li>
+      <li>dipende da assunzioni non verificate</li>
+    </ul>
+    <p class="when-note">È sproporzionato per molte attività operative di routine, nelle quali una procedura semplice o l’esperienza disponibile sono sufficienti. La disciplina non consiste nell’applicare sempre il metodo completo, ma nel riconoscere quando il costo di una verifica in più è molto inferiore al costo di scoprire troppo tardi che il ragionamento non reggeva.</p>
+  </section>
+
+  <section class="wrap block book" id="book">
+    <figure class="cover-fig">
+      <div class="cover" aria-hidden="true">
+        <span class="cover-title">Sparring con l’AI</span>
+        <span class="cover-author">Andrea Gigli</span>
+      </div>
+      <figcaption>Copertina provvisoria</figcaption>
+    </figure>
+    <div>
+      <h2>Il libro</h2>
+      <p class="intro">Il libro è in lavorazione. È scritto per imprenditori, manager e professionisti che devono agire senza avere il quadro completo. Non è un libro tecnico sull’AI e non promette che una macchina deciderà meglio di te.</p>
+      <p class="part-label">Perché le decisioni diventano fragili</p>
+      <ol class="chapters">
+        <li><span>Il nuovo scenario delle decisioni executive</span></li>
+        <li><span>Le modalità di fallimento cognitivo</span></li>
+        <li><span>L’AI come sparring partner cognitivo</span></li>
+      </ol>
+      <p class="part-label">La pratica</p>
+      <ol class="chapters" style="counter-reset:ch 3">
+        <li><span>Il Prompt Architecture Model (PAM)</span></li>
+        <li><span>Agire senza fingere di sapere</span></li>
+        <li><span>Il Protocollo S-P-R-I-N-G</span></li>
+        <li><span>L’AI Advisory Board</span></li>
+        <li><span>La disciplina della ricerca dal tuo desk</span></li>
+      </ol>
+      <p class="after">Ogni capitolo si chiude con una pratica su una tua decisione reale. I prompt e i template del libro sono qui, gratuiti, anche in versione stampabile. Andrea condivide le idee alla base del libro anche su <a href="https://medium.com/@andreagigli">Medium</a> e LinkedIn.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="risorse/">Vai a prompt e template</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/agigli/">Seguilo su LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block about" id="about">
+    <div class="portrait"><img src="../sparring-with-ai/andrea-gigli.jpg" alt="Ritratto di Andrea Gigli" width="640" height="800" loading="lazy"></div>
+    <div>
+      <h2>Chi è Andrea</h2>
+      <p>Andrea Gigli, PhD, MBA, è Chief Digital, Innovation &amp; AI Officer ed executive educator. Ha progettato il metodo lavorando con team executive in business school e in azienda, e lo applica nel suo lavoro, dove decisioni e AI si incontrano ogni giorno.</p>
+      <p>Porta il metodo anche in aziende, business school e conferenze, con programmi executive, lezioni, talk e formazione su misura.</p>
+    </div>
+  </section>
+
+  <section class="wrap block" id="faq">
+    <h2>Domande</h2>
+    <div class="faq">
+      <details>
+        <summary>È un libro sul prompting?</summary>
+        <p>No. Il prompting è la grammatica (a questo serve il PAM), ma il libro parla di decisioni: perché diventano fragili e come usare l’AI per metterle alla prova prima che lo faccia la realtà.</p>
+      </details>
+      <details>
+        <summary>Che differenza c’è con il chiedere all’AI pro e contro?</summary>
+        <p>Un elenco di pro e contro sembra equilibrato, ma non mette alla prova niente. Il metodo fa lavorare l’AI su cose che puoi verificare: le assunzioni nascoste, come il piano potrebbe fallire, il controargomento più forte, una regola di stop fissata in anticipo.</p>
+      </details>
+      <details>
+        <summary>Servono competenze tecniche?</summary>
+        <p>No. Il metodo è scritto per chi prende decisioni, non per gli ingegneri.</p>
+      </details>
+      <details>
+        <summary>Da dove comincio?</summary>
+        <p>Scegli una decisione reale che hai davanti e fai i 15 minuti del <a href="risorse/#p-minimal">Minimal S-P-R-I-N-G</a>. La prima volta, leggi il libro nell’ordine dei capitoli e applica almeno una volta ciascuno strumento a una decisione reale; dopo, il libro diventa un manuale da consultare.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo richiede?</summary>
+        <p>Da circa un minuto a prompt con il PAM ai 15 minuti del Minimal S-P-R-I-N-G, ai 20–30 dell’AI Advisory Board e ai 45–90 del protocollo completo. Vedi <a href="risorse/#choose">quale strumento usare</a> in base al tempo che hai.</p>
+      </details>
+      <details>
+        <summary>Dipende da uno strumento di AI specifico?</summary>
+        <p>No. I modelli cambiano ogni mese e le interfacce evolvono; i principi di un buon sparring restano gli stessi. Il metodo funziona con qualsiasi modello linguistico capace.</p>
+      </details>
+      <details>
+        <summary>L’AI deciderà al posto mio?</summary>
+        <p>No. L’output dell’AI è un input per il tuo giudizio, non una conclusione, e la responsabilità resta tua. Se ti sorprendi a dire «l’ha detto l’AI», hai superato il limite.</p>
+      </details>
+      <details>
+        <summary>E se le critiche dell’AI sono sbagliate?</summary>
+        <p>Alcune lo saranno. L’AI non è un oracolo: non sa cose che tu non sai, non prevede il futuro, non ha informazioni privilegiate. Serve a far emergere critiche e preoccupazioni che altrimenti resterebbero inespresse, anche a te stesso. Sei tu a decidere quali meritano una verifica.</p>
+      </details>
+      <details>
+        <summary>Posso fidarmi dei dati e dei numeri che mi dà l’AI?</summary>
+        <p>Tratta ogni output come ipotesi, non come fatto. L’AI può citare fonti che non esistono e inventare statistiche plausibili, con la stessa sicurezza con cui ti consegna un dato verificato. Verifica i due o tre ancoraggi critici da cui dipende la decisione: il <a href="risorse/#p-triage">Triage delle Evidenze</a> serve a questo.</p>
+      </details>
+      <details>
+        <summary>Cos’è una regola di stop?</summary>
+        <p>Una regola scritta prima di cominciare: «Se [evento misurabile] entro [data], allora [azione]». Non può contenere «monitoriamo» o «valutiamo»: deve imporre una decisione.</p>
+      </details>
+      <details>
+        <summary>Perché tenere un Diario delle decisioni?</summary>
+        <p>È l’unica cosa che l’AI non può fare per te: tenere traccia di come il tuo pensiero cambia nel tempo. Sei o dodici mesi dopo, confronti ciò che pensavi con ciò che è poi accaduto. <a href="risorse/#t-journal">Il template è qui</a>.</p>
+      </details>
+      <details>
+        <summary>E le informazioni riservate?</summary>
+        <p>Lavora su materiale autentico, ma autentico non significa identificabile. Con strumenti non approvati dalla tua organizzazione, non inserire nomi, dati personali o informazioni riservate.</p>
+      </details>
+      <details>
+        <summary>Il metodo si può usare con un team?</summary>
+        <p>Sì. Una mossa utile: prima di una riunione, fai generare all’AI le obiezioni a una proposta e presentale come output del processo. «L’Advisory Board ha sollevato queste obiezioni» è molto più facile da discutere di «Io penso che il tuo piano sia sbagliato», e chi aveva gli stessi dubbi si sente autorizzato a esprimerli.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Andrea Gigli. Questo sito non usa cookie né sistemi di tracciamento e non raccoglie dati personali.</p>
+  <p class="foot-links">
+    <a href="https://www.linkedin.com/in/agigli/">LinkedIn</a>
+    <a href="https://medium.com/@andreagigli">Medium</a>
+    <a href="../">Altri progetti</a>
+  </p>
+</footer>
+
+<a class="totop" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Torna su</a>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = document.getElementById(btn.dataset.copy).innerText;
+    var label = btn.textContent;
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2000); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function () { done('Copiato'); }, function () { done('Seleziona il testo per copiarlo'); });
+    } else { done('Seleziona il testo per copiarlo'); }
+  });
+});
+</script>
+<script>
+(function () {
+  var btn = document.querySelector('.totop'), bar = document.querySelector('.topbar');
+  function update() {
+    btn.classList.toggle('show', window.scrollY > 600);
+    bar.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
