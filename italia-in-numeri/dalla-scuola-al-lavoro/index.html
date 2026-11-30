@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalla scuola al lavoro – L'Italia in numeri</title>
+<meta name="description" content="Cosa studiano gli italiani e cosa fanno dopo: diploma, ITS, università, lavoro e stipendi per gruppo di laurea, cosa cercano le imprese e quanto sono esposte all'intelligenza artificiale le professioni a cui portano gli studi.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececea; --axis:#9a9a9a;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --ref:#8a8a8a;
+  --accent:#257de0; --good:#006c10; --bad:#c0302f;
+  --q1:#cce3fd; --q2:#9dc8f7; --q3:#6aabf1; --q4:#338ced; --q5:#2370cd; --q6:#0f4a96;
+  --xN:#dcdcd8; --xM:#bcbcb6; --x1:#f4b48a; --x2:#f2a06a; --x3:#e0662a; --x4:#a3410f;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --ref:#8c8c8c;
+    --accent:#338ced; --good:#3fc256; --bad:#eb6263;
+    --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7;
+    --xN:#333333; --xM:#4d4d4d; --x1:#5c2d14; --x2:#8f421a; --x3:#d4621f; --x4:#f7a36b; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --ref:#8c8c8c;
+  --accent:#338ced; --good:#3fc256; --bad:#eb6263;
+  --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7;
+  --xN:#333333; --xM:#4d4d4d; --x1:#5c2d14; --x2:#8f421a; --x3:#d4621f; --x4:#f7a36b; --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{flex:none;color:var(--text-secondary);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.menu a:hover,nav.menu a.active{color:var(--text-primary);background:var(--surface-2)}
+button.theme{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+section{margin:0 0 56px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--text-secondary);font-size:18px;max-width:760px;margin:0 0 24px}
+.sub{color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.kpi .label{color:var(--text-secondary);font-size:13px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
+.kpi .note{color:var(--text-secondary);font-size:13px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--text-secondary);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:200px;opacity:0;transition:opacity .1s;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .row span:last-child{font-weight:600;color:var(--text-primary)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--surface-1);color:var(--text-secondary);padding:8px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--text-primary);font-weight:600}
+.bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar-row .lbl{font-size:14px;color:var(--text-secondary)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.note-box{border:1px dashed var(--border);border-radius:12px;padding:12px 16px;color:var(--text-secondary);font-size:14px;background:var(--surface-1)}
+footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+small.muted,.muted{color:var(--text-secondary)}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scrollx .chart{min-width:980px}
+.hint{display:none;font-size:13px;color:var(--text-secondary);margin:6px 0 0}
+@media (max-width:800px){.hint{display:block}}
+/* waffle */
+.waffles{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:240px;aspect-ratio:1}
+.waffle i{border-radius:3px;background:var(--grid)}
+.wf h3{font-size:15px;margin:0 0 8px}
+.wf .cap{font-size:13px;color:var(--text-secondary);margin-top:8px}
+.wf .cap b{color:var(--text-primary)}
+/* righe a barre */
+.rows{display:grid;gap:2px}
+.rw{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;font-size:14px}
+.rw.click{cursor:pointer}
+.rw.click:hover,.rw.sel{background:var(--surface-2)}
+.rw .nm{line-height:1.25}
+.rw .bar{display:flex;height:16px;gap:2px}
+.rw .bar i{display:block;height:100%;min-width:0}
+.rw .bar i:first-child{border-radius:4px 0 0 4px}.rw .bar i:last-child{border-radius:0 4px 4px 0}
+.rw .bar i:only-child{border-radius:4px}
+.rw .v{text-align:right;font-weight:600}
+.rw .v small{display:block;font-weight:400;color:var(--text-secondary);font-size:12px}
+@media (max-width:560px){.rw{grid-template-columns:minmax(0,1fr) 58px}.rw .bar{grid-column:1/-1;grid-row:2}}
+/* chips professioni */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--border);border-radius:999px;padding:3px 10px 3px 6px;background:var(--surface-1)}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid color-mix(in srgb,var(--text-primary) 20%,transparent)}
+.chip small{color:var(--text-secondary)}
+.ptable td,.ptable th{padding:6px 8px;text-align:left}.ptable td:nth-child(4),.ptable th:nth-child(4){text-align:right}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid color-mix(in srgb,var(--text-primary) 15%,transparent)}
+/* esploratore */
+.steps{display:grid;gap:16px}
+.step h3{display:flex;gap:10px;align-items:center}
+.step h3 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:14px}
+select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:9px 12px;max-width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:8px}
+.out .card{padding:14px 16px}
+.stack{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0 6px;gap:2px}
+.stack div{height:100%;min-width:2px}
+.stack-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--text-secondary)}
+.stack-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.measures{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.measures .card h3{font-size:16px}
+.measures .card p{margin:6px 0 0;font-size:15px}
+.measures .card .big{font-size:26px;font-weight:700;line-height:1.15;margin:6px 0 0}
+@media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../" title="Tutte le pagine">←<span class="brand-txt"> L'Italia in numeri</span></a>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#istruzione">Quanto studiamo</a>
+      <a href="#percorso">Il percorso</a>
+      <a href="#scelte">Cosa scegliamo</a>
+      <a href="#esiti">Dopo la laurea</a>
+      <a href="#ia">L'IA e le professioni</a>
+      <a href="#imprese">Cosa cercano le imprese</a>
+      <a href="#esplora">Scegli il percorso</a>
+      <a href="#metodo">Metodo e fonti</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambia tema">◐ Tema</button>
+  </div>
+</header>
+
+<main>
+<section id="sintesi">
+  <h1>Dalla scuola al lavoro</h1>
+  <p class="lead">Cosa studiano gli italiani dopo la scuola superiore, quanti lavorano e quanto guadagnano dopo il diploma, un ITS o una laurea, cosa cercano le imprese e quanto sono esposte all'intelligenza artificiale le professioni a cui portano gli studi.</p>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="label">Laureati tra i 25 e i 64 anni</div><div class="value">22,3%</div><div class="note">Media UE 36,9% (ISTAT, 2025)</div></div>
+    <div class="card kpi"><div class="label">Lavora, tra i 25-64enni</div><div class="value">85% <span class="muted" style="font-size:17px;font-weight:500">vs 75%</span></div><div class="note">Tra i laureati, contro i diplomati; il 56% tra chi ha al più la licenza media</div></div>
+    <div class="card kpi"><div class="label">Nuove matricole all'università</div><div class="value">356mila</div><div class="note">Anno accademico 2025/26, −1,7% rispetto all'anno prima (MUR)</div></div>
+    <div class="card kpi"><div class="label">Laureati difficili da trovare</div><div class="value">1 su 2</div><div class="note">Delle 673mila assunzioni di laureati programmate dalle imprese nel 2025 (Excelsior)</div></div>
+  </div>
+</section>
+
+<section id="istruzione">
+  <h2>Quanto studiamo</h2>
+  <p class="sub">Su 100 persone tra i 25 e i 64 anni, ecco il titolo di studio più alto. Rispetto alla media europea l'Italia ha molti meno laureati e molte più persone che si sono fermate alla licenza media.</p>
+  <div class="card">
+    <div class="legend" id="lgTitoli"></div>
+    <div class="waffles" id="wfTitoli"></div>
+  </div>
+  <div class="grid kpis" style="margin-top:16px">
+    <div class="card kpi"><div class="label">Laureati tra i 25 e i 34 anni</div><div class="value">31,1%</div><div class="note">UE 44,8%; Francia 56,0%, Spagna 52,5%, Germania 40,9%</div></div>
+    <div class="card kpi"><div class="label">Lasciano presto gli studi</div><div class="value">8,2%</div><div class="note">18-24enni senza diploma né qualifica e fuori dalla formazione. UE 9,1%</div></div>
+    <div class="card kpi"><div class="label">NEET, 15-29 anni</div><div class="value">13,3%</div><div class="note">Né al lavoro né in formazione; UE 11,0%. In calo dal 16,1% del 2023</div></div>
+    <div class="card kpi"><div class="label">Lavora, a 1-3 anni dal titolo</div><div class="value">63% <span class="muted" style="font-size:17px;font-weight:500">e 79%</span></div><div class="note">Neodiplomati e neolaureati di 20-34 anni; nella UE 77% e 87%</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Chi studia di più lavora di più</h3>
+    <p class="sub" style="margin-bottom:12px">Su 100 persone di 25-64 anni con ciascun titolo, quante hanno un lavoro (ISTAT, 2025).</p>
+    <div class="waffles" id="wfOcc"></div>
+  </div>
+</section>
+
+<section id="percorso">
+  <h2>Il percorso, tappa per tappa</h2>
+  <p class="sub">Cosa fanno i diplomati un anno dopo la maturità, cosa fanno i laureati triennali un anno dopo la laurea e quanti magistrali lavorano dopo cinque anni. Ogni tappa riguarda un gruppo di persone diverso, osservato in anni diversi: le frecce tratteggiate collegano le tappe, ma non seguono le stesse persone.</p>
+  <div class="bar-row"><span class="lbl">Scuola superiore:</span><div class="seg" id="flowSeg"></div></div>
+  <div class="card">
+    <div class="scrollx"><div class="chart" id="flow"></div></div>
+    <p class="hint">Scorri il diagramma di lato per vederlo tutto.</p>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>ITS Academy</h3><p style="margin:0">Corsi post-diploma di due o tre anni, progettati con le imprese. A un anno dal diploma si è iscritto a un ITS il <strong id="itsShare">5,8%</strong> dei diplomati. Dei 9.991 diplomati ITS del 2024, l'<strong>80%</strong> ha un contratto entro 12 mesi e nel 93% dei casi il lavoro è coerente con il corso (INDIRE).</p></div>
+    <div class="card"><h3>Chi non studia e non lavora</h3><p style="margin:0">A un anno dal diploma non studia all'università e non lavora l'<strong id="neShare">11,5%</strong> dei diplomati: una parte segue altri corsi, come gli ITS. Tra i 15 e i 29 anni i NEET, cioè chi non lavora e non studia, sono il 13,3%.</p></div>
+  </div>
+</section>
+
+<section id="scelte">
+  <h2>Cosa scegliamo all'università</h2>
+  <p class="sub">Su 100 nuove matricole dell'anno accademico 2025/26, ecco l'area scelta. Sotto, le matricole di ciascun gruppo di corsi oggi e dieci anni fa.</p>
+  <div class="grid two">
+    <div class="card wf"><h3>Su 100 matricole, 2025/26</h3><div class="waffle" id="wfAree" style="max-width:260px"></div><div class="legend" id="lgAree" style="margin-top:12px"></div></div>
+    <div class="card"><h3>Il quadro</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>356.084 matricole nel 2025/26, il 30% in più rispetto al 2015/16 ma l'1,7% in meno dell'anno precedente.</li>
+        <li>I gruppi più scelti sono Economia (55mila), Ingegneria industriale e dell'informazione e Medicina e professioni sanitarie (47mila e 46mila).</li>
+        <li>In dieci anni sono più che raddoppiate le matricole di Scienze motorie e quasi raddoppiate quelle di Psicologia; calano Lingue e Agraria-veterinaria.</li>
+        <li>Le donne sono il 93% delle matricole di Educazione e il 16% di Informatica.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="legend"><span><i style="background:transparent;border:2px solid var(--axis);border-radius:50%"></i>2015/16</span><span><i style="background:var(--s1);border-radius:50%"></i>2025/26</span></div>
+    <div class="chart" id="dumb"></div>
+    <details><summary>Tabella</summary><div class="tablewrap" id="tabMur"></div></details>
+  </div>
+</section>
+
+<section id="esiti">
+  <h2>Dopo la laurea: lavoro e stipendi</h2>
+  <p class="sub">Ogni bolla è un gruppo di corsi. Più è a destra, più laureati lavorano; più è in alto, più alto è lo stipendio netto medio. La grandezza indica quanti sono i laureati, il colore quanto sono esposte all'IA le professioni che svolgono (sezione successiva).</p>
+  <div class="bar-row"><span class="lbl">Laureati:</span><div class="seg" id="viewSeg"></div></div>
+  <div class="card">
+    <div class="legend" id="lgBub"></div>
+    <div class="chart" id="bubble"></div>
+    <details><summary>Tabella</summary><div class="tablewrap" id="tabAL"></div></details>
+  </div>
+  <div class="callout"><strong>Perché i magistrali a 5 anni.</strong> Più di sei laureati triennali su dieci continuano con la magistrale, quindi il primo anno dopo la triennale dice poco. A cinque anni dalla laurea magistrale lavora il 94,4%: le differenze tra corsi restano, ma si riducono molto rispetto al primo anno.</div>
+  <p class="sub" style="margin-top:12px">Anche ISTAT trova la stessa scala: tra i laureati di 30-34 anni lavora il 90,1% di chi viene dall'area medico-sanitaria, l'88,2% dagli studi STEM, l'85,5% dall'area socio-economica e giuridica e il 78,9% da quella umanistica.</p>
+</section>
+
+<section id="ia">
+  <h2>L'IA e le professioni a cui portano gli studi</h2>
+  <p class="sub">«Esposizione» significa che una parte dei compiti di una professione può essere svolta o assistita dall'intelligenza artificiale. Non vuol dire che quel lavoro sparirà: secondo i ricercatori dell'ILO la gran parte delle professioni ha compiti diversi tra loro ed è più probabile che venga trasformata che sostituita.</p>
+  <div class="measures">
+    <div class="card"><h3>ILO, 2025</h3><div class="big">1 su 4</div><p>dei lavoratori nel mondo ha un lavoro con qualche esposizione all'IA generativa; il 34% nei Paesi ad alto reddito. Le professioni d'ufficio sono le più esposte.</p></div>
+    <div class="card"><h3>Banca d'Italia, 2024</h3><div class="big">15 su 22 mln</div><p>di occupati italiani ha un'esposizione media o alta. Circa 9 milioni svolgono compiti in cui l'IA affianca il lavoro, circa 6 milioni compiti in cui potrebbe sostituirlo.</p></div>
+    <div class="card"><h3>INAPP, 2024</h3><div class="big">23% e 26%</div><p>dei lavoratori è molto esposto con rischio di sostituzione, oppure molto esposto con un'IA che affianca il lavoro. Con questa misura i laureati risultano i più esposti.</p></div>
+    <div class="card"><h3>OCSE, 2026</h3><div class="big">0,8</div><p>è la distanza tra capacità dell'IA e capacità richieste nelle professioni amministrative, la più bassa di tutte; la più alta è nei servizi sociali, seguiti da istruzione, professioni legali e sanitarie.</p></div>
+  </div>
+  <div class="note-box" style="margin-top:16px">Le misure non concordano del tutto. Quelle basate sulle abilità richieste (INAPP, Banca d'Italia) mettono in alto anche le professioni intellettuali, quelle basate sui compiti che l'IA generativa sa già svolgere (ILO) mettono in testa il lavoro d'ufficio. In questa pagina usiamo l'indice ILO 2025, l'unico con una classificazione pubblica professione per professione.</div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Quanto sono esposte le professioni dei laureati, gruppo per gruppo</h3>
+    <p class="sub" style="margin-bottom:10px">Per ogni gruppo di corsi: quota pesata delle professioni che svolgono i laureati in ciascun livello dell'indice ILO. Tocca un gruppo per vedere le professioni e il loro peso. È una stima: il metodo è spiegato in fondo alla pagina.</p>
+    <div class="bar-row"><span class="lbl">Laureati:</span><div class="seg" id="viewSeg2"></div></div>
+    <div class="legend" id="lgIA"></div>
+    <div class="rows" id="iaRows"></div>
+    <div id="iaDetail" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section id="imprese">
+  <h2>Cosa cercano le imprese</h2>
+  <p class="sub">Nel 2025 le imprese private con dipendenti hanno programmato 5,8 milioni di assunzioni. Per il 47% hanno dichiarato di aspettarsi difficoltà a trovare la persona giusta.</p>
+  <div class="grid">
+    <div class="card"><h3>Per titolo di studio</h3><p class="sub" style="margin-bottom:8px;font-size:14px">Quota di assunzioni difficili da coprire, con le assunzioni programmate.</p><div class="rows" id="excLiv"></div></div>
+    <div class="card"><h3>Laureati: per indirizzo</h3><p class="sub" style="margin-bottom:8px;font-size:14px">Stessa misura, per indirizzo di laurea richiesto. La difficoltà è più alta nelle lauree sanitarie, chimico-farmaceutiche e tecniche.</p><div class="rows" id="excInd"></div></div>
+  </div>
+</section>
+
+<section id="esplora">
+  <h2>Scegli il tuo percorso</h2>
+  <p class="sub">Parti dalla scuola superiore e scegli cosa fare dopo: per ogni strada trovi cosa succede in media a chi l'ha già percorsa. Sono medie nazionali: il singolo corso, l'ateneo e il territorio contano molto.</p>
+  <div class="steps">
+    <div class="card step"><h3><span class="n">1</span>Che scuola superiore?</h3><div class="seg" id="exSchool"></div><div class="out" id="exSchoolOut"></div></div>
+    <div class="card step"><h3><span class="n">2</span>E dopo il diploma?</h3><div class="seg" id="exNext"></div><div id="exGroupWrap" style="margin-top:12px"></div><div id="exOut"></div></div>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Metodo, ipotesi e fonti</h2>
+  <div class="card">
+    <h3>Ipotesi e definizioni</h3>
+    <ul>
+      <li><strong>Il percorso.</strong> Le tappe vengono da fonti diverse e riguardano persone diverse: diplomati del 2024 intervistati a un anno (AlmaDiploma), laureati triennali del 2024 a un anno e laureati magistrali del 2020 a cinque anni (AlmaLaurea). Le percentuali di ciascuna tappa sommano a 100 solo al proprio interno. Le scuole che aderiscono ad AlmaDiploma non sono un campione rappresentativo di tutte le scuole italiane. Tra i diplomati che non lavorano e non studiano all'università sono compresi anche quelli iscritti a un ITS o ad altri corsi.</li>
+      <li><strong>Laureati AlmaLaurea.</strong> Dati della banca dati online dell'indagine 2025 (Rapporto 2026), per gruppo disciplinare. «Magistrali» comprende le lauree magistrali biennali e quelle a ciclo unico; per questo alcuni valori differiscono di poco da quelli del rapporto, che si riferiscono alle sole biennali (per esempio a un anno 81,6% invece di 80,8%). «Triennali a un anno» comprende solo chi non si è mai iscritto a un altro corso di laurea. Tasso di occupazione secondo la definizione AlmaLaurea; stipendi netti mensili medi in euro correnti. «Laurea efficace» è la quota di occupati che giudica la laurea molto efficace o efficace nel lavoro svolto.</li>
+      <li><strong>Matricole.</strong> Immatricolati per la prima volta al sistema universitario, per gruppo disciplinare (MUR-USTAT, aggiornamento del 12 maggio 2026). Le aree della griglia sono quelle usate da MUR e AlmaLaurea. Il confronto con dieci anni prima può risentire di corsi riclassificati da un gruppo all'altro.</li>
+      <li><strong>Imprese.</strong> Il Sistema informativo Excelsior rileva le assunzioni programmate dalle <strong>sole imprese private con dipendenti</strong>: restano fuori la pubblica amministrazione (quindi buona parte di scuola e sanità) e il lavoro autonomo. La quota difficile da reperire è quella dichiarata dalle imprese. Nell'esploratore gli indirizzi Excelsior sono abbinati ai gruppi AlmaLaurea per affinità: non c'è una corrispondenza ufficiale.</li>
+      <li><strong>Esposizione all'IA: l'indice.</strong> Indice ILO 2025 sull'IA generativa (Working Paper 140): per ogni professione della classificazione internazionale ISCO-08 a 4 cifre i ricercatori hanno stimato quanto ciascun compito può essere automatizzato e hanno assegnato la professione a uno di quattro gradienti di esposizione, oppure a «esposizione minima» o «non esposta». Il gradiente 4 è il più alto. L'indice è globale e non tiene conto di come è organizzato il lavoro in Italia.</li>
+      <li><strong>Esposizione all'IA: il collegamento tra laurea e professione (stima dell'autore).</strong> Non esiste un dato pubblico recente che dica in quale professione a 4 cifre lavorano i laureati di ciascun gruppo. La stima segue tre passi.
+        <ol>
+          <li><em>Le professioni.</em> Per ogni gruppo di corsi sono state scelte da 5 a 9 professioni: quelle che Excelsior indica tra le più richieste per l'indirizzo di laurea corrispondente (indicate come «Excelsior» nell'elenco) e, per le altre, sbocchi tipici scelti dall'autore (indicati come «scelta dell'autore») in modo da coprire tutti i tipi di lavoro in cui AlmaLaurea osserva i laureati del gruppo: dirigenti e imprenditori, professioni intellettuali, tecniche e impiegatizie. L'elenco completo è visibile nella sezione sull'IA.</li>
+          <li><em>I codici.</em> Ogni professione ha il suo codice nella classificazione ISTAT CP2021, verificato sul Portale delle professioni INAPP. Il codice ISCO-08 a 4 cifre, necessario per l'indice ILO, è stato assegnato dall'autore: la tavola di raccordo ufficiale ISTAT tra CP2021 e ISCO-08 arriva solo al livello a 3 cifre, e l'assegnazione è stata fatta dentro quel gruppo.</li>
+          <li><em>I pesi.</em> Ogni tipo di lavoro pesa quanto la quota di laureati del gruppo che lo svolge secondo AlmaLaurea (a cinque anni per i magistrali, a un anno per le altre viste). Dentro ciascun tipo, ogni professione pesa quanto il numero di occupati 2024 della sua classe CP2021 a 3 cifre (stime INAPP su dati della Rilevazione forze di lavoro ISTAT); le professioni della stessa classe si dividono il peso in parti uguali. Per dirigenti e imprenditori i pesi sono uguali. Le «altre professioni» (commercio, servizi, operai, al massimo il 6% dei laureati magistrali di un gruppo a cinque anni) sono escluse.</li>
+        </ol>
+        Il risultato è la quota pesata delle professioni del gruppo nei gradienti 3 e 4. Limiti: gli occupati per classe contano tutti i lavoratori e non solo i laureati di quel corso; alcune classi sono molto più ampie della professione scelta (gli «insegnanti di lingue» prendono il peso di tutta la classe degli altri specialisti dell'educazione); le professioni scelte non esauriscono quelle svolte davvero. Il valore va letto come un ordine di grandezza.</li>
+    </ul>
+    <h3>Fonti</h3>
+    <ul>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/11/Report_LivelliRitorniOccupazionali_Anno-2025.pdf" target="_blank" rel="noopener">ISTAT – Livelli di istruzione e ritorni occupazionali, anno 2025 (3 novembre 2026)</a></li>
+      <li><a href="https://dati-ustat.mur.gov.it/dataset/immatricolati/resource/81536e13-c15d-4be4-8a12-c74367233bc0" target="_blank" rel="noopener">MUR-USTAT – Immatricolati per gruppo disciplinare, 1998/99-2025/26 (dati aperti)</a></li>
+      <li><a href="https://www.almadiploma.it/info/pdf/scuole/occupazione2025/Schede_ad_un_anno.pdf" target="_blank" rel="noopener">AlmaDiploma – Esiti a distanza dei diplomati 2024 a un anno, Rapporto 2026</a> e <a href="https://placement.almadiploma.it/info/pdf/convegno2026/CS-AlmaDiploma_2026.pdf" target="_blank" rel="noopener">comunicato stampa</a></li>
+      <li><a href="https://www2.almalaurea.it/cgi-php/universita/statistiche/occupazione.php?anno=2025&amp;LANG=it" target="_blank" rel="noopener">AlmaLaurea – Esiti occupazionali dei laureati, indagine 2025, banca dati per gruppo disciplinare</a> e <a href="https://www.almalaurea.it/document-download/sintesi-rapporto-almalaurea-2026-sugli-esiti-occupazionali-della-laurea" target="_blank" rel="noopener">sintesi del Rapporto 2026</a></li>
+      <li><a href="https://www.regione.piemonte.it/web/node/22686" target="_blank" rel="noopener">INDIRE – Monitoraggio nazionale ITS Academy 2026 (sintesi pubblicata dalla Regione Piemonte)</a></li>
+      <li>Unioncamere-Ministero del lavoro, Sistema informativo Excelsior: <a href="https://excelsior.unioncamere.net/pubblicazioni/2025/il-lavoro-dopo-gli-studi" target="_blank" rel="noopener">Il lavoro dopo gli studi 2025</a>, <a href="https://excelsior.unioncamere.net/pubblicazioni/2025/laureati-e-lavoro-2025" target="_blank" rel="noopener">Laureati e lavoro 2025</a> (schede per indirizzo), <a href="https://excelsior.unioncamere.net/pubblicazioni/2025/its-academy-e-lavoro" target="_blank" rel="noopener">ITS Academy e lavoro 2025</a>, <a href="https://www.romagna.camcom.it/file/6656/e69c3240/Ita_Boll_2025.pdf" target="_blank" rel="noopener">bollettino annuale nazionale 2025</a></li>
+      <li><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener">ILO – Generative AI and Jobs: A Refined Global Index of Occupational Exposure, Working Paper 140 (2025)</a> e <a href="https://pgmyrek.github.io/2025_GenAI_scores_ISCO08/" target="_blank" rel="noopener">punteggi per professione ISCO-08</a></li>
+      <li><a href="https://www.bancaditalia.it/pubblicazioni/qef/2024-0878/index.html" target="_blank" rel="noopener">Banca d'Italia – Una valutazione dell'esposizione del mercato del lavoro all'intelligenza artificiale in Italia, QEF n. 878 (ottobre 2024)</a></li>
+      <li><a href="https://oa.inapp.gov.it/handle/20.500.12916/4389" target="_blank" rel="noopener">INAPP – Ferri, Porcelli, Fenoaltea, Lavoro e intelligenza artificiale in Italia: tra opportunità e rischio di sostituzione, WP 125 (2024)</a></li>
+      <li><a href="https://www.oecd.org/en/publications/the-oecd-ai-exposure-measure_f3da0f0a-en.html" target="_blank" rel="noopener">OCSE – The OECD AI exposure measure, AI Papers n. 59 (maggio 2026)</a></li>
+      <li><a href="https://www.inapp.gov.it/professioni/" target="_blank" rel="noopener">INAPP – Portale delle professioni</a> (codici CP2021 e occupati 2024 per classe) e <a href="https://www.istat.it/classificazioni-e-strumenti/classificazione-delle-professioni/" target="_blank" rel="noopener">ISTAT – Classificazione delle professioni CP2021</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>Dati aggiornati a novembre 2026. Tutti i calcoli avvengono nel tuo browser. Le stime servono a dare un ordine di grandezza.</footer>
+</main>
+
+<script>
+const DATA = {"AL":{"m5":{"TOT":{"n":125312.0,"occ":94.4,"ret":1887.0,"eff":75.8,"p1":2.7,"p2":74.2,"p3":16.6,"p4":4.7,"p5":1.7,"f":59.0},"AGR":{"n":3271.0,"occ":94.3,"ret":1885.0,"eff":79.0,"p1":4.4,"p2":63.4,"p3":27.7,"p4":1.8,"p5":2.8,"f":52.7},"ARC":{"n":7927.0,"occ":96.8,"ret":1988.0,"eff":81.8,"p1":2.1,"p2":88.7,"p3":7.8,"p4":0.5,"p5":0.8,"f":47.7},"ART":{"n":2575.0,"occ":88.5,"ret":1563.0,"eff":63.8,"p1":2.1,"p2":62.4,"p3":22.0,"p4":7.6,"p5":5.9,"f":71.2},"ECO":{"n":16534.0,"occ":96.3,"ret":2006.0,"eff":59.5,"p1":3.3,"p2":53.4,"p3":31.3,"p4":10.5,"p5":1.5,"f":50.6},"EDU":{"n":7018.0,"occ":93.9,"ret":1477.0,"eff":87.6,"p1":0.7,"p2":81.2,"p3":15.6,"p4":1.8,"p5":0.8,"f":94.6},"GIU":{"n":12154.0,"occ":91.6,"ret":1911.0,"eff":78.5,"p1":2.8,"p2":72.5,"p3":13.2,"p4":9.5,"p5":2.0,"f":63.7},"ICT":{"n":1336.0,"occ":97.0,"ret":2226.0,"eff":79.5,"p1":1.4,"p2":87.6,"p3":10.5,"p4":0.2,"p5":0.3,"f":17.1},"ING":{"n":13041.0,"occ":97.5,"ret":2185.0,"eff":68.9,"p1":1.7,"p2":88.3,"p3":8.2,"p4":1.0,"p5":0.7,"f":26.4},"LET":{"n":6605.0,"occ":88.1,"ret":1562.0,"eff":78.7,"p1":1.2,"p2":82.5,"p3":8.1,"p4":5.7,"p5":2.5,"f":64.3},"LIN":{"n":6227.0,"occ":92.2,"ret":1646.0,"eff":68.0,"p1":1.4,"p2":67.7,"p3":16.1,"p4":11.3,"p5":3.6,"f":85.0},"MED":{"n":21083.0,"occ":96.5,"ret":1993.0,"eff":90.0,"p1":5.5,"p2":78.8,"p3":14.6,"p4":0.4,"p5":0.8,"f":61.7},"POL":{"n":8581.0,"occ":91.9,"ret":1804.0,"eff":53.6,"p1":3.1,"p2":50.3,"p3":27.3,"p4":14.0,"p5":5.3,"f":63.4},"PSI":{"n":6173.0,"occ":93.6,"ret":1641.0,"eff":81.8,"p1":0.7,"p2":82.8,"p3":11.3,"p4":3.4,"p5":1.8,"f":82.7},"SCI":{"n":11674.0,"occ":93.2,"ret":1840.0,"eff":79.2,"p1":1.0,"p2":81.1,"p3":15.2,"p4":1.4,"p5":1.4,"f":58.7},"MOT":{"n":1113.0,"occ":94.6,"ret":1668.0,"eff":76.8,"p1":2.2,"p2":50.8,"p3":42.2,"p4":2.0,"p5":2.8,"f":23.5}},"m1":{"TOT":{"n":138888.0,"occ":81.6,"ret":1501.0,"eff":68.1,"p1":0.8,"p2":63.5,"p3":24.2,"p4":7.7,"p5":3.8},"AGR":{"n":3153.0,"occ":84.5,"ret":1446.0,"eff":76.2,"p1":2.9,"p2":62.3,"p3":24.9,"p4":4.0,"p5":5.9},"ARC":{"n":5836.0,"occ":88.3,"ret":1481.0,"eff":78.7,"p1":0.5,"p2":83.6,"p3":12.7,"p4":1.5,"p5":1.6},"ART":{"n":3533.0,"occ":67.5,"ret":1197.0,"eff":47.4,"p1":1.2,"p2":45.8,"p3":29.3,"p4":9.7,"p5":14.0},"ECO":{"n":17249.0,"occ":86.3,"ret":1581.0,"eff":54.4,"p1":1.3,"p2":34.2,"p3":48.1,"p4":14.1,"p5":2.4},"EDU":{"n":8865.0,"occ":86.6,"ret":1355.0,"eff":84.1,"p1":0.2,"p2":76.9,"p3":18.5,"p4":2.8,"p5":1.5},"GIU":{"n":10271.0,"occ":62.6,"ret":1168.0,"eff":72.6,"p1":1.8,"p2":61.7,"p3":14.7,"p4":15.8,"p5":6.1},"ICT":{"n":2391.0,"occ":93.3,"ret":1771.0,"eff":73.1,"p1":0.6,"p2":78.9,"p3":18.5,"p4":1.1,"p5":0.9},"ING":{"n":16625.0,"occ":93.6,"ret":1787.0,"eff":68.7,"p1":0.4,"p2":84.1,"p3":12.8,"p4":1.9,"p5":0.7},"LET":{"n":8310.0,"occ":68.5,"ret":1251.0,"eff":65.2,"p1":0.8,"p2":69.2,"p3":10.7,"p4":11.4,"p5":7.9},"LIN":{"n":7173.0,"occ":74.5,"ret":1265.0,"eff":53.4,"p1":0.4,"p2":49.4,"p3":19.6,"p4":21.5,"p5":9.1},"MED":{"n":21749.0,"occ":90.0,"ret":1706.0,"eff":83.0,"p1":0.3,"p2":71.5,"p3":25.5,"p4":1.3,"p5":1.4},"POL":{"n":10674.0,"occ":75.3,"ret":1372.0,"eff":44.4,"p1":1.3,"p2":36.2,"p3":31.8,"p4":22.1,"p5":8.6},"PSI":{"n":7015.0,"occ":62.3,"ret":1126.0,"eff":55.2,"p1":1.1,"p2":42.6,"p3":35.4,"p4":10.8,"p5":10.2},"SCI":{"n":14930.0,"occ":81.6,"ret":1456.0,"eff":74.8,"p1":0.3,"p2":76.0,"p3":18.2,"p4":2.4,"p5":3.2},"MOT":{"n":1114.0,"occ":83.6,"ret":1196.0,"eff":62.2,"p1":1.4,"p2":27.1,"p3":62.0,"p4":5.0,"p5":4.5}},"t1":{"TOT":{"n":37838.0,"occ":81.3,"ret":1496.0,"eff":62.2,"p1":1.9,"p2":16.2,"p3":58.0,"p4":12.0,"p5":11.9},"AGR":{"n":983.0,"occ":78.0,"ret":1390.0,"eff":53.3,"p1":6.0,"p2":22.5,"p3":37.9,"p4":7.3,"p5":26.3},"ARC":{"n":580.0,"occ":87.9,"ret":1632.0,"eff":56.2,"p1":4.3,"p2":37.9,"p3":45.6,"p4":7.5,"p5":4.7},"ART":{"n":1723.0,"occ":62.7,"ret":1148.0,"eff":31.4,"p1":1.7,"p2":22.1,"p3":35.8,"p4":14.0,"p5":26.4},"ECO":{"n":5681.0,"occ":79.2,"ret":1488.0,"eff":44.1,"p1":4.0,"p2":14.4,"p3":46.5,"p4":23.5,"p5":11.6},"EDU":{"n":2427.0,"occ":84.0,"ret":1181.0,"eff":78.2,"p1":0.8,"p2":26.8,"p3":60.7,"p4":6.1,"p5":5.7},"GIU":{"n":1837.0,"occ":85.5,"ret":1647.0,"eff":49.7,"p1":3.1,"p2":10.1,"p3":28.6,"p4":25.8,"p5":32.3},"ICT":{"n":1106.0,"occ":90.1,"ret":1614.0,"eff":65.1,"p1":0.4,"p2":50.3,"p3":45.4,"p4":2.3,"p5":1.6},"ING":{"n":2202.0,"occ":89.0,"ret":1694.0,"eff":51.9,"p1":3.3,"p2":50.2,"p3":34.9,"p4":5.6,"p5":6.1},"LET":{"n":838.0,"occ":67.9,"ret":1287.0,"eff":26.4,"p1":2.3,"p2":28.5,"p3":23.4,"p4":22.5,"p5":23.4},"LIN":{"n":2258.0,"occ":70.4,"ret":1246.0,"eff":37.6,"p1":1.0,"p2":15.5,"p3":24.7,"p4":32.9,"p5":25.9},"MED":{"n":10509.0,"occ":91.1,"ret":1675.0,"eff":95.5,"p1":0.1,"p2":1.5,"p3":95.8,"p4":0.9,"p5":1.8},"POL":{"n":4534.0,"occ":70.7,"ret":1305.0,"eff":31.6,"p1":2.7,"p2":16.6,"p3":34.8,"p4":24.6,"p5":21.2},"PSI":{"n":669.0,"occ":70.7,"ret":1341.0,"eff":37.0,"p1":2.3,"p2":23.4,"p3":34.6,"p4":15.5,"p5":24.2},"SCI":{"n":1555.0,"occ":74.0,"ret":1440.0,"eff":44.1,"p1":1.5,"p2":26.1,"p3":42.3,"p4":9.1,"p5":21.1},"MOT":{"n":936.0,"occ":84.3,"ret":1334.0,"eff":55.4,"p1":3.3,"p2":5.0,"p3":71.5,"p4":5.1,"p5":15.2}}},"MUR":{"EDU":[12027,15720,22627,20157,18826],"ART":[8735,10935,12191,12026,8483],"LET":[11462,13910,16204,14984,9111],"LIN":[21195,21328,15018,13384,10821],"POL":[21961,26031,29693,29572,19201],"PSI":[7870,9840,15252,15162,12084],"ECO":[40493,48894,54227,55078,23922],"GIU":[20671,21596,28191,28414,18483],"SCI":[30564,36166,33970,30957,17502],"ICT":[6079,7377,10142,9872,1567],"ARC":[11885,9990,12812,12776,6145],"ING":[35032,41239,45986,46886,11928],"AGR":[9450,8071,6901,6608,3380],"MED":[30538,31385,42256,46012,32692],"MOT":[6372,10915,16668,14196,3753],"TOT":[274334,313397,362138,356084,null]},"P":[["AGR",1,"Imprenditori e responsabili di piccole aziende agricole","1.3.1.1.0","1311","TIP","M"],["AGR",2,"Medici veterinari","2.3.1.4.0","2250","EXC","N"],["AGR",2,"Agronomi e forestali","2.3.1.3.0","2132","EXC","N"],["AGR",2,"Biologi e professioni assimilate","2.3.1.1.1","2131","EXC","2"],["AGR",3,"Tecnici agronomi","3.2.2.1.1","3142","EXC","N"],["AGR",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["ARC",1,"Imprenditori e responsabili di piccole aziende nelle costruzioni","1.3.1.3.0","1323","TIP","M"],["ARC",2,"Ingegneri edili e ambientali","2.2.1.6.1","2142","EXC","N"],["ARC",2,"Architetti","2.2.2.1.1","2161","TIP","M"],["ARC",2,"Pianificatori, paesaggisti e specialisti del recupero","2.2.2.1.2","2164","TIP","M"],["ARC",3,"Tecnici della sicurezza sul lavoro","3.1.8.2.0","3257","EXC","N"],["ARC",3,"Tecnici delle costruzioni civili","3.1.3.5.0","3112","TIP","N"],["ARC",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["ART",1,"Imprenditori e responsabili di piccole aziende nei servizi","1.3.1.7.0","1420","TIP","2"],["ART",2,"Creatori artistici a fini commerciali (designer)","2.5.5.1.4","2166","TIP","2"],["ART",2,"Pittori e scultori","2.5.5.1.1","2651","TIP","N"],["ART",3,"Grafici","3.4.4.1.1","3432","TIP","M"],["ART",3,"Fotografi e professioni assimilate","3.1.7.1.0","3431","TIP","1"],["ART",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["ECO",1,"Direttori del dipartimento finanza e amministrazione","1.2.3.1.0","1211","TIP","M"],["ECO",2,"Specialisti della gestione e del controllo nelle imprese private","2.5.1.2.0","2421","EXC","2"],["ECO",2,"Specialisti in contabilità","2.5.1.4.1","2411","TIP","3"],["ECO",2,"Specialisti in attività finanziarie","2.5.1.4.3","2413","TIP","4"],["ECO",3,"Tecnici del lavoro bancario","3.3.2.2.0","3312","EXC","4"],["ECO",3,"Tecnici del marketing","3.3.3.5.0","3322","EXC","2"],["ECO",3,"Contabili","3.3.1.2.1","3313","TIP","2"],["ECO",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["ECO",4,"Addetti alla contabilità","4.3.2.1.0","4311","TIP","4"],["EDU",1,"Dirigenti scolastici ed equiparati","1.1.2.4.5","1345","TIP","M"],["EDU",2,"Docenti di scuola primaria","2.6.4.1.0","2341","EXC","N"],["EDU",2,"Docenti di scuola pre-primaria","2.6.4.2.0","2342","EXC","N"],["EDU",2,"Docenti di scuola secondaria","2.6.3.3.1","2330","EXC","N"],["EDU",2,"Esperti della progettazione formativa e curricolare","2.6.5.3.2","2351","TIP","1"],["EDU",3,"Educatori professionali","3.2.1.2.7","3412","TIP","M"],["EDU",3,"Insegnanti nella formazione professionale","3.4.2.2.1","2320","EXC","M"],["EDU",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["GIU",1,"Direttori del dipartimento risorse umane","1.2.3.2.0","1212","EXC","M"],["GIU",1,"Magistrati","1.1.3.1.0","2612","TIP","N"],["GIU",2,"Avvocati","2.5.2.1.0","2611","EXC","M"],["GIU",2,"Esperti legali in imprese o enti pubblici","2.5.2.2.1","2619","EXC","M"],["GIU",2,"Specialisti in risorse umane","2.5.1.3.1","2423","TIP","2"],["GIU",3,"Tecnici dei servizi giudiziari","3.4.6.1.0","3411","TIP","1"],["GIU",4,"Addetti alla gestione del personale","4.1.1.4.0","4416","EXC","4"],["GIU",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["ICT",1,"Direttori del dipartimento servizi informatici","1.2.3.6.0","1330","TIP","2"],["ICT",2,"Analisti e progettisti di software","2.7.1.1.1","2512","EXC","3"],["ICT",2,"Analisti di sistema","2.7.1.1.2","2511","EXC","2"],["ICT",2,"Analisti e progettisti di applicazioni web","2.7.1.1.3","2513","TIP","4"],["ICT",2,"Amministratori di sistemi","2.7.2.1.3","2522","EXC","3"],["ICT",3,"Tecnici programmatori","3.1.2.1.0","3512","EXC","2"],["ICT",3,"Tecnici web","3.1.2.3.0","3514","EXC","3"],["ICT",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["ING",1,"Direttori e dirigenti della ricerca e sviluppo","1.2.3.7.0","1223","EXC","M"],["ING",2,"Ingegneri meccanici","2.2.1.1.1","2144","EXC","N"],["ING",2,"Ingegneri chimici e petroliferi","2.2.1.5.1","2145","EXC","M"],["ING",2,"Ingegneri industriali e gestionali","2.2.1.7.0","2141","TIP","M"],["ING",2,"Ingegneri elettronici","2.2.1.4.1","2152","TIP","2"],["ING",2,"Ingegneri elettrotecnici","2.2.1.3.0","2151","TIP","N"],["ING",3,"Tecnici meccanici","3.1.3.1.0","3115","TIP","N"],["ING",3,"Tecnici elettronici","3.1.3.4.0","3114","TIP","M"],["ING",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["LET",1,"Imprenditori e responsabili di piccole aziende nei servizi","1.3.1.7.0","1349","TIP","M"],["LET",2,"Docenti di discipline umanistiche nella scuola secondaria","2.6.3.3.1","2330","TIP","N"],["LET",2,"Archivisti e conservatori","2.5.4.5.1","2621","TIP","2"],["LET",2,"Giornalisti","2.5.4.2.0","2642","EXC","3"],["LET",2,"Scrittori e poeti","2.5.4.1.1","2641","TIP","3"],["LET",3,"Tecnici dei musei","3.4.4.2.1","3433","TIP","1"],["LET",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["LIN",1,"Imprenditori e responsabili di piccole aziende nei servizi","1.3.1.7.0","1420","TIP","2"],["LIN",2,"Interpreti e traduttori di livello elevato","2.5.4.3.0","2643","EXC","3"],["LIN",2,"Insegnanti di lingue","2.6.5.5.5","2353","TIP","M"],["LIN",3,"Corrispondenti in lingue estere","3.3.1.4.0","3343","EXC","3"],["LIN",3,"Guide turistiche","3.4.1.5.2","5113","TIP","M"],["LIN",4,"Addetti agli sportelli delle agenzie di viaggio","4.2.1.6.0","4221","TIP","3"],["LIN",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["MED",1,"Dirigenti delle professioni sanitarie","1.1.2.4.4","1342","TIP","M"],["MED",2,"Medici generici","2.4.1.1.0","2211","EXC","N"],["MED",2,"Specialisti in terapie mediche","2.4.1.2.0","2212","EXC","N"],["MED",2,"Farmacisti","2.3.1.5.0","2262","TIP","M"],["MED",3,"Professioni sanitarie infermieristiche","3.2.1.1.1","2221","EXC","N"],["MED",3,"Fisioterapisti","3.2.1.2.2","2264","TIP","M"],["MED",3,"Tecnici sanitari di laboratorio biomedico","3.2.1.3.2","3212","TIP","M"],["MED",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["POL",1,"Direttori del dipartimento comunicazione e relazioni pubbliche","1.2.3.4.0","1222","TIP","M"],["POL",2,"Specialisti delle relazioni pubbliche","2.5.1.6.0","2432","TIP","2"],["POL",2,"Esperti nello studio, nella gestione e nel controllo dei fenomeni sociali","2.5.3.2.1","2632","TIP","2"],["POL",2,"Specialisti dell'organizzazione del lavoro","2.5.1.3.2","2422","TIP","M"],["POL",3,"Assistenti sociali","3.4.5.1.0","2635","TIP","N"],["POL",3,"Tecnici della pubblicità","3.3.3.6.1","2431","TIP","3"],["POL",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["POL",4,"Addetti all'accoglienza e all'informazione nelle imprese e negli enti","4.2.2.1.0","4225","TIP","3"],["PSI",1,"Imprenditori e responsabili di piccole aziende nei servizi","1.3.1.8.0","1344","TIP","M"],["PSI",2,"Psicologi clinici e psicoterapeuti","2.5.3.3.1","2634","TIP","1"],["PSI",2,"Specialisti in risorse umane","2.5.1.3.1","2423","TIP","2"],["PSI",3,"Tecnici del reinserimento e dell'integrazione sociale","3.4.5.2.0","3412","TIP","M"],["PSI",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["SCI",1,"Direttori e dirigenti della ricerca e sviluppo","1.2.3.7.0","1223","TIP","M"],["SCI",2,"Biologi e professioni assimilate","2.3.1.1.1","2131","TIP","2"],["SCI",2,"Chimici e professioni assimilate","2.1.1.2.1","2113","TIP","M"],["SCI",2,"Fisici","2.1.1.1.1","2111","TIP","1"],["SCI",2,"Statistici e analisti dei dati","2.1.1.3.2","2120","TIP","3"],["SCI",2,"Geologi","2.1.1.4.1","2114","TIP","M"],["SCI",3,"Tecnici chimici","3.1.1.2.0","3111","TIP","N"],["SCI",3,"Tecnici sanitari di laboratorio biomedico","3.2.1.3.2","3212","TIP","M"],["SCI",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"],["MOT",1,"Imprenditori e responsabili di piccole aziende nei servizi","1.3.1.8.0","1431","TIP","M"],["MOT",2,"Docenti di scuola secondaria","2.6.3.3.1","2330","TIP","N"],["MOT",3,"Allenatori e tecnici sportivi","3.4.2.6.1","3422","EXC","M"],["MOT",3,"Istruttori di discipline sportive non agonistiche","3.4.2.4.0","3423","EXC","N"],["MOT",4,"Addetti agli affari generali","4.1.1.2.0","4110","TIP","4"]],"OCC":{"2.1.1":77115,"2.2.1":298873,"2.2.2":135523,"2.3.1":176022,"2.4.1":299598,"2.5.1":662716,"2.5.2":310478,"2.5.3":157394,"2.5.4":96805,"2.5.5":115099,"2.6.3":515516,"2.6.4":521052,"2.6.5":243097,"2.7.1":194194,"2.7.2":58790,"3.1.1":40296,"3.1.2":355042,"3.1.3":412758,"3.1.7":74629,"3.1.8":77264,"3.2.1":811182,"3.2.2":48673,"3.3.1":647259,"3.3.2":358718,"3.3.3":343841,"3.4.1":74269,"3.4.2":139795,"3.4.4":91638,"3.4.5":149596,"3.4.6":95096,"4.1.1":1529435,"4.2.1":115998,"4.2.2":322720,"4.3.1":455510,"4.3.2":338027},"EXC":[["Agrario, agroalimentare e zootecnico",5890,53],["Chimico-farmaceutico",29710,73],["Economico",192620,40],["Giuridico",13940,38],["Ingegneria civile ed architettura",38730,55],["Ingegneria elettronica e dell'informazione",27400,64],["Ingegneria industriale",44260,66],["Altri indirizzi di ingegneria",16350,57],["Insegnamento e formazione",117500,43],["Linguistico, traduttori e interpreti",14990,51],["Medico e odontoiatrico",16040,67],["Politico-sociale",21130,39],["Psicologico",6260,39],["Sanitario e paramedico",54140,71],["Scienze biologiche e biotecnologie",4760,54],["Scienze della terra",680,47],["Scientifico, matematico, fisico e informatico",35950,62],["Scienze motorie",6020,55],["Statistico",3960,66],["Umanistico, filosofico, storico e artistico",22820,38]]};
+const AL=DATA.AL, MUR=DATA.MUR, P=DATA.P, OCC=DATA.OCC, EXC=DATA.EXC;
+const G=['AGR','ARC','ART','ECO','EDU','GIU','ICT','ING','LET','LIN','MED','POL','PSI','SCI','MOT'];
+const NAME={AGR:'Agrario-forestale e veterinario',ARC:'Architettura e ingegneria civile',ART:'Arte e design',ECO:'Economico',EDU:'Educazione e formazione',GIU:'Giuridico',ICT:'Informatica e tecnologie ICT',ING:"Ingegneria industriale e dell'informazione",LET:'Letterario-umanistico',LIN:'Linguistico',MED:'Medico-sanitario e farmaceutico',POL:'Politico-sociale e comunicazione',PSI:'Psicologico',SCI:'Scientifico',MOT:'Scienze motorie e sportive'};
+const SHORT={AGR:'Agraria e veterinaria',ARC:'Architettura',ART:'Arte e design',ECO:'Economia',EDU:'Educazione',GIU:'Giurisprudenza',ICT:'Informatica',ING:'Ingegneria ind.',LET:'Lettere',LIN:'Lingue',MED:'Medicina e sanità',POL:'Politico-sociale',PSI:'Psicologia',SCI:'Scienze',MOT:'Scienze motorie'};
+const AREA={ALE:['Arte, lettere ed educazione',['EDU','ART','LET','LIN'],'var(--s5)'],EGS:['Economia, diritto e scienze sociali',['ECO','GIU','POL','PSI'],'var(--s1)'],STEM:['STEM',['SCI','ICT','ARC','ING'],'var(--s2)'],SAN:['Sanità e agro-veterinaria',['MED','AGR','MOT'],'var(--s3)']};
+const CAT={N:['Non esposta','var(--xN)'],M:['Esposizione minima','var(--xM)'],'1':['Gradiente 1','var(--x1)'],'2':['Gradiente 2','var(--x2)'],'3':['Gradiente 3','var(--x3)'],'4':['Gradiente 4 (massima)','var(--x4)']};
+const VIEWS={m5:'Magistrali a 5 anni',m1:'Magistrali a 1 anno',t1:'Triennali a 1 anno'};
+const VIEWNOTE={m5:'laureati magistrali del 2020 a cinque anni',m1:'laureati magistrali del 2024 a un anno',t1:'laureati triennali del 2024 a un anno, che non si sono iscritti alla magistrale'};
+const GGN={1:'Dirigenti e imprenditori',2:'Professioni intellettuali e scientifiche',3:'Professioni tecniche',4:'Impiegati'};
+const GGC={1:'var(--s4)',2:'var(--s1)',3:'var(--s3)',4:'var(--s5)',5:'var(--ref)'};
+// abbinamento indicativo gruppi AlmaLaurea -> indirizzi Excelsior
+const EXMAP={AGR:['Agrario, agroalimentare e zootecnico'],ARC:['Ingegneria civile ed architettura'],ART:['Umanistico, filosofico, storico e artistico'],ECO:['Economico','Statistico'],EDU:['Insegnamento e formazione'],GIU:['Giuridico'],ICT:['Scientifico, matematico, fisico e informatico',"Ingegneria elettronica e dell'informazione"],ING:['Ingegneria industriale',"Ingegneria elettronica e dell'informazione",'Altri indirizzi di ingegneria'],LET:['Umanistico, filosofico, storico e artistico'],LIN:['Linguistico, traduttori e interpreti'],MED:['Sanitario e paramedico','Medico e odontoiatrico','Chimico-farmaceutico'],POL:['Politico-sociale'],PSI:['Psicologico'],SCI:['Scienze biologiche e biotecnologie','Scientifico, matematico, fisico e informatico','Chimico-farmaceutico','Scienze della terra'],MOT:['Scienze motorie']};
+const SCHOOL={tot:['Tutte',{uni:49.8,unilav:21.8,lav:16.8,cerca:5.8,non:5.7,its:5.8,occ:42.0,ret:874,n:26628}],lic:['Licei',{uni:62.4,unilav:28.1,lav:4.7,cerca:1.5,non:3.2,its:1.5,occ:35.0,ret:597,n:13823}],tec:['Istituti tecnici',{uni:39.4,unilav:16.0,lav:28.4,cerca:8.8,non:7.4,its:10.9,occ:49.0,ret:1101,n:10139}],pro:['Istituti professionali',{uni:24.1,unilav:11.3,lav:35.6,cerca:17.1,non:11.9,its:9.1,occ:51.5,ret:1080,n:2666}]};
+
+const nf=(v,d=0)=>v==null||isNaN(v)?'–':v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ===== esposizione stimata ===== */
+function expo(view,g){
+  const a=AL[view][g], w={1:a.p1,2:a.p2,3:a.p3,4:a.p4}, tot=w[1]+w[2]+w[3]+w[4];
+  const cat={N:0,M:0,'1':0,'2':0,'3':0,'4':0}, prof=[];
+  for(const gg of [1,2,3,4]){
+    const lst=P.filter(p=>p[0]===g&&p[1]===gg); if(!lst.length) continue;
+    const cls=lst.map(p=>p[3].slice(0,5)), cnt={}; cls.forEach(c=>cnt[c]=(cnt[c]||0)+1);
+    const ok=cls.every(c=>OCC[c]!=null);
+    const ws=lst.map((p,i)=>ok?OCC[cls[i]]/cnt[cls[i]]:1), s=ws.reduce((x,y)=>x+y,0);
+    lst.forEach((p,i)=>{const wk=w[gg]/tot*ws[i]/s; cat[p[6]]+=wk; prof.push({n:p[2],gg,cp:p[3],isco:p[4],src:p[5],c:p[6],w:wk});});
+  }
+  return {cat,hi:cat['3']+cat['4'],mid:cat['1']+cat['2'],lo:cat.N+cat.M,prof,altre:a.p5};
+}
+function binColor(h){return h<.10?'var(--x1)':h<.30?'var(--x2)':h<.50?'var(--x3)':'var(--x4)';}
+const BINS=[['meno del 10%','var(--x1)'],['10-30%','var(--x2)'],['30-50%','var(--x3)'],['50% e oltre','var(--x4)']];
+
+/* ===== utility ===== */
+function seg(el,opts,val,cb){
+  el.innerHTML=Object.entries(opts).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===val}">${v}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.k);};
+}
+function tipOn(box,html,ev){
+  let t=box.querySelector('.tip'); if(!t){t=document.createElement('div');t.className='tip';box.appendChild(t);}
+  t.innerHTML=html; t.style.opacity=1;
+  const r=box.getBoundingClientRect(), x=ev.clientX-r.left, y=ev.clientY-r.top, tw=t.offsetWidth, th=t.offsetHeight;
+  t.style.left=Math.max(0,Math.min(x+14,r.width-tw))+'px'; t.style.top=Math.max(0,(y-th-12<0?y+16:y-th-12))+'px';
+}
+function tipOff(box){const t=box.querySelector('.tip');if(t)t.style.opacity=0;}
+function waffle(el,parts){
+  const cells=[]; let acc=0; const tot=parts.reduce((s,p)=>s+p.v,0);
+  // arrotondamento a 100 con il metodo dei resti più grandi
+  const raw=parts.map(p=>p.v/tot*100), fl=raw.map(Math.floor); let rest=100-fl.reduce((a,b)=>a+b,0);
+  raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rest).forEach(([,i])=>fl[i]++);
+  parts.forEach((p,i)=>{for(let k=0;k<fl[i];k++)cells.push(`<i style="background:${p.c}" title="${p.l}"></i>`);});
+  el.innerHTML=cells.join('');
+}
+
+/* ===== 1. titoli di studio ===== */
+const TIT=[['Al più licenza media','var(--q2)'],['Diploma o qualifica','var(--q4)'],['Laurea o titolo terziario','var(--q6)']];
+function renderTitoli(){
+  $('lgTitoli').innerHTML=TIT.map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('');
+  const it=[33.0,44.7,22.3], ue=[18.8,44.3,36.9];
+  const TS=['Licenza media','Diploma','Laurea'];
+  $('wfTitoli').innerHTML=[['Italia',it],['Media UE',ue]].map(([n,v],i)=>`<div class="wf"><h3>${n}, 25-64 anni</h3><div class="waffle" id="wfT${i}"></div><div class="cap">${TS.map((t,j)=>`${t}: <b>${nf(v[j],1)}%</b>`).join(' · ')}</div></div>`).join('');
+  waffle($('wfT0'),it.map((v,j)=>({v,c:TIT[j][1],l:TIT[j][0]})));
+  waffle($('wfT1'),ue.map((v,j)=>({v,c:TIT[j][1],l:TIT[j][0]})));
+  const occ=[[TIT[0][0],56.1,TIT[0][1]],[TIT[1][0],74.6,TIT[1][1]],[TIT[2][0],85.3,TIT[2][1]]];
+  $('wfOcc').innerHTML=occ.map((o,i)=>`<div class="wf"><h3>${o[0]}</h3><div class="waffle" id="wfO${i}"></div><div class="cap">Lavorano <b>${nf(o[1],1)}</b> su 100</div></div>`).join('');
+  occ.forEach((o,i)=>waffle($('wfO'+i),[{v:o[1],c:o[2],l:'Lavorano'},{v:100-o[1],c:'var(--grid)',l:'Non lavorano'}]));
+}
+
+/* ===== 2. diagramma di flusso ===== */
+let flowSchool='tot';
+function renderFlow(){
+  const box=$('flow'), W=Math.max(box.clientWidth,980), H=330, top=34, bh=H-top-20, bw=14, gap=10, sw=W/3;
+  const s=SCHOOL[flowSchool][1];
+  $('itsShare').textContent=nf(s.its,1).replace(',0','')+'%'; $('neShare').textContent=nf(s.cerca+s.non,1)+'%';
+  const stages=[
+    {x:0,title:['Diplomati 2024','a un anno (AlmaDiploma)'],parts:[{l:'Iscritti all\'università',v:s.uni+s.unilav,sub:`di cui ${nf(s.unilav,1)}% lavora anche`,c:'var(--s1)',to:1},{l:'Solo lavoro',v:s.lav,c:'var(--s3)'},{l:'Né università né lavoro',v:s.cerca+s.non,sub:`${nf(s.cerca,1)}% cerca lavoro`,c:'var(--ref)'}]},
+    {x:1,title:['Laureati triennali 2024','a un anno (AlmaLaurea)'],parts:[{l:'Iscritti alla magistrale',v:62.3,sub:'di cui 18,8% lavora anche',c:'var(--s1)',to:2},{l:'Solo lavoro',v:30.1,c:'var(--s3)'},{l:'Né studio né lavoro',v:7.6,c:'var(--ref)'}]},
+    {x:2,title:['Laureati magistrali 2020','a cinque anni (AlmaLaurea)'],parts:[{l:'Lavorano',v:94.4,c:'var(--s3)'},{l:'Non lavorano',v:5.6,c:'var(--ref)'}]}
+  ];
+  let svg=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Diagramma del percorso dalla scuola al lavoro">`;
+  const nodes=[];
+  stages.forEach((st,i)=>{
+    const x0=st.x*sw+4, x1=x0+80;
+    svg+=`<text x="${x0}" y="14" style="font-weight:600;fill:var(--text-primary)">${st.title[0]}</text><text x="${x0}" y="28">${st.title[1]}</text>`;
+    svg+=`<rect x="${x0}" y="${top}" width="${bw}" height="${bh}" rx="4" fill="var(--axis)" opacity=".55"/>`;
+    const tot=st.parts.reduce((a,p)=>a+p.v,0), avail=bh-gap*(st.parts.length-1); let y=top, ys=top;
+    st.parts.forEach(p=>{
+      const h=Math.max(3,avail*p.v/tot), sh=bh*p.v/tot;
+      svg+=`<path d="M${x0+bw},${ys} C${(x0+bw+x1)/2},${ys} ${(x0+bw+x1)/2},${y} ${x1},${y} L${x1},${y+h} C${(x0+bw+x1)/2},${y+h} ${(x0+bw+x1)/2},${ys+sh} ${x0+bw},${ys+sh} Z" fill="${p.c}" opacity=".28"/>`;
+      svg+=`<rect x="${x1}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${p.c}"><title>${p.l}: ${nf(p.v,1)}%</title></rect>`;
+      const ly=y+Math.min(h/2,h-4)+4;
+      svg+=`<text x="${x1+bw+8}" y="${ly-(p.sub?6:0)}" style="fill:var(--text-primary);font-size:13px"><tspan style="font-weight:700">${nf(p.v,1)}%</tspan> ${p.l}</text>`;
+      if(p.sub) svg+=`<text x="${x1+bw+8}" y="${ly+9}">${p.sub}</text>`;
+      if(p.to) nodes.push({from:[x1+bw+10,top+14],toStage:p.to,lbl:p.to===1?'chi si laurea':'chi completa la magistrale'});
+      ys+=sh; y+=h+gap;
+    });
+  });
+  nodes.forEach(n=>{const tx=stages[n.toStage].x*sw+4;
+    svg+=`<line x1="${n.from[0]}" y1="${n.from[1]}" x2="${tx-8}" y2="${n.from[1]}" stroke="var(--axis)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arr)"/><text x="${tx-12}" y="${n.from[1]-6}" text-anchor="end">${n.lbl}</text>`;});
+  svg+=`<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--axis)"/></marker></defs></svg>`;
+  box.innerHTML=svg;
+}
+
+/* ===== 3. matricole ===== */
+function renderAree(){
+  const parts=Object.values(AREA).map(a=>({v:a[1].reduce((s,g)=>s+MUR[g][3],0),c:a[2],l:a[0]}));
+  waffle($('wfAree'),parts); const tot=parts.reduce((s,p)=>s+p.v,0);
+  $('lgAree').innerHTML=parts.map(p=>`<span><i style="background:${p.c}"></i>${p.l} <strong style="color:var(--text-primary)">${nf(p.v/tot*100,1)}%</strong></span>`).join('');
+}
+function renderDumb(){
+  const box=$('dumb'), W=box.clientWidth, narrow=W<560, lw=narrow?Math.min(150,W*.42):290, rw=narrow?62:130, rowh=narrow?36:30, H=G.length*rowh+30;
+  const order=[...G].sort((a,b)=>MUR[b][3]-MUR[a][3]); const max=60000, x=v=>lw+(W-lw-rw)*v/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Matricole per gruppo, 2015/16 e 2025/26">`;
+  (narrow?[0,30000,60000]:[0,20000,40000,60000]).forEach(t=>{s+=`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-22}" stroke="var(--grid)"/><text x="${x(t)}" y="${H-6}" text-anchor="middle">${t?nf(t/1000)+'mila':'0'}</text>`;});
+  order.forEach((g,i)=>{const y=i*rowh+15, a=MUR[g][0], b=MUR[g][3], ch=(b/a-1)*100;
+    s+=`<g class="dr" data-g="${g}"><rect x="0" y="${y-rowh/2}" width="${W}" height="${rowh}" fill="transparent"/>`;
+    s+=`<text x="${lw-10}" y="${y+4}" text-anchor="end" style="fill:var(--text-primary);font-size:${narrow?12:13}px">${narrow?SHORT[g]:NAME[g]}</text>`;
+    s+=`<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="var(--axis)" stroke-width="2"/>`;
+    s+=`<circle cx="${x(a)}" cy="${y}" r="5" fill="var(--surface-1)" stroke="var(--axis)" stroke-width="2"/><circle cx="${x(b)}" cy="${y}" r="6" fill="var(--s1)" stroke="var(--surface-1)" stroke-width="2"/>`;
+    const chs=`${ch>=0?'+':'−'}${nf(Math.abs(ch))}%`, chc=ch>=0?'var(--good)':'var(--bad)';
+    if(narrow) s+=`<text x="${W-2}" y="${y}" text-anchor="end" style="fill:var(--text-primary);font-size:12px;font-weight:600">${nf(b)}</text><text x="${W-2}" y="${y+13}" text-anchor="end" style="font-size:11px;fill:${chc}">${chs}</text></g>`;
+    else s+=`<text x="${W-rw+8}" y="${y+4}" style="fill:var(--text-primary);font-size:13px;font-weight:600">${nf(b)}</text><text x="${W-4}" y="${y+4}" text-anchor="end" style="font-size:12px;fill:${chc}">${chs}</text></g>`;});
+  s+='</svg>'; box.innerHTML=s;
+  box.querySelectorAll('.dr').forEach(r=>{const g=r.dataset.g,m=MUR[g];
+    r.addEventListener('mousemove',e=>tipOn(box,`<b>${NAME[g]}</b><div class="row"><span>2015/16</span><span>${nf(m[0])}</span></div><div class="row"><span>2024/25</span><span>${nf(m[2])}</span></div><div class="row"><span>2025/26</span><span>${nf(m[3])}</span></div><div class="row"><span>Donne nel 2025/26</span><span>${nf(m[4]/m[3]*100)}%</span></div>`,e));
+    r.addEventListener('mouseleave',()=>tipOff(box));});
+  $('tabMur').innerHTML=`<table><thead><tr><th>Gruppo</th><th>2015/16</th><th>2019/20</th><th>2024/25</th><th>2025/26</th><th>Donne 2025/26</th></tr></thead><tbody>${order.map(g=>`<tr><td>${NAME[g]}</td>${[0,1,2,3].map(k=>`<td>${nf(MUR[g][k])}</td>`).join('')}<td>${nf(MUR[g][4]/MUR[g][3]*100)}%</td></tr>`).join('')}<tr><td><strong>Totale</strong></td>${[0,1,2,3].map(k=>`<td><strong>${nf(MUR.TOT[k])}</strong></td>`).join('')}<td></td></tr></tbody></table>`;
+}
+
+/* ===== 4. bolle ===== */
+let view='m5';
+function renderBubble(){
+  const box=$('bubble'), W=box.clientWidth, narrow=W<560, H=narrow?440:480, m={l:narrow?58:60,r:narrow?12:24,t:14,b:46};
+  const d=AL[view], vals=G.map(g=>d[g]);
+  const xmin=Math.floor((Math.min(...vals.map(v=>v.occ))-2)/5)*5, xmax=100;
+  const ymin=Math.floor((Math.min(...vals.map(v=>v.ret))-80)/100)*100, ymax=Math.ceil((Math.max(...vals.map(v=>v.ret))+80)/100)*100;
+  const X=v=>m.l+(W-m.l-m.r)*(v-xmin)/(xmax-xmin), Y=v=>H-m.b-(H-m.t-m.b)*(v-ymin)/(ymax-ymin);
+  const nmax=Math.max(...vals.map(v=>v.n)), R=n=>(narrow?4:6)+(narrow?14:22)*Math.sqrt(n/nmax);
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Occupazione e stipendi per gruppo di laurea">`;
+  for(let t=xmin;t<=xmax;t+=5){s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/>`;if((t-xmin)%(narrow?10:5)===0)s+=`<text x="${X(t)}" y="${H-m.b+18}" text-anchor="middle">${t}%</text>`;}
+  const ys=(ymax-ymin)>800?200:100;
+  for(let t=ymin;t<=ymax;t+=ys){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${nf(t)} €</text>`;}
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">Quota di laureati che lavora</text>`;
+  const T=AL[view].TOT; s+=`<line x1="${X(T.occ)}" x2="${X(T.occ)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ref)" stroke-dasharray="3 3"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(T.ret)}" y2="${Y(T.ret)}" stroke="var(--ref)" stroke-dasharray="3 3"/><text x="${X(T.occ)+4}" y="${m.t+10}">media</text>`;
+  const order=[...G].sort((a,b)=>d[b].n-d[a].n), labels=[];
+  order.forEach(g=>{const v=d[g],e=expo(view,g),cx=X(v.occ),cy=Y(v.ret),r=R(v.n);
+    s+=`<circle class="bb" data-g="${g}" cx="${cx}" cy="${cy}" r="${r}" fill="${binColor(e.hi)}" fill-opacity=".9" stroke="var(--surface-1)" stroke-width="2" style="cursor:pointer"/>`;
+    labels.push({g,cx,cy,r,t:SHORT[g]});});
+  // etichette con semplice anti-collisione
+  labels.sort((a,b)=>a.cy-b.cy); const placed=[];
+  labels.forEach(L=>{const w=L.t.length*6.6+4; let x=L.cx+L.r+4, anchor='start'; if(x+w>W-m.r){x=L.cx-L.r-4;anchor='end';}
+    let y=L.cy+4; const box1=()=>anchor==='start'?[x,y-11,x+w,y+3]:[x-w,y-11,x,y+3];
+    const hitC=b=>narrow&&labels.some(o=>{if(o===L)return false;const nx=Math.max(b[0],Math.min(o.cx,b[2])),ny=Math.max(b[1],Math.min(o.cy,b[3]));return (nx-o.cx)**2+(ny-o.cy)**2<o.r*o.r;});
+    const hit=()=>{const b=box1();return placed.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1])||hitC(b);};
+    const y0=y; let ok=!hit();
+    for(let k=1;k<=(narrow?1:6)&&!ok;k++){for(const sg of [1,-1]){y=y0+sg*k*12;if(!hit()){ok=true;break;}}}
+    if(!ok){if(narrow)return; y=y0;}
+    placed.push(box1()); s+=`<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:var(--text-primary);font-size:12px;paint-order:stroke;stroke:var(--surface-1);stroke-width:3px;pointer-events:none">${L.t}</text>`;});
+  s+='</svg>'; box.innerHTML=s;
+  box.querySelectorAll('.bb').forEach(c=>{const g=c.dataset.g,v=d[g],e=expo(view,g);
+    c.addEventListener('mousemove',ev=>tipOn(box,`<b>${NAME[g]}</b><div class="row"><span>Lavorano</span><span>${nf(v.occ,1)}%</span></div><div class="row"><span>Stipendio netto medio</span><span>${nf(v.ret)} €</span></div><div class="row"><span>Laurea efficace nel lavoro</span><span>${nf(v.eff,1)}%</span></div><div class="row"><span>Laureati</span><span>${nf(v.n)}</span></div><div class="row"><span>Esposizione IA alta (stima)</span><span>${nf(e.hi*100)}%</span></div><div class="muted" style="margin-top:4px">Tocca per aprirlo nell'esploratore</div>`,ev));
+    c.addEventListener('mouseleave',()=>tipOff(box));
+    c.addEventListener('click',()=>{ex.next='uni';ex.group=g;renderExplorer();location.hash='#esplora';});});
+  $('lgBub').innerHTML='<span style="color:var(--text-secondary)">Professioni nei gradienti ILO 3-4:</span>'+BINS.map(b=>`<span><i style="background:${b[1]};border-radius:50%"></i>${b[0]}</span>`).join('')+'<span>· bolla più grande = più laureati · tocca una bolla per i dettagli</span>';
+  $('tabAL').innerHTML=`<p class="muted" style="font-size:13px;margin:0 0 6px">${VIEWS[view]}: ${VIEWNOTE[view]}.</p><table><thead><tr><th>Gruppo</th><th>Laureati</th><th>Lavorano</th><th>Stipendio netto</th><th>Laurea efficace</th><th>Esposizione IA alta</th></tr></thead><tbody>${G.map(g=>{const v=d[g];return `<tr><td>${NAME[g]}</td><td>${nf(v.n)}</td><td>${nf(v.occ,1)}%</td><td>${nf(v.ret)} €</td><td>${nf(v.eff,1)}%</td><td>${nf(expo(view,g).hi*100)}%</td></tr>`}).join('')}<tr><td><strong>Totale</strong></td><td><strong>${nf(T.n)}</strong></td><td><strong>${nf(T.occ,1)}%</strong></td><td><strong>${nf(T.ret)} €</strong></td><td><strong>${nf(T.eff,1)}%</strong></td><td></td></tr></tbody></table>`;
+}
+
+/* ===== 5. IA per gruppo ===== */
+let view2='m5', iaSel=null;
+function renderIA(){
+  $('lgIA').innerHTML=[['Gradienti 3-4',`var(--x4)`],['Gradienti 1-2','var(--x2)'],['Esposizione minima o nulla','var(--xN)']].map(b=>`<span><i style="background:${b[1]}"></i>${b[0]}</span>`).join('');
+  const rows=G.map(g=>({g,e:expo(view2,g)})).sort((a,b)=>b.e.hi-a.e.hi);
+  $('iaRows').innerHTML=rows.map(({g,e})=>`<div class="rw click${iaSel===g?' sel':''}" data-g="${g}" role="button" tabindex="0"><div class="nm">${NAME[g]}</div><div class="bar"><i style="width:${e.hi*100}%;background:var(--x4)"></i><i style="width:${e.mid*100}%;background:var(--x2)"></i><i style="width:${e.lo*100}%;background:var(--xN)"></i></div><div class="v">${nf(e.hi*100)}%</div></div>`).join('');
+  $('iaRows').querySelectorAll('.rw').forEach(r=>{const f=()=>{iaSel=iaSel===r.dataset.g?null:r.dataset.g;renderIA();};r.addEventListener('click',f);r.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});});
+  $('iaDetail').innerHTML=iaSel?profTable(view2,iaSel):'<p class="muted" style="font-size:14px;margin:0">Tocca un gruppo per vedere le professioni considerate, il loro peso e il loro livello di esposizione.</p>';
+}
+function profTable(v,g){
+  const e=expo(v,g), list=[...e.prof].sort((a,b)=>b.w-a.w);
+  return `<h3 style="margin-top:4px">${NAME[g]}: le professioni considerate</h3><div class="tablewrap"><table class="ptable"><thead><tr><th>Professione (codice CP2021)</th><th>Tipo di lavoro</th><th>Esposizione ILO</th><th>Peso</th><th>Scelta da</th></tr></thead><tbody>${list.map(p=>`<tr><td>${p.n} <small class="muted">${p.cp}</small></td><td style="text-align:left">${GGN[p.gg]}</td><td style="text-align:left"><span class="sw" style="background:${CAT[p.c][1]}"></span>${CAT[p.c][0]}</td><td>${nf(p.w*100)}%</td><td>${p.src==='EXC'?'Excelsior':'scelta dell\'autore'}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="font-size:13px;margin:8px 0 0">Pesi calcolati su ${VIEWNOTE[v]}. Escluse le altre professioni (commercio, servizi, operai): ${nf(e.altre,1)}% dei laureati del gruppo.</p>`;
+}
+
+/* ===== 6. imprese ===== */
+function renderExc(){
+  const liv=[['Laurea',673000,50.9],['ITS Academy',117000,57.3],['Diploma quinquennale',1300000,47.4],['Qualifica o diploma professionale (IeFP)',2250000,47],['Scuola dell\'obbligo',1380650,44]];
+  const fmt=n=>n>=1e6?nf(n/1e6,1).replace(',0','')+' mln':nf(n/1000)+'mila';
+  $('excLiv').innerHTML=liv.map(l=>`<div class="rw"><div class="nm">${l[0]}<br><small class="muted">${l[0].startsWith('Qualifica')?'2,2-2,3 mln':fmt(l[1])} assunzioni</small></div><div class="bar"><i style="width:${l[2]}%;background:var(--s2)"></i></div><div class="v">${nf(l[2],l[2]%1?1:0)}%</div></div>`).join('');
+  const ind=[...EXC].sort((a,b)=>b[2]-a[2]);
+  $('excInd').innerHTML=ind.map(l=>`<div class="rw"><div class="nm">${l[0]}<br><small class="muted">${nf(l[1])} assunzioni</small></div><div class="bar"><i style="width:${l[2]}%;background:var(--s2)"></i></div><div class="v">${l[2]}%</div></div>`).join('');
+}
+
+/* ===== 7. esploratore ===== */
+const ex={school:'tot',next:null,group:'ECO'};
+function renderExplorer(){
+  seg($('exSchool'),Object.fromEntries(Object.entries(SCHOOL).map(([k,v])=>[k,v[0]])),ex.school,k=>{ex.school=k;renderExplorer();});
+  const s=SCHOOL[ex.school][1];
+  $('exSchoolOut').innerHTML=[['All\'università',s.uni+s.unilav,`${nf(s.unilav,1)}% studia e lavora`],['Solo lavoro',s.lav,''],['In un ITS',s.its,'compresi tra chi non va all\'università'],['Né università né lavoro',s.cerca+s.non,`${nf(s.cerca,1)}% cerca lavoro`]].map(c=>`<div class="card kpi"><div class="label">${c[0]}</div><div class="value">${nf(c[1],1)}%</div><div class="note">${c[2]||'&nbsp;'}</div></div>`).join('')+`<p class="muted" style="grid-column:1/-1;font-size:13px;margin:0">Diplomati 2024 a un anno dal diploma, ${ex.school==='tot'?'tutte le scuole':SCHOOL[ex.school][0].toLowerCase()} (AlmaDiploma).</p>`;
+  seg($('exNext'),{uni:'Università',its:'ITS Academy',lav:'Lavoro subito'},ex.next,k=>{ex.next=k;renderExplorer();});
+  const wrap=$('exGroupWrap'), out=$('exOut');
+  if(ex.next==='uni'){
+    wrap.innerHTML=`<label class="muted" style="font-size:14px">Gruppo di corsi: <select id="exGroup">${G.map(g=>`<option value="${g}"${g===ex.group?' selected':''}>${NAME[g]}</option>`).join('')}</select></label>`;
+    $('exGroup').onchange=e=>{ex.group=e.target.value;renderExplorer();};
+    out.innerHTML=groupCard(ex.group);
+  } else if(ex.next==='its'){
+    wrap.innerHTML='';
+    out.innerHTML=`<div class="out"><div class="card kpi"><div class="label">Lavora a 12 mesi</div><div class="value">80%</div><div class="note">Diplomati ITS 2024; 93% in un lavoro coerente (INDIRE)</div></div><div class="card kpi"><div class="label">Assunzioni cercate dalle imprese</div><div class="value">117mila</div><div class="note">Diplomati ITS richiesti nel 2025 (Excelsior)</div></div><div class="card kpi"><div class="label">Difficili da trovare</div><div class="value">57,3%</div><div class="note">Oltre il 70% per tecnici di cantiere, meccanici, elettricisti</div></div></div><p class="sub" style="margin-top:12px">Le aree più richieste nel 2025: servizi alle imprese (27mila ingressi), sviluppo del processo e del prodotto (16mila), meccatronica (13mila), efficienza energetica (10mila). Dopo un ${ex.school==='lic'?'liceo':ex.school==='tec'?'istituto tecnico':ex.school==='pro'?'istituto professionale':'diploma'} si iscrive a un ITS il ${nf(s.its,1)}% dei diplomati.</p>`;
+  } else if(ex.next==='lav'){
+    wrap.innerHTML='';
+    out.innerHTML=`<div class="out"><div class="card kpi"><div class="label">Lavora a un anno dal diploma</div><div class="value">${nf(s.occ,1)}%</div><div class="note">Tasso di occupazione, ${ex.school==='tot'?'tutti i diplomati':SCHOOL[ex.school][0].toLowerCase()}: comprende chi studia e lavora</div></div><div class="card kpi"><div class="label">Stipendio netto medio</div><div class="value">${nf(s.ret)} €</div><div class="note">Al mese, compresi part-time e lavori di chi studia (AlmaDiploma)</div></div><div class="card kpi"><div class="label">Diplomati difficili da trovare</div><div class="value">47,4%</div><div class="note">Delle 1,3 milioni di assunzioni di diplomati programmate nel 2025 (Excelsior)</div></div></div><p class="sub" style="margin-top:12px">Tra i neodiplomati di 20-34 anni lavora il 62,9% (nella UE il 77,2%) e il tasso di disoccupazione è del 21,0% (ISTAT, 2025).</p>`;
+  } else { wrap.innerHTML=''; out.innerHTML='<p class="muted" style="font-size:14px;margin:10px 0 0">Scegli una strada per vedere cosa succede in media.</p>'; }
+}
+function groupCard(g){
+  const m=MUR[g], t=AL.t1[g], a=AL.m1[g], b=AL.m5[g], e=expo('m5',g);
+  const mix=[[1,b.p1],[2,b.p2],[3,b.p3],[4,b.p4],[5,b.p5]];
+  const exc=EXMAP[g].map(n=>EXC.find(x=>x[0]===n)).filter(Boolean);
+  const prof=[...e.prof].sort((x,y)=>y.w-x.w);
+  return `<div class="out">
+    <div class="card kpi"><div class="label">Matricole 2025/26</div><div class="value">${nf(m[3])}</div><div class="note">${m[3]>=m[0]?'+':'−'}${nf(Math.abs((m[3]/m[0]-1)*100))}% in dieci anni; ${nf(m[4]/m[3]*100)}% donne</div></div>
+    <div class="card kpi"><div class="label">Triennale, a 1 anno</div><div class="value">${nf(t.occ,1)}%</div><div class="note">lavora; ${nf(t.ret)} € netti al mese. Solo chi non prosegue con la magistrale</div></div>
+    <div class="card kpi"><div class="label">Magistrale, a 1 anno</div><div class="value">${nf(a.occ,1)}%</div><div class="note">lavora; ${nf(a.ret)} € netti al mese</div></div>
+    <div class="card kpi"><div class="label">Magistrale, a 5 anni</div><div class="value">${nf(b.occ,1)}%</div><div class="note">lavora; ${nf(b.ret)} € netti al mese; per il ${nf(b.eff,1)}% la laurea è efficace nel lavoro</div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Che lavoro fanno i magistrali a 5 anni</h3>
+    <div class="stack">${mix.map(([k,v])=>`<div style="flex:${v};background:${GGC[k]}" title="${k===5?'Altre professioni':GGN[k]}: ${nf(v,1)}%"></div>`).join('')}</div>
+    <div class="stack-legend">${mix.map(([k,v])=>`<span><i style="background:${GGC[k]}"></i>${k===5?'Altre professioni':GGN[k]} <strong style="color:var(--text-primary)">${nf(v,1)}%</strong></span>`).join('')}</div>
+    <h3 style="margin-top:16px">Esposizione all'IA delle professioni considerate</h3>
+    <p style="margin:0">Stima: <strong>${nf(e.hi*100)}%</strong> nei gradienti ILO 3-4, ${nf(e.mid*100)}% nei gradienti 1-2, ${nf(e.lo*100)}% con esposizione minima o nulla.</p>
+    <div class="chips">${prof.map(p=>`<span class="chip" title="${CAT[p.c][0]} · peso ${nf(p.w*100)}%"><i style="background:${CAT[p.c][1]}"></i>${p.n} <small>${nf(p.w*100)}%</small></span>`).join('')}</div>
+    <div class="legend" style="margin-top:10px;font-size:13px">${Object.values(CAT).map(c=>`<span><i style="background:${c[1]};border-radius:50%"></i>${c[0]}</span>`).join('')}</div>
+    <h3 style="margin-top:16px">Cosa cercano le imprese</h3>
+    <p style="margin:0">${exc.map(x=>`Indirizzo <em>${x[0].toLowerCase()}</em>: ${nf(x[1])} assunzioni programmate nel 2025, <strong>${x[2]}%</strong> difficili da coprire.`).join('<br>')}</p>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Abbinamento indicativo tra gruppi di corsi e indirizzi Excelsior. Excelsior considera solo le imprese private con dipendenti.</p>
+  </div>`;
+}
+
+/* ===== avvio ===== */
+function renderAllCharts(){renderFlow();renderDumb();renderBubble();}
+seg($('flowSeg'),Object.fromEntries(Object.entries(SCHOOL).map(([k,v])=>[k,v[0]])),flowSchool,k=>{flowSchool=k;renderFlow();});
+seg($('viewSeg'),VIEWS,view,k=>{view=k;renderBubble();});
+seg($('viewSeg2'),VIEWS,view2,k=>{view2=k;renderIA();});
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+let rt,lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rt);rt=setTimeout(renderAllCharts,120)});
+const links=[...document.querySelectorAll('nav.menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+renderTitoli();renderAree();renderExc();renderIA();renderExplorer();renderAllCharts();
+</script>
+</body>
+</html>
