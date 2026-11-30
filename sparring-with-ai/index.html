@@ -198,6 +198,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .faq summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:26px;line-height:1;color:var(--mute);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--mute);padding-bottom:22px;max-width:64ch;font-size:17px}
+.faq details p a{color:var(--ink)}
 
 /* footer */
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-block:28px 40px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
@@ -484,8 +485,20 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
         <p>No. Prompting is the grammar (that’s what PAM is for), but the book is about decisions: why they become fragile, and how to use AI to test them before reality does.</p>
       </details>
       <details>
+        <summary>How is this different from asking AI for pros and cons?</summary>
+        <p>A list of pros and cons looks balanced but tests nothing. The method makes AI work on things you can check: hidden assumptions, how the plan could fail, the strongest counter-argument, a stop rule set in advance.</p>
+      </details>
+      <details>
         <summary>Do I need a technical background?</summary>
         <p>No. The method is written for people who make decisions, not for engineers.</p>
+      </details>
+      <details>
+        <summary>Where do I start?</summary>
+        <p>Pick a real decision you are facing and run the 15-minute <a href="resources/#p-minimal">Minimal S-P-R-I-N-G</a>. The first time through the book, follow the chapters in order and use each tool at least once on a real decision; after that, it works as a manual.</p>
+      </details>
+      <details>
+        <summary>How much time does it take?</summary>
+        <p>From about a minute per prompt with PAM to 15 minutes for Minimal S-P-R-I-N-G, 20–30 for the AI Advisory Board and 45–90 for the full protocol. See <a href="resources/#choose">which tool to use</a> for the time you have.</p>
       </details>
       <details>
         <summary>Does it depend on a specific AI tool?</summary>
@@ -494,6 +507,22 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
       <details>
         <summary>Will the AI decide for me?</summary>
         <p>No. AI output is an input to your judgement, not a conclusion, and the responsibility stays yours. If you catch yourself saying “the AI said so”, you’ve crossed the line.</p>
+      </details>
+      <details>
+        <summary>What if the AI’s criticism is wrong?</summary>
+        <p>Some of it will be. AI is not an oracle: it doesn’t know what you don’t know and can’t predict the future. Its job is to bring out the objections that would otherwise stay unspoken, even to yourself. You decide which ones deserve a test.</p>
+      </details>
+      <details>
+        <summary>Can I trust the facts and figures AI gives me?</summary>
+        <p>Treat every output as a hypothesis, not a fact. AI can cite sources that don’t exist and invent plausible statistics, with the same confidence it uses for verified data. Check the two or three facts the decision depends on; <a href="resources/#p-triage">Evidence Triage</a> is built for that.</p>
+      </details>
+      <details>
+        <summary>What is a stop rule?</summary>
+        <p>A rule written before you start: “If [measurable event] by [date], then [action]”. It can’t say “we’ll monitor”: it has to force a decision.</p>
+      </details>
+      <details>
+        <summary>Why keep a Decision Journal?</summary>
+        <p>It is the one thing AI can’t do for you: track how your thinking changes over time. Six or twelve months later, you compare what you expected with what actually happened. <a href="resources/#t-journal">The template is here</a>.</p>
       </details>
       <details>
         <summary>What about confidential information?</summary>
