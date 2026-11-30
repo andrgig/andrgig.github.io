@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immigrazione in Italia – L'Italia in numeri</title>
+<meta name="description" content="Quanti sono gli stranieri in Italia, come e perché arrivano, chi resta e chi riparte, da dove vengono, che lingua parlano, che studi hanno, che lavori fanno, quali servizi e aiuti ricevono e che peso hanno nell'economia e nei conti pubblici.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececea; --axis:#9a9a9a;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --ref:#8a8a8a; --refbar:#c4c4c0;
+  --accent:#257de0; --good:#006c10; --bad:#c0302f;
+  --q1:#cce3fd; --q2:#9dc8f7; --q3:#6aabf1; --q4:#338ced; --q5:#2370cd; --q6:#0f4a96;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --ref:#8c8c8c; --refbar:#4d4d4d;
+    --accent:#338ced; --good:#3fc256; --bad:#eb6263;
+    --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --ref:#8c8c8c; --refbar:#4d4d4d;
+  --accent:#338ced; --good:#3fc256; --bad:#eb6263;
+  --q1:#0e3d7e; --q2:#1757ac; --q3:#1b64be; --q4:#257de0; --q5:#519ced; --q6:#9dc8f7; --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{flex:none;color:var(--text-secondary);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.menu a:hover,nav.menu a.active{color:var(--text-primary);background:var(--surface-2)}
+button.theme{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+section{margin:0 0 56px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--text-secondary);font-size:18px;max-width:760px;margin:0 0 24px}
+.sub{color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.kpi .label{color:var(--text-secondary);font-size:13px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
+.kpi .note{color:var(--text-secondary);font-size:13px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.two.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.facts.f5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.facts.f3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.stackc{display:grid;gap:16px;margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--text-secondary);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:190px;opacity:0;transition:opacity .1s;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .row span:last-child{font-weight:600;color:var(--text-primary)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.note-box{border:1px dashed var(--border);border-radius:12px;padding:12px 16px;color:var(--text-secondary);font-size:14px;background:var(--surface-1)}
+.src{color:var(--text-secondary);font-size:13px;margin:10px 0 0}
+footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+.muted{color:var(--text-secondary)}
+/* waffle */
+.wf-wrap{display:grid;gap:24px;grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:start}
+@media (max-width:640px){.wf-wrap{grid-template-columns:minmax(0,1fr)}}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:260px;aspect-ratio:1}
+.waffle i{border-radius:3px;background:var(--grid)}
+.wl{display:grid;gap:10px}
+.wl div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:14px}
+.wl i{width:14px;height:14px;border-radius:3px;margin-top:4px}
+.wl b{font-size:15px}
+.wl small{display:block;color:var(--text-secondary);font-size:13px;line-height:1.4}
+.wl .n{text-align:right;font-weight:700;white-space:nowrap}
+.wl .n small{font-weight:400}
+/* righe a barre */
+.rows{display:grid;gap:2px}
+.rw{display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr) 78px;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;font-size:14px}
+.rw .nm{line-height:1.25}
+.rw .nm small{display:block;color:var(--text-secondary);font-size:12px}
+.rw .bar{display:flex;height:16px;position:relative}
+.rw .bar i{display:block;height:100%;border-radius:4px;min-width:2px}
+.rw .v{text-align:right;font-weight:600;white-space:nowrap}
+.rw .v small{display:block;font-weight:400;color:var(--text-secondary);font-size:12px}
+.rw.refrow .nm{color:var(--text-secondary)}
+.rw.refrow .bar i{background:var(--refbar)!important}
+.grp{margin:10px 0 2px;font-size:14px;font-weight:600}
+@media (max-width:560px){.rw{grid-template-columns:minmax(0,1fr) 72px}.rw .bar{grid-column:1/-1;grid-row:2}}
+/* barre impilate */
+.stk{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.stack{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px}
+.stack div{height:100%;min-width:2px}
+.stbl td,.stbl th{padding:6px 8px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.facts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.facts .card{padding:16px 18px}
+.facts h3{font-size:15px;margin:0 0 4px;color:var(--text-secondary);font-weight:600}
+.facts .big{font-size:26px;font-weight:700;line-height:1.15;margin:2px 0 6px}
+.facts p{font-size:14px;margin:0}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center;margin:8px 0 4px}
+.vs .big{font-size:30px;font-weight:700;line-height:1.1}
+.vs small{display:block;color:var(--text-secondary);font-size:13px;line-height:1.35;margin-top:4px}
+.vs .mid{color:var(--text-secondary);font-size:14px}
+ol.debate{margin:0;padding-left:20px}
+ol.debate li{margin:0 0 10px}
+@media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../" title="Tutte le pagine">←<span class="brand-txt"> L'Italia in numeri</span></a>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#entrano">Chi entra</a>
+      <a href="#restano">Chi resta</a>
+      <a href="#provenienza">Da dove</a>
+      <a href="#lingua">Lingua e studi</a>
+      <a href="#lavoro">Lavoro</a>
+      <a href="#servizi">Servizi e aiuti</a>
+      <a href="#conti">Economia e conti</a>
+      <a href="#metodo">Metodo e fonti</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambia tema">◐ Tema</button>
+  </div>
+</header>
+
+<main>
+<section id="sintesi">
+  <h1>Immigrazione in Italia</h1>
+  <p class="lead">Quanti sono gli stranieri che vivono in Italia, come e perché arrivano, chi resta e chi riparte, da dove vengono, che lingua parlano, che studi hanno, che lavori fanno, quali servizi e aiuti pubblici ricevono e che peso hanno nell'economia e nei conti pubblici.</p>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="label">Stranieri residenti</div><div class="value">5,56 mln</div><div class="note">9,4% dei residenti al 1° gennaio 2026, 188mila in più in un anno (ISTAT)</div></div>
+    <div class="card kpi"><div class="label">Nuovi permessi di soggiorno</div><div class="value">427mila</div><div class="note">Rilasciati nel 2025 a cittadini non UE, +47% sul 2024 (ISTAT)</div></div>
+    <div class="card kpi"><div class="label">Arrivati via mare nel 2026</div><div class="value">29mila</div><div class="note">Fino al 27 novembre: −54% sullo stesso periodo del 2025 (Viminale)</div></div>
+    <div class="card kpi"><div class="label">Lavoratori stranieri</div><div class="value">2,5 mln</div><div class="note">10,7% degli occupati nel 2025 (Ministero del lavoro)</div></div>
+    <div class="card kpi"><div class="label">Diventati italiani nel 2025</div><div class="value">196mila</div><div class="note">A fine 2024 i nuovi italiani di origine straniera erano 2,09 milioni (ISTAT)</div></div>
+    <div class="card kpi"><div class="label">Età media</div><div class="value">36,8 anni</div><div class="note">Contro 49 anni degli italiani (ISTAT)</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Di chi parliamo: tre numeri diversi</h3>
+    <div class="grid two" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:8px">
+      <div><div style="font-size:24px;font-weight:700">5,56 milioni</div><p class="muted" style="font-size:14px;margin:2px 0 0"><strong style="color:var(--text-primary)">Cittadini stranieri.</strong> Vivono in Italia senza la cittadinanza italiana, compresi i figli nati qui da genitori stranieri (ISTAT, 1° gennaio 2026).</p></div>
+      <div><div style="font-size:24px;font-weight:700">6,4 milioni</div><p class="muted" style="font-size:14px;margin:2px 0 0"><strong style="color:var(--text-primary)">Nati all'estero.</strong> È la definizione di «immigrati» usata dall'OCSE: comprende chi è nato fuori e poi è diventato italiano, esclude gli stranieri nati in Italia (2023).</p></div>
+      <div><div style="font-size:24px;font-weight:700">2,09 milioni</div><p class="muted" style="font-size:14px;margin:2px 0 0"><strong style="color:var(--text-primary)">Nuovi italiani.</strong> Persone di origine straniera che hanno preso la cittadinanza italiana: nelle statistiche contano come italiani (ISTAT, fine 2024).</p></div>
+    </div>
+    <p class="src">In questa pagina «stranieri» vuol dire cittadini stranieri, salvo dove indicato. Le fonti che contano le persone per Paese di nascita (OCSE, alcune stime sui conti pubblici) sono segnalate.</p>
+  </div>
+</section>
+
+<section id="entrano">
+  <h2>Chi entra e perché</h2>
+  <p class="sub">I cittadini dell'Unione europea possono vivere in Italia senza permesso; gli altri ne hanno bisogno. Nel 2025 si sono iscritti all'anagrafe arrivando dall'estero 383mila cittadini stranieri, e lo Stato ha rilasciato 426.956 nuovi permessi di soggiorno a cittadini non UE, il 47,2% in più del 2024.</p>
+  <div class="card">
+    <h3>I nuovi permessi del 2025, per motivo</h3>
+    <div class="wf-wrap" style="margin-top:8px">
+      <div><div class="waffle" id="wfPerm" role="img" aria-label="Nuovi permessi 2025 per motivo, 100 quadrati"></div><p class="src">Ogni quadrato è l'1%, circa 4.300 permessi.</p></div>
+      <div class="wl" id="wlPerm"></div>
+    </div>
+    <p class="src">Fonte: ISTAT, Cittadini non comunitari in Italia, anno 2025 (22 ottobre 2026). Per lavoro, studio e altri motivi ISTAT pubblica la quota; i numeri sono arrotondati di conseguenza.</p>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>Da dove vengono i nuovi permessi</h3>
+      <p class="muted" style="font-size:14px">Prime dieci cittadinanze, 2025</p>
+      <div class="rows" id="rowsPermCit"></div>
+      <p class="src">Fonte: ISTAT, 2025.</p>
+    </div>
+    <div class="card">
+      <h3>Il lavoro e l'asilo</h3>
+      <p><strong>Decreto flussi.</strong> Per il lavoro il governo fissa un tetto agli ingressi: per il 2026-2028 sono previsti 497.550 ingressi in tre anni, di cui 267mila per lavoro stagionale (agricoltura e turismo) e 230.550 per lavoro non stagionale e autonomo, compresi 41.800 posti per l'assistenza familiare. È un tetto, non il numero di chi arriva davvero.</p>
+      <p><strong>Asilo.</strong> Nel 2025 sono state presentate 128.665 domande d'asilo (−15,1%). I primi Paesi: Bangladesh (27.825), Perù (15.545), Egitto (11.265), Pakistan (9.815). Il Perù non compare tra le nazionalità di chi sbarca: molte domande vengono da persone arrivate per altre vie.</p>
+      <p><strong>Esito.</strong> Le commissioni hanno esaminato 104.560 prime domande e ne hanno respinte il 70%. Chi riceve un diniego può fare ricorso.</p>
+      <p class="src">Fonti: DPCM flussi 2026-2028; ISTAT, 2025.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Arrivi via mare, 2014-2026</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 8px">Gli sbarchi sono la parte più visibile degli ingressi, ma non la più grande: nel 2025 sono arrivate via mare 66.316 persone, contro 426.956 nuovi permessi. I due numeri non si possono sommare: chi sbarca riceve un permesso solo se lo chiede, spesso l'anno dopo, e molti permessi vanno a persone arrivate in aereo o via terra.</p>
+    <div class="chart" id="chSbarchi"></div>
+    <div class="grid kpis" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div><div class="kpi"><div class="label">Nazionalità più frequenti nel 2026</div><div style="font-size:15px;margin-top:4px">Bangladesh 6.479 · Algeria 3.718 · Eritrea 3.173 · Somalia 3.164 · Sudan 2.166</div></div></div>
+      <div><div class="kpi"><div class="label">Minori arrivati soli nel 2026</div><div class="value" style="font-size:22px">5.904</div><div class="note">Fino al 23 novembre; 11.661 nello stesso periodo del 2025</div></div></div>
+    </div>
+    <details><summary>Tabella</summary><div class="tablewrap" id="tabMare"></div></details>
+    <p class="src">Fonte: Ministero dell'interno, cruscotto statistico giornaliero (27 novembre 2026). Dati provvisori; quelli del 2026 si fermano al 27 novembre.</p>
+  </div>
+</section>
+
+<section id="restano">
+  <h2>Chi resta, chi diventa italiano, chi riparte</h2>
+  <p class="sub">Il numero degli stranieri cambia per tre motivi: arrivi e partenze, nascite e morti, e chi prende la cittadinanza italiana, che esce dal conto degli stranieri ed entra in quello degli italiani.</p>
+  <div class="card">
+    <h3>Il bilancio del 2025: italiani e stranieri</h3>
+    <div class="legend" id="lgBil"></div>
+    <div class="chart" id="chBil"></div>
+    <p style="margin-top:12px">Nel 2025 gli stranieri residenti sono aumentati di 188mila, gli italiani sono diminuiti di 189mila: la popolazione è rimasta quasi ferma. Senza i 196mila nuovi cittadini, il calo degli italiani sarebbe stato di circa 386mila persone.</p>
+    <p class="src">Fonte: ISTAT, Indicatori demografici, anno 2025 (dati provvisori, migliaia). Il saldo con l'estero conta le iscrizioni e le cancellazioni anagrafiche; le somme possono non tornare per arrotondamento.</p>
+  </div>
+  <div class="facts" style="margin-top:16px">
+    <div class="card"><h3>Permesso senza scadenza</h3><div class="big">46,6%</div><p>dei 4,03 milioni di cittadini non UE con un permesso valido a fine 2025 ha il permesso di lungo periodo, che si ottiene dopo almeno cinque anni di soggiorno regolare (ISTAT).</p></div>
+    <div class="card"><h3>Chi è arrivato per asilo</h3><div class="big">31,2%</div><p>dei cittadini non UE entrati nel 2014 con un permesso per asilo risultava ancora presente in Italia a fine 2025 (ISTAT).</p></div>
+    <div class="card"><h3>Cittadinanza</h3><div class="big">2 su 5</div><p>degli immigrati che vivono in Italia da almeno dieci anni sono cittadini italiani (OCSE, 2023).</p></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>Chi passa dall'Italia e va altrove</h3>
+      <p>Non esiste una misura diretta di quante persone arrivano in Italia e proseguono verso altri Paesi. Un indizio viene dal regolamento di Dublino: se un richiedente asilo entrato o registrato in Italia viene trovato in un altro Paese UE, quel Paese può chiedere all'Italia di riprenderlo.</p>
+      <div class="vs">
+        <div><div class="big">24mila</div><small>richieste ricevute dall'Italia nel 2025, più di ogni altro Paese UE</small></div>
+        <div class="mid">→</div>
+        <div><div class="big">66-95</div><small>persone effettivamente trasferite in Italia</small></div>
+      </div>
+      <p class="src">Le richieste sono tra 19.889 e 24.496 a seconda della fonte (stima Eurostat 24.152); i trasferimenti 66 secondo l'Italia, 95 secondo gli altri Paesi. Dalla fine del 2022 l'Italia ha sospeso i trasferimenti in entrata, salvo ricongiungimenti familiari e minori non accompagnati (EUAA, AIDA, Eurostat).</p>
+    </div>
+    <div class="card">
+      <h3>Accoglienza, rimpatri, irregolari</h3>
+      <p><strong>Accoglienza.</strong> Al 31 agosto 2026 erano accolte 127.321 persone: 87.159 nei centri di accoglienza, 39.583 nella rete SAI dei Comuni, 579 negli hotspot. A gennaio erano 140.032.</p>
+      <p><strong>Rimpatri.</strong> Nel 2025 sono stati rimpatriati 6.772 stranieri: 6.097 con rimpatrio forzato e 675 con rimpatrio volontario assistito.</p>
+      <div class="chart" id="chRimp"></div>
+      <p style="margin-top:8px"><strong>Senza permesso.</strong> Gli stranieri presenti senza un titolo di soggiorno erano circa 339mila all'inizio del 2025, secondo una stima della Fondazione ISMU: non esiste un conteggio ufficiale.</p>
+      <p class="src">Fonti: Ministero dell'interno, cruscotto statistico (2 settembre 2026) e dati sui rimpatri; Fondazione ISMU.</p>
+    </div>
+  </div>
+</section>
+
+<section id="provenienza">
+  <h2>Da dove vengono e dove vivono</h2>
+  <p class="sub">Tra gli stranieri residenti la prima comunità è quella romena, di cittadini UE. Tra i nuovi arrivi pesano di più Marocco, Bangladesh, Egitto, Albania e India.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Le principali cittadinanze</h3>
+      <p class="muted" style="font-size:14px">Stranieri residenti al 1° gennaio 2025</p>
+      <div class="rows" id="rowsCit"></div>
+      <p class="src">Tutte le altre cittadinanze insieme: 2,50 milioni (46,6%). Fonte: ISTAT, elaborazione Fondazione ISMU (totale 5.371.251).</p>
+    </div>
+    <div class="card">
+      <h3>Dove vivono</h3>
+      <p class="muted" style="font-size:14px">Stranieri sul totale dei residenti, al 1° gennaio 2026</p>
+      <div class="rows" id="rowsArea"></div>
+      <p style="margin-top:12px;font-size:15px">Quasi sei stranieri su dieci vivono al Nord. Nel Mezzogiorno sono il 5% dei residenti, meno della metà che nel Centro-Nord.</p>
+      <p class="src">Fonte: ISTAT, Indicatori demografici 2025.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lingua">
+  <h2>Che lingua parlano, che studi hanno</h2>
+  <p class="sub">I dati più recenti sulla lingua riguardano chi ha una lingua madre diversa dall'italiano, che sia straniero o già italiano. Quelli sull'istruzione degli adulti vengono dall'OCSE e contano le persone per Paese di nascita.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>La lingua</h3>
+      <p>Nel 2024 il <strong>10,7%</strong> delle persone dai 6 anni in su che vivono in Italia aveva una lingua madre diversa dall'italiano (era il 4,1% nel 2006); tra i 25 e i 44 anni il 18,4%. Le più diffuse: rumeno, arabo, albanese, spagnolo.</p>
+      <p class="muted" style="font-size:14px;margin-top:12px">Chi ha una lingua madre straniera e <strong>non usa l'italiano</strong>…</p>
+      <div class="rows" id="rowsLingua"></div>
+      <p style="margin-top:12px;font-size:15px">Con il tempo l'italiano migliora: secondo l'OCSE quasi la metà dei nati fuori dall'UE arrivati con un italiano di livello base o nullo dichiara di parlarlo a livello avanzato dopo almeno cinque anni (dati 2021).</p>
+      <p class="src">Fonti: ISTAT, L'uso della lingua italiana, dei dialetti e delle lingue straniere, anno 2024 (27 gennaio 2026); OCSE, Stato dell'integrazione dei migranti in Italia (2026).</p>
+    </div>
+    <div class="card">
+      <h3>Gli studi</h3>
+      <p>Circa <strong>la metà</strong> degli immigrati nati fuori dall'UE ha al massimo la licenza media. È laureato il 16% delle donne immigrate e il 9% degli uomini (OCSE).</p>
+      <p>Anche con una laurea si lavora meno: ha un lavoro il <strong>68,4%</strong> dei laureati stranieri contro l'86,3% dei laureati italiani (ISTAT, 2025). Tra i nati fuori dall'UE con un'istruzione alta, il <strong>42%</strong> fa un lavoro che richiede meno studi di quelli che ha (OCSE, 2021).</p>
+      <h3 style="margin-top:16px">A scuola</h3>
+      <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div><div class="big" style="font-size:24px;font-weight:700">931mila</div><p class="muted">alunni senza cittadinanza italiana, l'11,6% del totale (2024/25)</p></div>
+        <div><div class="big" style="font-size:24px;font-weight:700">65,4%</div><p class="muted">di loro è nato in Italia (2022/23)</p></div>
+        <div><div class="big" style="font-size:24px;font-weight:700">26,2%</div><p class="muted">dei giovani stranieri di 18-24 anni ha lasciato presto la scuola, contro il 6,7% degli italiani (2025)</p></div>
+      </div>
+      <p class="src">Fonti: OCSE (2026); ISTAT, Livelli di istruzione e ritorni occupazionali 2025; Ministero dell'istruzione e del merito, elaborazione Fondazione ISMU.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lavoro">
+  <h2>Che lavori fanno</h2>
+  <p class="sub">Nel 2025 lavoravano in Italia oltre 2,5 milioni di stranieri, il 10,7% degli occupati. Tra i cittadini non UE lavora il 76% degli uomini e il 45,7% delle donne. Sono concentrati nei lavori manuali e meno qualificati, in pochi settori.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Quanti lavorano</h3>
+      <p class="muted" style="font-size:14px">Tasso di occupazione 15-64 anni, 2025</p>
+      <div class="rows" id="rowsOcc"></div>
+      <p style="margin-top:12px;font-size:15px">Cercano lavoro senza trovarlo il 9,6% dei non UE, il 7,8% dei cittadini UE e il 5,8% degli italiani. Quasi metà delle donne non UE (48,3%) non lavora e non cerca lavoro.</p>
+      <p class="src">Fonte: Ministero del lavoro, XVI Rapporto «Gli stranieri nel mercato del lavoro in Italia» (luglio 2026), su dati ISTAT.</p>
+    </div>
+    <div class="card">
+      <h3>Che tipo di lavoro</h3>
+      <p class="muted" style="font-size:14px">Occupati per tipo di professione, 2024</p>
+      <div id="stkProf"></div>
+      <div class="tablewrap"><table class="stbl" id="tabProf"></table></div>
+      <p class="src">Fonte: Fondazione Leone Moressa su dati ISTAT (Rapporto 2025). Escluse le forze armate (1,1% degli italiani). Per l'OCSE solo il 14% degli immigrati fa un lavoro altamente qualificato, contro il 40% dei nati in Italia.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Dove pesano di più</h3>
+    <p class="muted" style="font-size:14px">Stranieri sul totale degli occupati del settore, 2025</p>
+    <div class="rows" id="rowsSett"></div>
+    <p class="src">Fonte: Ministero del lavoro, XVI Rapporto (2026). Il primo settore comprende il lavoro domestico e i servizi alla persona.</p>
+  </div>
+  <div class="facts f3" style="margin-top:16px">
+    <div class="card"><h3>Lavoro domestico</h3><div class="big">7 su 10</div><p>dei 375mila nuovi contratti di colf e badanti del 2025 riguardano lavoratori stranieri; l'88% sono donne.</p></div>
+    <div class="card"><h3>Assunzioni previste</h3><div class="big">23,4%</div><p>delle assunzioni programmate dalle imprese nel 2025 riguarda lavoratori stranieri: il 9,5% nelle professioni intellettuali, il 31,6% in quelle non qualificate (Excelsior).</p></div>
+    <div class="card"><h3>Contratti a termine</h3><div class="big">73%</div><p>dei nuovi contratti dei lavoratori stranieri è a tempo determinato, contro il 64,7% degli italiani.</p></div>
+    <div class="card"><h3>Infortuni</h3><div class="big">24%</div><p>delle denunce di infortunio sul lavoro del 2025 riguarda lavoratori stranieri; tra gli infortuni mortali, il 23,1% (251).</p></div>
+    <div class="card"><h3>Imprese</h3><div class="big">389mila</div><p>imprese individuali hanno un titolare non UE: il 13,4% del totale.</p></div>
+    <div class="card"><h3>Poveri anche lavorando</h3><div class="big">22%</div><p>degli immigrati che lavorano è a rischio di povertà, una delle quote più alte dell'OCSE.</p></div>
+  </div>
+  <p class="src">Fonti: Ministero del lavoro, XVI Rapporto (2026), che riprende dati INPS, INAIL, Unioncamere-Excelsior e InfoCamere; OCSE (2026).</p>
+</section>
+
+<section id="servizi">
+  <h2>Quali servizi e aiuti pubblici ricevono</h2>
+  <p class="sub">Per molte prestazioni la cittadinanza di chi le riceve non viene pubblicata: per esempio l'INPS non la indica per l'assegno unico per i figli. Qui sotto i dati disponibili, ognuno con il suo anno e la sua unità di misura: spesa, persone o famiglie.</p>
+  <div class="card">
+    <h3>La quota degli stranieri su alcuni servizi e prestazioni</h3>
+    <div class="rows" id="rowsServ"></div>
+    <p class="src">La prima riga è il riferimento: la quota di stranieri tra i residenti. Pesano meno dove conta l'età (pensioni, sanità), di più su scuola, nascite e prestazioni legate al reddito. Fonti nelle righe e in fondo alla pagina.</p>
+  </div>
+  <div class="grid two wide" style="margin-top:16px">
+    <div class="card">
+      <h3>Assegno di inclusione e povertà</h3>
+      <p>A dicembre 2025 ricevevano l'assegno di inclusione 646.563 famiglie: nel <strong>91,4%</strong> dei casi il richiedente era italiano, nel 3,1% cittadino UE, nel 5,5% non UE.</p>
+      <p>Le famiglie di soli stranieri sono però molto più spesso povere: nel 2025 era in povertà assoluta il <strong>29,4%</strong>, contro il 5,9% delle famiglie di soli italiani. Tra le ragioni, il requisito di residenza: per l'assegno servono almeno cinque anni di residenza in Italia (per il reddito di cittadinanza ne servivano dieci).</p>
+      <p class="src">Fonti: INPS, Osservatorio ADI e SFL (gennaio 2026); ISTAT, La povertà in Italia, anno 2025; Welforum.</p>
+    </div>
+    <div class="card">
+      <h3>Case popolari</h3>
+      <p>Non esiste un registro nazionale di chi abita nelle case popolari. I dati disponibili sono vecchi o locali:</p>
+      <ul style="margin:0 0 10px;padding-left:20px">
+        <li>secondo una rilevazione Federcasa citata nel 2017, gli inquilini extra-UE erano circa <strong>142mila su 2 milioni</strong> (7%);</li>
+        <li>in Toscana il <strong>14,7%</strong> delle famiglie assegnatarie ha un intestatario straniero, contro il 12% di stranieri tra i residenti (rapporto regionale 2025);</li>
+        <li>nelle graduatorie le famiglie straniere sono più numerose, perché hanno in media redditi più bassi e meno spesso una casa di proprietà: in un'indagine Nomisma-Federcasa del 2015 erano il 37,3% delle domande non soddisfatte.</li>
+      </ul>
+      <p class="src">Le case popolari (ERP) sono circa 797mila, il 2,3% delle abitazioni (Federcasa-Nomisma, 2024/25). Fonti: lavoce.info (2017), Regione Toscana, Abitare in Toscana 2025; Nomisma-Federcasa (2015).</p>
+    </div>
+    <div class="card">
+      <h3>Sanità</h3>
+      <p>Agli stranieri va circa il <strong>4,3%</strong> della spesa sanitaria (6 miliardi su 138), meno del loro peso sulla popolazione perché sono più giovani (stima su dati 2023). Il 20,7% dei parti del 2025 riguarda madri straniere.</p>
+      <p>Secondo l'OCSE l'8,6% dei nati all'estero dichiara di aver avuto bisogno di cure senza riceverle, contro il 3,8% dei nati in Italia.</p>
+      <p class="src">Fonti: Fiorio, Frattini, Riganti per il Dossier Statistico Immigrazione IDOS 2025; Ministero della salute, Rapporto CeDAP 2025; OCSE (2026).</p>
+    </div>
+    <div class="card">
+      <h3>Il costo dell'accoglienza</h3>
+      <p>Nel 2022, ultimo anno con la relazione del Ministero dell'interno al Parlamento, per l'accoglienza di richiedenti asilo e rifugiati sono stati impegnati circa <strong>1,5 miliardi</strong>: 908 milioni per i centri di accoglienza, 486 milioni per la rete SAI dei Comuni, 128 milioni per i minori non accompagnati. A fine 2022 erano accolte 109.970 persone.</p>
+      <p class="src">Fonte: Ministero dell'interno, Relazione sul funzionamento del sistema di accoglienza, anno 2022 (Doc. LI n. 3, trasmessa nel luglio 2025). Somme impegnate, non pagate; esclusi i centri per il rimpatrio (17 milioni).</p>
+    </div>
+  </div>
+</section>
+
+<section id="conti">
+  <h2>Che ruolo hanno nell'economia e nei conti pubblici</h2>
+  <p class="sub">I numeri qui sotto descrivono contributi e costi. Le stime sui conti pubblici dipendono molto da cosa si conta: per questo ne mostriamo due, con il quadro internazionale dell'OCSE.</p>
+  <div class="facts f5">
+    <div class="card"><h3>Più giovani</h3><div class="big">36,8 anni</div><p>l'età media degli stranieri, contro 49 degli italiani (ISTAT).</p></div>
+    <div class="card"><h3>Figli per donna</h3><div class="big">1,74</div><p>per le straniere nel 2025 (1,81 nel 2024), contro 1,07 per le italiane. Il 13,8% dei nati ha entrambi i genitori stranieri (ISTAT).</p></div>
+    <div class="card"><h3>Valore aggiunto</h3><div class="big">197 mld</div><p>prodotti dal lavoro degli occupati stranieri, il 9,7% del totale (stima Fondazione Leone Moressa).</p></div>
+    <div class="card"><h3>IRPEF</h3><div class="big">12,6 mld</div><p>versati da 5,16 milioni di contribuenti nati all'estero, su 88 miliardi di redditi dichiarati (Fondazione Leone Moressa su dati MEF).</p></div>
+    <div class="card"><h3>Rimesse</h3><div class="big">8,6 mld</div><p>mandati all'estero nel 2025, +3,9%; il primo Paese è il Bangladesh, con 1,7 miliardi (Banca d'Italia).</p></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Il saldo per lo Stato: due stime</h3>
+    <div class="legend" id="lgConti"></div>
+    <div id="rowsConti"></div>
+    <p style="margin-top:12px">Le due stime arrivano allo stesso segno con metodi e perimetri diversi: attribuiscono agli stranieri le spese per sanità, istruzione, pensioni, welfare, giustizia e accoglienza, e le confrontano con tasse e contributi versati. Restano fuori le spese che non si attribuiscono alle singole persone, come gli interessi sul debito pubblico.</p>
+    <div class="callout"><strong>Il quadro OCSE.</strong> Lo studio più ampio, su 25 Paesi tra il 2006 e il 2018, trova che il saldo degli immigrati per i conti pubblici è quasi ovunque piccolo, in genere tra −1% e +1% del PIL. Gli immigrati costano meno dei nativi a testa ma versano anche meno quasi ovunque. Se si contano tutte le spese pubbliche il saldo resta positivo in circa un terzo dei Paesi. L'OCSE indica nel lavoro la leva principale: se gli immigrati lavorassero quanto i nativi con la stessa età e istruzione, il saldo migliorerebbe.</div>
+    <p class="src">Fonti: Fondazione Leone Moressa, Rapporto 2026 sull'economia dell'immigrazione; IDOS, Dossier Statistico Immigrazione 2026; OCSE, International Migration Outlook 2021, cap. 4.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Le questioni aperte</h3>
+    <ol class="debate">
+      <li><strong>Cosa si conta nei conti pubblici.</strong> Le stime annuali non dicono cosa succederà quando i lavoratori stranieri di oggi andranno in pensione, e cambiano segno a seconda delle spese incluse.</li>
+      <li><strong>Lavoro sotto le proprie capacità.</strong> Occupazione bassa tra le donne non UE (45,7%) e molti laureati in lavori poco qualificati: per l'OCSE è la leva principale del contributo fiscale.</li>
+      <li><strong>Povertà e aiuti.</strong> Le famiglie di soli stranieri sono cinque volte più spesso in povertà assoluta; agli stranieri va il 22% della spesa per prestazioni assistenziali, ma per il requisito di residenza accedono poco all'assegno di inclusione.</li>
+      <li><strong>Demografia.</strong> Gli arrivi compensano il calo degli italiani, ma per l'ISTAT anche la popolazione straniera sta invecchiando e fa meno figli di un tempo.</li>
+      <li><strong>Irregolarità e rimpatri.</strong> Circa 339mila persone senza permesso secondo le stime, il 70% delle prime domande d'asilo respinto e 6.772 rimpatri nel 2025.</li>
+      <li><strong>Accoglienza.</strong> Circa 1,5 miliardi impegnati nel 2022, con 110mila persone accolte a fine anno; il numero degli accolti dipende sia dagli arrivi sia dalla durata delle procedure.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Metodo, ipotesi e fonti</h2>
+  <div class="card">
+    <h3>Ipotesi e definizioni</h3>
+    <ul>
+      <li><strong>Stranieri.</strong> Salvo dove indicato, sono i cittadini stranieri residenti (iscritti all'anagrafe). Comprendono i cittadini UE e i figli nati in Italia da genitori stranieri; non comprendono chi ha preso la cittadinanza italiana né chi è in Italia senza permesso. OCSE, Fondazione Leone Moressa e IDOS in alcune stime usano il Paese di nascita.</li>
+      <li><strong>Permessi di soggiorno.</strong> Riguardano solo i cittadini non UE. I «nuovi permessi» sono quelli rilasciati per la prima volta nell'anno, anche a persone che erano già in Italia (per esempio un richiedente asilo arrivato l'anno prima). I «regolarmente soggiornanti» contano i permessi validi a fine anno, compresi i minori iscritti sul permesso di un genitore.</li>
+      <li><strong>Sbarchi.</strong> Dati giornalieri provvisori del Dipartimento della pubblica sicurezza. Non comprendono chi arriva via terra o in aereo. Le nazionalità sono quelle dichiarate allo sbarco.</li>
+      <li><strong>Bilancio demografico.</strong> Il saldo con l'estero è la differenza tra iscrizioni all'anagrafe dall'estero e cancellazioni per l'estero; chi parte senza cancellarsi non viene contato. Le acquisizioni di cittadinanza spostano persone dal conto degli stranieri a quello degli italiani.</li>
+      <li><strong>Chi passa.</strong> Le richieste di Dublino sono un indizio indiretto: contano le pratiche e non le persone, e non comprendono chi prosegue senza chiedere asilo. I dati italiani e quelli degli altri Paesi non coincidono; mostriamo l'intervallo.</li>
+      <li><strong>Irregolari.</strong> Il numero di stranieri senza permesso è una stima della Fondazione ISMU, non un dato ufficiale.</li>
+      <li><strong>Lingua.</strong> L'indagine ISTAT del 2024 riguarda tutte le persone di 6 anni e più con lingua madre diversa dall'italiano, comprese quelle diventate italiane. «Non usa l'italiano» significa che in quel contesto parla solo o prevalentemente un'altra lingua. Il dato OCSE sui progressi in italiano è dichiarato dagli intervistati (2021).</li>
+      <li><strong>Lavoro.</strong> Il tasso di occupazione è riferito alla fascia 15-64 anni. I tipi di professione seguono i grandi gruppi della classificazione ISTAT: professioni qualificate e tecniche (gruppi 1-3), impiegati e addetti a commercio e servizi (4-5), operai e artigiani (6-7), personale non qualificato (8). Le assunzioni programmate Excelsior riguardano solo le imprese private con dipendenti.</li>
+      <li><strong>Servizi e prestazioni.</strong> Le quote del grafico hanno denominatori diversi: spesa (pensioni, sanità, prestazioni assistenziali, stime IDOS su dati 2023 per cittadinanza straniera), famiglie (assegno di inclusione, cittadinanza del richiedente, dicembre 2025), persone (alunni 2024/25; beneficiari NASpI 2025, solo non UE; parti 2025, cittadinanza della madre). Per l'assegno di inclusione la quota straniera comprende i cittadini UE, i non UE e i titolari di protezione e loro familiari.</li>
+      <li><strong>Case popolari.</strong> Manca un dato nazionale recente. Il dato Federcasa (circa 2017) conta le persone extra-UE tra gli inquilini; quello toscano le famiglie con intestatario straniero; Nomisma-Federcasa (2015) si basa sulle aziende casa che hanno aderito all'indagine.</li>
+      <li><strong>Conti pubblici.</strong> Le stime di Fondazione Leone Moressa (45 miliardi di entrate, 44 di spesa) e di IDOS (40,7 e 35,9) usano metodi e anni diversi; IDOS si basa sull'indagine europea EU-SILC. Nessuna delle due attribuisce agli stranieri tutte le spese pubbliche. Il valore aggiunto è una stima basata sulla quota di occupati stranieri per settore.</li>
+      <li><strong>Costo dell'accoglienza.</strong> Somme impegnate nel 2022 sui capitoli del Ministero dell'interno per centri di accoglienza, rete SAI e minori non accompagnati. Non comprendono altre spese collegate (soccorso in mare, sanità, giustizia, scuola).</li>
+    </ul>
+    <h3>Fonti</h3>
+    <ul>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/03/Report_Indicatori-demografici_Anno-2025.pdf" target="_blank" rel="noopener">ISTAT – Indicatori demografici, anno 2025 (31 marzo 2026)</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/10/Cittadini-non-comunitari-2025.pdf" target="_blank" rel="noopener">ISTAT – Cittadini non comunitari in Italia, anno 2025 (22 ottobre 2026)</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/10/Natalita-e-fecondita-popolazione-residente-2025.pdf" target="_blank" rel="noopener">ISTAT – Natalità e fecondità della popolazione residente, anno 2025</a> e <a href="https://www.istat.it/wp-content/uploads/2026/09/storie-dati-popolazione.pdf" target="_blank" rel="noopener">Storie di dati: la popolazione (23 settembre 2026)</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/01/REPORT_lingue-e-dialetti-def.pdf" target="_blank" rel="noopener">ISTAT – L'uso della lingua italiana, dei dialetti e delle lingue straniere, anno 2024 (27 gennaio 2026)</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/11/Report_LivelliRitorniOccupazionali_Anno-2025.pdf" target="_blank" rel="noopener">ISTAT – Livelli di istruzione e ritorni occupazionali, anno 2025</a></li>
+      <li><a href="https://www.istat.it/comunicato-stampa/la-poverta-in-italia-anno-2025/" target="_blank" rel="noopener">ISTAT – La povertà in Italia, anno 2025 (15 ottobre 2026)</a></li>
+      <li><a href="https://libertaciviliimmigrazione.dlci.interno.gov.it/sites/default/files/2026-11/Cruscotto%20statistico%20giornaliero%2027-11-2026.pdf" target="_blank" rel="noopener">Ministero dell'interno – Cruscotto statistico giornaliero, 27 novembre 2026</a> e <a href="https://libertaciviliimmigrazione.dlci.interno.gov.it/sites/default/files/2026-09/Cruscotto%20statistico%20giornaliero%2002-09-2026.pdf" target="_blank" rel="noopener">2 settembre 2026</a> (accoglienza, serie storiche di sbarchi, minori e rimpatri)</li>
+      <li><a href="https://www.camera.it/temiap/2025/07/22/OCD177-8274.pdf" target="_blank" rel="noopener">Ministero dell'interno – Relazione sul funzionamento del sistema di accoglienza, anno 2022</a></li>
+      <li><a href="https://asylumineurope.org/wp-content/uploads/2026/11/AIDA_Dublin-Update-on-2025.pdf" target="_blank" rel="noopener">AIDA/ECRE – Dublin Update on 2025 (novembre 2026)</a>, <a href="https://www.euaa.europa.eu/asylum-report-2026/section-6-responsibility-application-international-protection" target="_blank" rel="noopener">EUAA – Asylum Report 2026, sezione 6</a> e Eurostat, Key data on the Dublin system in 2025 (luglio 2026)</li>
+      <li><a href="https://www.lavoro.gov.it/documenti-e-norme/studi-e-statistiche/sintesi-xvi-rapporto-mdl-stranieri-2026-rev" target="_blank" rel="noopener">Ministero del lavoro – XVI Rapporto «Gli stranieri nel mercato del lavoro in Italia», sintesi (luglio 2026)</a></li>
+      <li><a href="https://www.integrazionemigranti.gov.it/AnteprimaPDF.aspx?id=7801" target="_blank" rel="noopener">OCSE – Lo stato dell'integrazione dei migranti in Italia (2026)</a> e <a href="https://www.oecd.org/en/publications/international-migration-outlook-2021_29f23e9d-en/full-report/component-8.html" target="_blank" rel="noopener">International Migration Outlook 2021, cap. 4 «The fiscal impact of immigration»</a></li>
+      <li><a href="https://www.inps.it/content/dam/inps-site/pdf/dati-analisi-bilanci/osservatori-statistici/osservatorio-adi-sfl/Appendice%20Statistica%20ADI%20SFL%20Gennaio%202026.pdf" target="_blank" rel="noopener">INPS – Osservatorio ADI e SFL, appendice statistica (gennaio 2026)</a>, <a href="https://www.inps.it/content/dam/inps-site/pdf/dati-analisi-bilanci/osservatori-statistici/osservatorio-auu/Osservatorio_AUU_luglio2026.pdf" target="_blank" rel="noopener">Osservatorio sull'assegno unico (luglio 2026)</a> e <a href="https://www.welforum.it/pdf-articolo.php?id=55997" target="_blank" rel="noopener">Welforum sull'ADI</a></li>
+      <li>Ministero della salute – Rapporto sull'evento nascita (CeDAP), anno 2025, <a href="https://www.quotidianosanita.it/?p=152953" target="_blank" rel="noopener">sintesi di Quotidiano Sanità</a></li>
+      <li>Case popolari: <a href="https://www.segretaricomunalivighenzi.it/?p=13226" target="_blank" rel="noopener">Di Pasquale, Stuppini, Tronchin, «Immigrati e case popolari: i numeri contro i miti», lavoce.info (2017)</a>; <a href="https://www.inapp.gov.it/wp-content/uploads/Non-organizzati/Principali-evidenze-del-rapporto-Abitare-2025-1.pdf" target="_blank" rel="noopener">Regione Toscana – Abitare in Toscana 2025, principali evidenze</a>; <a href="https://www.infobuild.it/?p=557237" target="_blank" rel="noopener">Nomisma-Federcasa (2015)</a>; <a href="https://www.rinnovabili.it/?p=384407" target="_blank" rel="noopener">Federcasa-Nomisma, Osservatorio nazionale ERP 2024/25</a></li>
+      <li>Conti pubblici: <a href="https://www.ilfattoquotidiano.it/2026/10/13/immigrati-in-italia-796mila-im" target="_blank" rel="noopener">Fondazione Leone Moressa, Rapporto 2026</a> (sintesi di stampa); <a href="https://www.italiaoggi.it/economia-e-politica/immigrazione-197-miliardi-di-valore-aggiunto-senza-stranieri-litalia-sarebbe-piu-povera-p6p80ccg" target="_blank" rel="noopener">valore aggiunto e IRPEF</a>; <a href="https://www.orizzontescuola.it/nelle-scuole-936mila-alunni-stranieri-per-oltre-il-26-e-abbandono-precoce-pesa-il-divario-formativo-i-dati-idos/" target="_blank" rel="noopener">IDOS, Dossier Statistico Immigrazione 2026</a> (sintesi di stampa); <a href="https://www.italiaoggi.it/diritto-e-fisco/fisco/fisco-dagli-stranieri-4-6-miliardi-di-contributo-alle-casse-pubbliche-dv9j9cd7" target="_blank" rel="noopener">Fiorio, Frattini, Riganti per il Dossier IDOS 2025</a> (spesa per voce, dati 2023)</li>
+      <li>Altri dati: Fondazione ISMU, Rapporto sulle migrazioni (residenti per cittadinanza, alunni, stima degli irregolari); Banca d'Italia, rimesse degli immigrati 2025; DPCM sui flussi d'ingresso 2026-2028.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Dati aggiornati a novembre 2026. I dati del 2026 su sbarchi e accoglienza sono provvisori. Dove una fonte ufficiale manca, è indicata la migliore stima disponibile con la sua data.</footer>
+</main>
+
+<script>
+const nf=(v,d=0)=>v==null||isNaN(v)?'–':v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const $=id=>document.getElementById(id);
+const pct=(v,d=1)=>nf(v,d)+'%';
+
+/* ===== dati ===== */
+const PERM=[
+  {l:'Famiglia',v:39.5,n:168733,c:'var(--s1)',d:'Ricongiungimenti con familiari già in Italia: il 47,9% riguarda minori'},
+  {l:'Asilo e protezione',v:31.8,n:135831,c:'var(--s2)',d:'Richiedenti asilo e persone che hanno ottenuto una protezione'},
+  {l:'Lavoro',v:13.8,n:58920,c:'var(--s3)',d:'Lavoro dipendente, stagionale o autonomo',approx:true},
+  {l:'Studio',v:8.3,n:35437,c:'var(--s4)',d:'Corsi universitari e di formazione: +76% sul 2024',approx:true},
+  {l:'Altri motivi',v:6.6,n:28179,c:'var(--ref)',d:'Per esempio cure mediche o residenza elettiva',approx:true}];
+const PERMCIT=[['Marocco',44549],['Bangladesh',39807],['Egitto',32235],['Albania',31777],['India',30227],['Pakistan',23998],['Tunisia',22592],['Perù',21355],['Ucraina',19809],['Cina',13475]];
+const YEARS=[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+const SBARCHI=[170100,153842,181436,119369,23370,11471,34154,67477,105131,157651,66617,66316,29086];
+const MSNA=[13026,12360,25846,15779,3536,1644,4687,10053,14071,18820,8752,12177,5904];
+const RIMP=[6408,5505,5953,7383,8033,7457,3875,4184,4450,4796,5704,6772];
+const BIL=[['Nascite meno morti','saldo naturale',-333,36],['Arrivi meno partenze','saldo con l\'estero',-53,348],['Cambi di cittadinanza','chi diventa italiano',196,-196],['Variazione totale','',-189,188]];
+const CIT=[['Romania',1053042,'UE'],['Albania',414622],['Marocco',412457],['Cina',311250],['Ucraina',287187],['Bangladesh',213622],['Egitto',174141]];
+const CITTOT=5371251;
+const AREA=[['Nord',11.7,3.23,58.1],['Centro',11.5,1.344,24.2],['Mezzogiorno',5.0,0.986,17.7]];
+const LINGUA=[['In famiglia',61.5],['Con gli amici',39.9],['Con gli estranei',18]];
+const OCC=[['Italiani',62.5],['Cittadini UE',66.4],['Cittadini non UE',61.6],['Non UE, uomini',76.0,1],['Non UE, donne',45.7,1]];
+const PROF=[['Professioni qualificate e tecniche',39.6,9.1,'var(--q6)'],['Impiegati, commercio e servizi',30.4,29.8,'var(--q4)'],['Operai e artigiani',21.0,31.7,'var(--q2)'],['Personale non qualificato',8.0,29.4,'var(--q1)']];
+const SETT=[['Servizi collettivi e alla persona',29.8],['Agricoltura',21.5],['Alberghi e ristoranti',19.2],['Costruzioni',17.9]];
+const SERV=[
+  ['Spesa per pensioni',0.6,'IDOS, dati 2023'],
+  ['Spesa sanitaria',4.3,'IDOS, dati 2023'],
+  ['Famiglie con assegno di inclusione',8.6,'INPS, dicembre 2025'],
+  ['Alunni',11.6,'MIM-ISMU, 2024/25'],
+  ['Beneficiari NASpI (solo non UE)',18,'Ministero del lavoro, 2025'],
+  ['Parti (madre straniera)',20.7,'Ministero della salute, 2025'],
+  ['Spesa per prestazioni assistenziali',22,'IDOS, dati 2023']];
+const CONTI=[['Fondazione Leone Moressa','Rapporto 2026',45,44],['IDOS','Dossier 2026',40.7,35.9]];
+
+/* ===== utility ===== */
+function tipOn(box,html,ev){
+  let t=box.querySelector('.tip'); if(!t){t=document.createElement('div');t.className='tip';box.appendChild(t);}
+  t.innerHTML=html; t.style.opacity=1;
+  const r=box.getBoundingClientRect(), x=ev.clientX-r.left, y=ev.clientY-r.top, tw=t.offsetWidth, th=t.offsetHeight;
+  t.style.left=Math.max(0,Math.min(x+14,r.width-tw))+'px'; t.style.top=Math.max(0,(y-th-12<0?y+16:y-th-12))+'px';
+}
+function tipOff(box){const t=box.querySelector('.tip');if(t)t.style.opacity=0;}
+function waffle(el,parts){
+  const raw=parts.map(p=>p.v), tot=raw.reduce((a,b)=>a+b,0), sc=raw.map(v=>v/tot*100), fl=sc.map(Math.floor);
+  let rest=100-fl.reduce((a,b)=>a+b,0);
+  sc.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rest).forEach(([,i])=>fl[i]++);
+  const cells=[]; parts.forEach((p,i)=>{for(let k=0;k<fl[i];k++)cells.push(`<i style="background:${p.c}" title="${p.l}"></i>`);});
+  el.innerHTML=cells.join('');
+}
+/* righe con barra: items [{nm,sub,v,txt,sub2,c,ref}] */
+function rows(el,items,max){
+  el.innerHTML=items.map(it=>`<div class="rw${it.ref?' refrow':''}"><div class="nm">${it.nm}${it.sub?`<small>${it.sub}</small>`:''}</div><div class="bar"><i style="width:${Math.max(.5,it.v/max*100)}%;background:${it.c||'var(--s1)'}"></i></div><div class="v">${it.txt}${it.sub2?`<small>${it.sub2}</small>`:''}</div></div>`).join('');
+}
+function niceStep(max,n){const raw=max/n, p=Math.pow(10,Math.floor(Math.log10(raw)));for(const m of [1,2,2.5,5,10]){if(m*p>=raw)return m*p;}return 10*p;}
+const kfmt=v=>v>=1000?(v%1000?nf(v/1000,1):nf(v/1000))+'mila':nf(v);
+
+/* grafico a colonne */
+function vbars(el,labels,vals,o={}){
+  const W=el.clientWidth, narrow=W<560, H=o.h||(narrow?220:250), m={l:narrow?44:52,r:6,t:22,b:26};
+  const step=niceStep(Math.max(...vals),4), max=Math.ceil(Math.max(...vals)/step)*step;
+  const n=vals.length, band=(W-m.l-m.r)/n, bw=Math.min(42,band*.7), Y=v=>H-m.b-(H-m.t-m.b)*v/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${o.aria||''}">`;
+  for(let t=0;t<=max;t+=step){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${kfmt(t)}</text>`;}
+  const imax=vals.indexOf(Math.max(...vals));
+  vals.forEach((v,i)=>{const x=m.l+i*band+(band-bw)/2, y=Y(v), h=H-m.b-y, part=o.partial&&i===n-1;
+    s+=`<path d="M${x},${H-m.b} V${y+3} Q${x},${y} ${x+3},${y} H${x+bw-3} Q${x+bw},${y} ${x+bw},${y+3} V${H-m.b} Z" fill="${o.color||'var(--s1)'}" ${part?'fill-opacity=".4" stroke="'+(o.color||'var(--s1)')+'" stroke-width="1.5" stroke-dasharray="3 2"':''}/>`;
+    const show=!narrow||i%2===0||i===n-1; if(show) s+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${narrow?"’"+String(labels[i]).slice(2):labels[i]}${part&&!narrow?'*':''}</text>`;
+    if(i===imax||i===n-1||(!narrow&&(o.extra||[]).includes(i))) s+=`<text x="${x+bw/2}" y="${y-6}" text-anchor="${narrow&&i===n-1?'end':'middle'}" style="fill:var(--text-primary);font-weight:600;font-size:${narrow?11:12}px">${narrow&&v>=10000?nf(Math.round(v/1000))+'mila':nf(v)}</text>`;
+    s+=`<rect class="hb" data-i="${i}" x="${m.l+i*band}" y="${m.t}" width="${band}" height="${H-m.t-m.b}" fill="transparent"/>`;});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--axis)"/></svg>`;
+  el.innerHTML=s;
+  el.querySelectorAll('.hb').forEach(r=>{const i=+r.dataset.i;
+    r.addEventListener('mousemove',e=>tipOn(el,o.tip(i),e)); r.addEventListener('mouseleave',()=>tipOff(el));});
+}
+
+/* ===== grafici ===== */
+function renderPerm(){
+  waffle($('wfPerm'),PERM);
+  $('wlPerm').innerHTML=PERM.map(p=>`<div><i style="background:${p.c}"></i><span><b>${p.l}</b><small>${p.d}</small></span><span class="n">${pct(p.v)}<small>${p.approx?'circa ':''}${nf(p.approx?Math.round(p.n/1000):p.n)}${p.approx?'mila':''}</small></span></div>`).join('');
+  const mx=PERMCIT[0][1];
+  rows($('rowsPermCit'),PERMCIT.map(([n,v])=>({nm:n,v,txt:nf(v)})),mx);
+}
+function renderSbarchi(){
+  vbars($('chSbarchi'),YEARS,SBARCHI,{partial:true,aria:'Migranti sbarcati per anno, 2014-2026',extra:[9,11],
+    tip:i=>`<b>${YEARS[i]}${i===YEARS.length-1?' (fino al 27 novembre)':''}</b><div class="row"><span>Sbarcati</span><span>${nf(SBARCHI[i])}</span></div><div class="row"><span>di cui minori soli</span><span>${nf(MSNA[i])}</span></div>${i<RIMP.length?`<div class="row"><span>Rimpatri</span><span>${nf(RIMP[i])}</span></div>`:''}`});
+  $('tabMare').innerHTML=`<table><thead><tr><th>Anno</th><th>Sbarcati</th><th>Minori non accompagnati sbarcati</th><th>Rimpatri</th></tr></thead><tbody>${YEARS.map((y,i)=>`<tr><td>${y}${i===YEARS.length-1?' (al 27/11)':''}</td><td>${nf(SBARCHI[i])}</td><td>${nf(MSNA[i])}${i===YEARS.length-1?' (al 23/11)':''}</td><td>${i<RIMP.length?nf(RIMP[i]):'–'}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderRimp(){
+  vbars($('chRimp'),YEARS.slice(0,12),RIMP,{h:170,aria:'Rimpatri per anno, 2014-2025',color:'var(--s1)',
+    tip:i=>`<b>${YEARS[i]}</b><div class="row"><span>Rimpatri</span><span>${nf(RIMP[i])}</span></div>${i===11?'<div class="row"><span>forzati</span><span>6.097</span></div><div class="row"><span>volontari assistiti</span><span>675</span></div>':''}`});
+}
+function renderBil(){
+  const el=$('chBil'), W=el.clientWidth, narrow=W<600, lw=narrow?0:210, bh=15, gap=4, top=narrow?20:6;
+  const rowH=narrow?2*bh+gap+36:2*bh+gap+18, H=BIL.length*rowH+20;
+  const cx=lw+(W-lw)/2, half=(W-lw)/2-(narrow?62:78), X=v=>cx+v/400*half;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Componenti della variazione di italiani e stranieri nel 2025">`;
+  BIL.forEach((r,i)=>{const y0=i*rowH+top, last=i===BIL.length-1;
+    if(last) s+=`<line x1="0" x2="${W}" y1="${y0-(narrow?18:8)}" y2="${y0-(narrow?18:8)}" stroke="var(--border)"/>`;
+    if(narrow) s+=`<text x="0" y="${y0-9}" style="fill:var(--text-primary);font-size:13px;font-weight:${last?700:500}">${r[0]}${r[1]?` <tspan style="fill:var(--text-secondary);font-weight:400">· ${r[1]}</tspan>`:''}</text>`;
+    else s+=`<text x="${lw-12}" y="${y0+bh-1}" text-anchor="end" style="fill:var(--text-primary);font-size:13px;font-weight:${last?700:500}">${r[0]}</text>${r[1]?`<text x="${lw-12}" y="${y0+bh+15}" text-anchor="end">${r[1]}</text>`:''}`;
+    [[r[2],'var(--s1)','Italiani'],[r[3],'var(--s2)','Stranieri']].forEach(([v,c,nm],k)=>{const y=y0+k*(bh+gap), x1=Math.min(X(0),X(v)), w=Math.abs(X(v)-X(0));
+      s+=`<rect class="hb" data-i="${i}" x="${x1}" y="${y}" width="${Math.max(2,w)}" height="${bh}" rx="3" fill="${c}"/>`;
+      const lx=v<0?X(v)-6:X(v)+6; s+=`<text x="${lx}" y="${y+bh-3}" text-anchor="${v<0?'end':'start'}" style="fill:var(--text-primary);font-size:12px;font-weight:600">${v>0?'+':'−'}${nf(Math.abs(v))}mila</text>`;});
+    s+=`<line x1="${cx}" x2="${cx}" y1="${y0-3}" y2="${y0+2*bh+gap+3}" stroke="var(--axis)"/>`;
+    s+=`<rect class="hb" data-i="${i}" x="${lw}" y="${y0-4}" width="${W-lw}" height="${2*bh+gap+8}" fill="transparent"/>`;});
+  s+=`<text x="${cx}" y="${H-2}" text-anchor="middle">0</text></svg>`;
+  el.innerHTML=s;
+  el.querySelectorAll('.hb').forEach(b=>{const r=BIL[+b.dataset.i];
+    b.addEventListener('mousemove',e=>tipOn(el,`<b>${r[0]}${r[1]?' ('+r[1]+')':''}</b><div class="row"><span>Italiani</span><span>${r[2]>0?'+':'−'}${nf(Math.abs(r[2]))}mila</span></div><div class="row"><span>Stranieri</span><span>${r[3]>0?'+':'−'}${nf(Math.abs(r[3]))}mila</span></div>`,e));
+    b.addEventListener('mouseleave',()=>tipOff(el));});
+  $('lgBil').innerHTML='<span><i style="background:var(--s1)"></i>Italiani</span><span><i style="background:var(--s2)"></i>Stranieri</span><span>· migliaia di persone, 2025</span>';
+}
+function renderStatic(){
+  rows($('rowsCit'),CIT.map(([n,v,ue])=>({nm:n+(ue?' <small style="display:inline;color:var(--text-secondary)">(UE)</small>':''),v,txt:v>=1e6?nf(v/1e6,2)+' mln':nf(Math.round(v/1000))+'mila',sub2:pct(v/CITTOT*100)})),CIT[0][1]);
+  rows($('rowsArea'),AREA.map(a=>({nm:a[0],sub:`${nf(a[2],2)} milioni · ${pct(a[3])} degli stranieri`,v:a[1],txt:pct(a[1])})),15);
+  rows($('rowsLingua'),LINGUA.map(l=>({nm:l[0],v:l[1],txt:pct(l[1],l[1]%1?1:0)})),100);
+  rows($('rowsOcc'),OCC.map(o=>({nm:o[0],v:o[1],txt:pct(o[1]),c:o[2]?'var(--q3)':'var(--s1)'})),100);
+  rows($('rowsSett'),[{nm:'Tutti i settori',v:10.7,txt:'10,7%',ref:1},...SETT.map(s=>({nm:s[0],v:s[1],txt:pct(s[1])}))],35);
+  rows($('rowsServ'),[{nm:'Stranieri tra i residenti',sub:'ISTAT, 1° gennaio 2026',v:9.4,txt:'9,4%',ref:1},...SERV.map(s=>({nm:s[0],sub:s[2],v:s[1],txt:pct(s[1],s[1]%1?1:0)}))],25);
+  // professioni
+  $('stkProf').innerHTML=[['Italiani',1],['Stranieri',2]].map(([n,k])=>`<div class="stk"><div>${n}</div><div class="stack">${PROF.map(p=>`<div style="flex:${p[k]};background:${p[3]}" title="${p[0]}: ${pct(p[k])}"></div>`).join('')}</div></div>`).join('');
+  $('tabProf').innerHTML=`<thead><tr><th>Professione</th><th>Italiani</th><th>Stranieri</th></tr></thead><tbody>${PROF.map(p=>`<tr><td><span class="sw" style="background:${p[3]}"></span>${p[0]}</td><td>${pct(p[1])}</td><td><strong>${pct(p[2])}</strong></td></tr>`).join('')}</tbody>`;
+  // conti
+  $('lgConti').innerHTML='<span><i style="background:var(--s3)"></i>Entrate: tasse e contributi versati</span><span><i style="background:var(--s2)"></i>Uscite: spesa pubblica attribuita</span>';
+  $('rowsConti').innerHTML=CONTI.map(c=>`<div class="grp">${c[0]} <span class="muted" style="font-weight:400">· ${c[1]} · saldo <strong style="color:var(--text-primary)">+${nf(c[2]-c[3],1).replace(',0','')} mld</strong></span></div><div class="rows">${[['Entrate',c[2],'var(--s3)'],['Uscite',c[3],'var(--s2)']].map(r=>`<div class="rw"><div class="nm">${r[0]}</div><div class="bar"><i style="width:${r[1]/50*100}%;background:${r[2]}"></i></div><div class="v">${nf(r[1],r[1]%1?1:0)} mld</div></div>`).join('')}</div>`).join('');
+}
+function renderAllCharts(){renderSbarchi();renderRimp();renderBil();}
+
+/* ===== avvio ===== */
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+let rt,lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rt);rt=setTimeout(renderAllCharts,120)});
+const links=[...document.querySelectorAll('nav.menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+renderPerm();renderStatic();renderAllCharts();
+</script>
+</body>
+</html>
