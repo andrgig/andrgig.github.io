@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts and templates: Sparring with AI</title>
+<meta name="description" content="Every prompt and template from Sparring with AI by Andrea Gigli, free to use: Minimal S-P-R-I-N-G, the full S-P-R-I-N-G protocol, the AI Advisory Board, Evidence Triage, the Decision Canvas and the Decision Journal.">
+<link rel="canonical" href="https://andrgig.github.io/sparring-with-ai/resources/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prompts and templates: Sparring with AI">
+<meta property="og:description" content="Every prompt and template from the book, free to use, with printable versions.">
+<meta property="og:url" content="https://andrgig.github.io/sparring-with-ai/resources/">
+<meta property="og:image" content="https://andrgig.github.io/sparring-with-ai/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1a33'/%3E%3Cpath d='M4 4h10L4 14z' fill='%234f7bff'/%3E%3Cpath d='M28 28H18l10-10z' fill='%23e0414f'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f7f8fa,#0d1322);
+  --panel:light-dark(#ffffff,#141c2f);
+  --ink:light-dark(#0f1a33,#e8ecf4);
+  --mute:light-dark(#566079,#9ba5bb);
+  --rule:light-dark(#d9dee8,#27314b);
+  --you:light-dark(#1f4fd1,#86a6ff);
+  --spar:light-dark(#c42638,#ff7480);
+  --fillbg:light-dark(#e8eeff,#1d2b55);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"TeX Gyre Pagella","URW Palladio L",P052,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(38px,5vw,56px);line-height:1.05}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:22px;line-height:1.25}
+h4{font-size:19px}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--you);outline-offset:3px;border-radius:4px}
+[id]{scroll-margin-top:16px}
+
+.skip{position:absolute;left:-9999px;top:8px}
+.skip:focus{left:8px;background:var(--panel);padding:8px 12px;z-index:10}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.block{padding-block:clamp(56px,7vw,88px);border-top:1px solid var(--rule)}
+.intro{color:var(--mute);font-size:19px;max-width:62ch;margin-top:14px}
+.ch{font-size:14px;color:var(--mute);margin-top:4px}
+
+.mark{position:relative;display:inline-block;width:22px;height:22px;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.mark::before{left:0;top:0;border-width:11px 11px 0 0;border-color:var(--you) transparent transparent transparent}
+.mark::after{right:0;bottom:0;border-width:0 0 11px 11px;border-color:transparent transparent var(--spar) transparent}
+.top{display:flex;align-items:center;gap:28px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:19px;text-decoration:none}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;white-space:nowrap;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn-main{background:var(--ink);color:var(--paper)}
+.btn-main:hover{background:var(--you);color:#fff}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-small{min-height:38px;padding:0 14px;font-size:15px}
+
+mark.fill{background:var(--fillbg);color:var(--you);border-radius:3px;padding:0 2px}
+
+/* intro */
+.intro-block{padding-block:clamp(32px,5vw,64px) clamp(48px,6vw,72px)}
+.lead{font-size:20px;color:var(--mute);margin-top:20px;max-width:58ch}
+.caution{margin-top:18px;max-width:62ch;font-size:16px;color:var(--mute);border-left:4px solid var(--spar);padding-left:14px}
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:36px}
+.index-h{font-size:19px}
+.index ul{list-style:none;margin:8px 0 0;padding:0}
+.index li{border-top:1px solid var(--rule)}
+.index a{display:block;padding:9px 0;text-decoration:none}
+.index a:hover{color:var(--you)}
+
+/* chooser */
+.choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:36px}
+.rows{list-style:none;margin:14px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-block:12px;border-top:1px solid var(--rule);font-size:16px}
+.rows li:last-child{border-bottom:1px solid var(--rule)}
+.cond{color:var(--mute)}
+.tool a{font-weight:600}
+.tool .ch{display:block;margin-top:0}
+
+/* prompts */
+.pcard{margin-top:22px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.pcard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.pcard pre{margin:0;padding:18px 20px;font:14.5px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.pnote{padding:12px 20px 0;color:var(--mute);font-size:15px}
+.group{margin-top:48px}
+.group-h{font-size:26px}
+.group-note{color:var(--mute);margin-top:10px;max-width:62ch}
+.step-title{display:flex;align-items:center;gap:12px}
+.step .l{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1;width:30px;text-align:center}
+.step.down .l{color:var(--spar)}
+.step.up .l{color:var(--you)}
+.step h3{font-size:20px}
+
+/* templates */
+.tpl-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.tpl{margin-top:48px;padding-top:36px;border-top:1px solid var(--rule)}
+.tpl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tpl-head h3{font-size:26px}
+.tpl-intro{color:var(--mute);margin-top:12px;max-width:66ch}
+.tpl h4{margin-top:28px}
+.tpl-hint{color:var(--mute);font-size:15px;margin-top:6px;max-width:66ch}
+.tpl-notes{margin-top:18px;max-width:66ch;color:var(--mute);font-size:16px}
+.tpl-notes p + p{margin-top:8px}
+.pdf-foot{display:none}
+
+.tbl-wrap{overflow-x:auto;margin-top:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--panel)}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{font-weight:600;background:light-dark(#eef1f6,#18213a)}
+.tbl .num{width:2.5em;color:var(--mute)}
+.tbl .yn{width:3.5em;text-align:center}
+.tbl .miss{color:var(--mute)}
+.tbl .kq{font-family:var(--serif);font-size:17px}
+.tbl tr.blank td{height:40px}
+.tbl tr.blank td:first-child{color:var(--mute);width:14%}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:2px;vertical-align:-2px}
+
+.fields{list-style:none;margin:20px 0 0;padding:0;counter-reset:f;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.fields li{counter-increment:f;border-top:2px solid var(--ink);padding:12px 0 20px}
+.fields h4{margin:0}
+.fields h4::before{content:counter(f) ". "}
+.fields p{color:var(--mute);margin-top:6px;font-size:16px}
+.write{display:none}
+
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin-top:8px}
+.ops h4{margin-top:22px}
+.ops-why{color:var(--mute);font-size:15px;margin-top:2px}
+.ops ul{margin:10px 0 0;padding-left:20px}
+.ops li{margin-top:4px}
+
+.lines{margin:12px 0 0;padding:0}
+.lines div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--rule);padding:8px 0;min-height:42px;align-items:end}
+.lines dt{font-weight:600;font-size:15px}
+.lines dd{margin:0}
+.top-lines{margin-top:20px}
+.scens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.scen h5{font-size:17px;margin-top:16px;text-transform:none}
+.scen .lines div{grid-template-columns:1fr;gap:2px;min-height:58px;align-items:start}
+.checkpoint{margin-top:24px;font-size:16px}
+.line-in{display:inline-block;width:160px;border-bottom:1px solid var(--ink);margin:0 14px 0 4px;vertical-align:-3px}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-block:28px 40px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+
+@media (max-width:900px){
+  .choose,.index,.ops,.fields{grid-template-columns:1fr}
+  .scens{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .pcard-head,.tpl-head{flex-direction:column}
+  .rows li{grid-template-columns:1fr;gap:2px}
+  .lines div{grid-template-columns:1fr;gap:2px}
+  .pcard pre{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* print and PDF */
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  :root{color-scheme:light;--paper:#fff;--panel:#fff;--ink:#0f1a33;--mute:#4b5468;--rule:#b9c0cd;--fillbg:#e8eeff}
+  body{font-size:10.5pt;line-height:1.45;background:#fff}
+  .top,.nav,.skip,.btn,.index,.caution,.foot,#choose .intro{display:none !important}
+  .block{border-top:0;padding-block:0}
+  h2{font-size:20pt}
+  .tpl{margin-top:0;padding-top:0;border-top:0;break-before:page}
+  .tpl-head h3{font-size:18pt}
+  .tpl-head h3::before{content:"";display:inline-block;width:12pt;height:12pt;margin-right:8pt;vertical-align:1pt;
+    background:linear-gradient(135deg,#1f4fd1 0 50%,transparent 50%) top left/50% 50% no-repeat,linear-gradient(315deg,#c42638 0 50%,transparent 50%) bottom right/50% 50% no-repeat}
+  .pdf-foot{display:block;margin-top:14pt;font-size:8.5pt;color:#6b7386}
+  .tbl{font-size:9.5pt}
+  .tbl th{background:#eef1f6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl tr.blank td{height:13mm}
+  .tpl h4{margin-top:12pt}
+  .tbl-wrap{margin-top:6pt}
+  .tbl tr{break-inside:avoid}
+  .fields{grid-template-columns:1fr}
+  .fields li{break-inside:avoid;padding-bottom:6pt}
+  .write{display:block;margin-top:2pt}
+  .write i{display:block;height:7.9mm;border-bottom:.3mm solid #b9c0cd}
+  .scens{grid-template-columns:repeat(3,1fr);gap:10pt}
+  .scen .lines div{min-height:15mm}
+  .lines div{min-height:9mm;padding:3pt 0}
+  .pb{break-before:page}
+  .ops{grid-template-columns:1fr 1fr}
+  .tpl-notes{color:#4b5468}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>Sparring with AI</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#choose">Which tool</a>
+    <a href="#prompts">Prompts</a>
+    <a href="#templates">Templates</a>
+    <a href="../">The method</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="wrap intro-block">
+    <h1>Prompts and templates</h1>
+    <p class="lead">Every prompt and template from the book, free to use. Copy a prompt into any capable AI model and replace the parts in <mark class="fill">[brackets]</mark> with your own decision. Print the templates, or download them as PDFs and fill them in by hand.</p>
+    <p class="caution">Before you paste: with AI tools your organisation hasn’t approved, leave out names, personal data and confidential information. Work on real material, but not on identifiable material.</p>
+    <div class="index">
+      <div><h2 class="index-h">Prompts</h2><ul><li><a href="#p-minimal">Quick stress test (Minimal S-P-R-I-N-G)</a></li><li><a href="#p-scenario">Scenario Canvas master prompt</a></li><li><a href="#p-spring">Full S-P-R-I-N-G protocol</a></li><li><a href="#p-board">AI Advisory Board</a></li><li><a href="#p-triage">Evidence Triage</a></li></ul></div>
+      <div><h2 class="index-h">Templates</h2><ul><li><a href="#t-self-test">Self-diagnosis test</a></li><li><a href="#t-journal">Your Decision Journal</a></li><li><a href="#t-failures">Cognitive failure modes card</a></li><li><a href="#t-operations">Catalogue of cognitive operations</a></li><li><a href="#t-canvas">Decision Canvas</a></li><li><a href="#t-roles">AI Advisory Board role card</a></li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="choose">
+    <h2>Which tool to use</h2>
+    <p class="intro">There is no best tool, only the right one for the situation. Use this as a starting point, not an algorithm: the context of the decision matters more than the time you have.</p>
+    <div class="choose">
+      <div>
+        <h3>By the time you have</h3>
+        <ul class="rows"><li><span class="cond">15 minutes</span><span class="tool"><a href="#p-minimal">Minimal S-P-R-I-N-G</a> <span class="ch">Ch. 6</span></span></li><li><span class="cond">45–90 minutes on an important decision</span><span class="tool"><a href="#p-spring">Full S-P-R-I-N-G protocol</a> <span class="ch">Ch. 6</span></span></li><li><span class="cond">20–30 minutes, and you want different perspectives</span><span class="tool"><a href="#p-board">AI Advisory Board</a> <span class="ch">Ch. 7</span></span></li><li><span class="cond">30–60 minutes to check external evidence</span><span class="tool"><a href="#p-triage">Evidence Triage</a> <span class="ch">Ch. 8</span></span></li><li><span class="cond">15–20 minutes to map possible futures</span><span class="tool"><a href="#p-scenario">Scenario Canvas</a> <span class="ch">Ch. 5</span></span></li></ul>
+      </div>
+      <div>
+        <h3>By the situation</h3>
+        <ul class="rows"><li><span class="cond">You want to track how your thinking changes over time</span><span class="tool"><a href="#t-journal">Your Decision Journal</a> <span class="ch">Ch. 1</span></span></li><li><span class="cond">You don’t know which assumptions you are making</span><span class="tool"><a href="#p-spring-s">PAM + S-P-R-I-N-G step S</a> <span class="ch">Ch. 4, 6</span></span></li><li><span class="cond">You need honest dissent</span><span class="tool"><a href="#p-board">AI Advisory Board</a> <span class="ch">Ch. 7</span></span></li><li><span class="cond">You need to understand what is happening outside the company</span><span class="tool"><a href="#p-triage">Evidence Triage</a> <span class="ch">Ch. 8</span></span></li><li><span class="cond">The future is uncertain and you still have to act</span><span class="tool"><a href="#p-scenario">Scenario Canvas + stop rules</a> <span class="ch">Ch. 5</span></span></li><li><span class="cond">You suspect the operational reality reaching you is filtered</span><span class="tool"><a href="#p-board">AI Advisory Board with custom frontline roles</a> <span class="ch">Ch. 7</span></span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="prompts">
+    <h2>Prompts</h2>
+    <p class="intro">The main prompts from the book, ready to copy. No prose, no explanations: if you need the context, go back to the chapter indicated.</p>
+    
+      <article class="pcard" id="p-minimal">
+        <div class="pcard-head">
+          <div><h3>Quick stress test (Minimal S-P-R-I-N-G)</h3><p class="ch">Chapters 1 and 6 &nbsp; 15 minutes</p></div>
+          <button class="btn btn-line btn-small" type="button" data-copy="p-minimal-text">Copy prompt</button>
+        </div>
+        <pre id="p-minimal-text">I have 15 minutes. Help me stress-test this decision quickly. Give complete but concise answers.
+
+Decision:
+<mark class="fill">[one sentence]</mark>
+
+Context:
+- Physics: <mark class="fill">[hard constraints]</mark>
+- Politics: <mark class="fill">[stakeholders and incentives]</mark>
+- Fear: <mark class="fill">[what's at stake]</mark>
+
+Tasks (in quick sequence):
+1. Assumptions: the 3 most fragile assumptions built into this decision
+2. Steel-man: the strongest counter-argument in 5 lines. Why is this a bad idea?
+3. Quick pre-mortem: it's 6 months from now and it has failed. What was the warning sign at month 2 that we ignored?
+4. Stop rule: one specific stop rule: "If <mark class="fill">[X]</mark> by <mark class="fill">[date]</mark>, then <mark class="fill">[stop/pivot]</mark>"
+5. Critical question: the single question with the highest value of information (VoI) to check before going ahead
+
+Output:
+A structured half-page note with the 5 elements.</pre>
+      </article>
+    
+      <article class="pcard" id="p-scenario">
+        <div class="pcard-head">
+          <div><h3>Scenario Canvas: master prompt</h3><p class="ch">Chapter 5 &nbsp; 15–20 minutes</p></div>
+          <button class="btn btn-line btn-small" type="button" data-copy="p-scenario-text">Copy prompt</button>
+        </div>
+        <pre id="p-scenario-text">Act as a risk-aware strategic advisor. You are not here to reassure me; you are here to prepare me. I prefer a robust plan to an optimistic one. Give complete but concise answers.
+
+Context:
+- Physics: <mark class="fill">[hard constraints: budget, timeline, resources, dependencies]</mark>
+- Politics: <mark class="fill">[stakeholders, incentives, who is pushing for what, resistance]</mark>
+- Fear: <mark class="fill">[what's at stake if we get it wrong: reputation, career, company]</mark>
+
+Decision:
+<mark class="fill">[one clear sentence]</mark>
+
+Goal:
+<mark class="fill">[what success means, in measurable terms]</mark>
+
+Time horizon:
+<mark class="fill">[X months]</mark>
+
+Tasks:
+1. Drivers: identify the 3 key drivers that change the outcome of this decision. For each: is it endogenous or exogenous? What happens if it goes well? What happens if it goes badly?
+2. Scenarios: build 3 scenarios (best / base / worst). For each: a short description, how the plan performs, what we should do differently.
+3. Hedges: propose 3 hedges (real options). For each: concrete action, estimated cost, which downside it protects against, which upside it preserves. Favour low-cost hedges.
+4. Stop rules: define 3 stop rules, each with a measurable condition, a specific trigger (threshold + date) and a binary response (STOP / PIVOT / DOUBLE DOWN). Include at least one acceleration rule.
+
+Output:
+- Drivers table (driver / endogenous or exogenous / impact if it changes)
+- Scenarios table (scenario / description / plan performance / action)
+- Hedges list (hedge / cost / downside protection / upside preserved)
+- Stop rules table (condition / trigger / response / rationale)
+Mark confidence H/M/L where relevant and state explicitly what could mislead us.</pre>
+      </article>
+
+    <div class="group" id="p-spring">
+      <h3 class="group-h">Full S-P-R-I-N-G protocol: six prompts in sequence</h3>
+      <p class="ch">Chapter 6 &nbsp; 45–90 minutes</p>
+      <p class="group-note">Run these six prompts in the same conversation, in order. Each one builds on what emerged in the previous steps.</p>
+      
+        <article class="pcard step down" id="p-spring-s">
+          <div class="pcard-head">
+            <div class="step-title"><span class="l" aria-hidden="true">S</span><h3>Step S: Surface assumptions</h3></div>
+            <button class="btn btn-line btn-small" type="button" data-copy="p-spring-s-text">Copy prompt</button>
+          </div>
+          <pre id="p-spring-s-text">Act as a sceptical, rigorous analyst. Your job is to find the hidden assumptions, especially the ones I would rather not examine. Give complete but concise answers.
+
+Context (Minimal Context):
+- Physics: <mark class="fill">[hard constraints]</mark>
+- Politics: <mark class="fill">[stakeholders and incentives]</mark>
+- Fear: <mark class="fill">[what's at stake]</mark>
+
+Decision:
+<mark class="fill">[describe it in one sentence]</mark>
+
+Tasks:
+1. List ALL the assumptions built into this decision, explicit and implicit
+2. For each: why it is critical, confidence H/M/L, how it could be wrong, a quick test
+3. Map the assumptions on an Impact/Uncertainty matrix (2x2)
+4. Identify the 3 in the "high impact + high uncertainty" quadrant
+
+Output:
+Full table + visual matrix + list of the 3 critical assumptions with priority tests.</pre>
+        </article>
+        <article class="pcard step down" id="p-spring-p">
+          <div class="pcard-head">
+            <div class="step-title"><span class="l" aria-hidden="true">P</span><h3>Step P: Play devil’s advocate</h3></div>
+            <button class="btn btn-line btn-small" type="button" data-copy="p-spring-p-text">Copy prompt</button>
+          </div>
+          <pre id="p-spring-p-text">Act as a hostile but intelligent critic. Your bonus depends on the quality of your criticism, not on my satisfaction. If you make me uncomfortable, you're doing it right. Give complete but concise answers.
+
+My preferred option:
+<mark class="fill">[describe it]</mark>
+
+Why I believe in it:
+<mark class="fill">[main rationale]</mark>
+
+Tasks:
+1. Attack this option as if your job depended on proving it's a mistake. Don't be kind.
+2. Build the steel-man: the strongest possible argument against this choice
+3. Identify 3 failure triggers in the first 90 days. Specific, not generic.
+4. For each trigger: signal, timeline, how we would know it's happening
+5. What evidence would make this criticism indisputable?
+6. What would have to be true for the OPPOSITE recommendation to be the right one?
+
+Output:
+Steel-man + triggers table (trigger / signal / timeline / evidence) + answer to the key question.</pre>
+        </article>
+        <article class="pcard step down" id="p-spring-r">
+          <div class="pcard-head">
+            <div class="step-title"><span class="l" aria-hidden="true">R</span><h3>Step R: Rehearse failure</h3></div>
+            <button class="btn btn-line btn-small" type="button" data-copy="p-spring-r-text">Copy prompt</button>
+          </div>
+          <pre id="p-spring-r-text">It is 12 months from today. The initiative was a significant failure, a real failure that caused damage. Give complete but concise answers.
+
+Task 1:
+Write the post-mortem. Be specific:
+- When did things start to deteriorate?
+- Which signal did we ignore at month 3?
+- What were people saying in the corridors that wasn't said in meetings?
+- What was the final straw?
+
+Task 2:
+List the 7 most likely failure modes. For each: a specific description, the earliest warning sign, when we would see it, mitigation NOW.
+
+Output:
+Post-mortem narrative (1 page) + failure modes table.</pre>
+        </article>
+        <article class="pcard step up" id="p-spring-i">
+          <div class="pcard-head">
+            <div class="step-title"><span class="l" aria-hidden="true">I</span><h3>Step I: Integrate and strengthen</h3></div>
+            <button class="btn btn-line btn-small" type="button" data-copy="p-spring-i-text">Copy prompt</button>
+          </div>
+          <pre id="p-spring-i-text">Given the assumptions table, the steel-man critique and the pre-mortem from the previous steps, build the strongest possible version of the plan. Give complete but concise answers.
+
+Tasks:
+1. Key changes: what changes from the original version?
+2. Built-in defences: how does the new plan mitigate the weaknesses identified?
+3. What we stop doing: elements that are too risky or not essential, to drop
+4. Staged approach: how can we move in small, verifiable steps? Design a pilot.
+5. Testing critical assumptions: how will we test the 3 most fragile ones BEFORE committing?
+
+Output:
+Plan version 2.0 (one page max).</pre>
+        </article>
+        <article class="pcard step " id="p-spring-n">
+          <div class="pcard-head">
+            <div class="step-title"><span class="l" aria-hidden="true">N</span><h3>Step N: Navigate uncertainty</h3></div>
+            <button class="btn btn-line btn-small" type="button" data-copy="p-spring-n-text">Copy prompt</button>
+          </div>
+          <pre id="p-spring-n-text">The plan has been strengthened, but the future is still uncertain. Let's design for uncertainty. Give complete but concise answers.
+
+Task 1:
+Scenarios: build 3 scenarios (best / base / worst) for the next 12 months. Black swan optional.
+
+Task 2:
+Hedges: 2-3 low-cost actions that reduce the downside without giving up the upside.
+
+Task 3:
+Stop rules: 2 measurable rules: "If <mark class="fill">[condition]</mark> by <mark class="fill">[date]</mark>, then <mark class="fill">[stop/pivot/accelerate]</mark>".
+
+Output:
+Scenarios table + hedges list with costs + stop rules with triggers.</pre>
+        </article>
+        <article class="pcard step " id="p-spring-g">
+          <div class="pcard-head">
+            <div class="step-title"><span class="l" aria-hidden="true">G</span><h3>Step G: Generate better questions</h3></div>
+            <button class="btn btn-line btn-small" type="button" data-copy="p-spring-g-text">Copy prompt</button>
+          </div>
+          <pre id="p-spring-g-text">Before committing significant resources, identify the critical questions.
+
+Task 1:
+List 7-10 questions to answer before going ahead.
+
+Task 2:
+For each question, rate its value of information (VoI): high / medium / low.
+
+Task 3:
+For the 3 high-VoI questions: the fastest way to get an answer, a quick test (under 2 weeks, under €5K), the result that would change the choice.
+
+Output:
+Questions table with VoI + evidence plan for the top 3 + quick test designs.</pre>
+        </article>
+    </div>
+
+    <div class="group" id="p-board">
+      <h3 class="group-h">AI Advisory Board</h3>
+      <p class="ch">Chapter 7 &nbsp; 20–30 minutes</p>
+      
+      <article class="pcard" id="p-board-engage">
+        <div class="pcard-head">
+          <div><h3>Multi-role engagement</h3><p class="ch">Opens the session</p></div>
+          <button class="btn btn-line btn-small" type="button" data-copy="p-board-engage-text">Copy prompt</button>
+        </div>
+        <pre id="p-board-engage-text">Act as an AI Advisory Board made up of the following roles:
+<mark class="fill">[choose 4-5 from: Skeptical Board Member, CFO / Value Guardian, Head of Operations, Customer Advocate, Risk &amp; Ethics Officer, Competitor / Disruptor, ESG &amp; Purpose Guardian]</mark>
+
+Decision context:
+<mark class="fill">[describe the decision: what you are considering doing, which alternatives you have ruled out, which assumptions hold the plan up, what context matters]</mark>
+
+For each role, with its own mandate and specific bias:
+1. What is the main concern this role raises?
+2. What is the most uncomfortable question it would ask?
+3. What would have to be true for it to consider the plan solid?
+
+Close with a synthesis: what are the two or three main tensions between the roles? Where do their mandates conflict?
+
+Give complete but concise answers.</pre>
+      </article>
+      
+      <article class="pcard" id="p-board-close">
+        <div class="pcard-head">
+          <div><h3>Closing the session</h3><p class="ch">In the same conversation, at the end</p></div>
+          <button class="btn btn-line btn-small" type="button" data-copy="p-board-close-text">Copy prompt</button>
+        </div>
+        <pre id="p-board-close-text">Produce the following four artefacts.
+
+FATAL VULNERABILITY
+One sentence naming the single breaking point: the thing that, if it gives way, makes everything else irrelevant. Then explain in 2-3 lines why it is fatal and what collapses.
+
+BEST ALTERNATIVE OPTION
+The most credible plan B: what it involves, what it costs, which risk it removes or reduces.
+
+MISSING CRITICAL EVIDENCE
+The single piece of information that would change the decision. What is missing, why it is decisive, how it could be obtained.
+
+STOP RULE
+At least one rule: "If <mark class="fill">[measurable event]</mark> by <mark class="fill">[date or milestone]</mark>, then <mark class="fill">[binary action]</mark>."
+It cannot contain "we'll monitor" or "we'll evaluate".</pre>
+      </article>
+    </div>
+
+    <div class="group" id="p-triage">
+      <h3 class="group-h">Evidence Triage</h3>
+      <p class="ch">Chapter 8 &nbsp; 30–60 minutes</p>
+      
+      <article class="pcard" id="p-triage-1">
+        <div class="pcard-head">
+          <div><h3>Prompt 1: triage the dossier</h3><p class="ch">Opens the session</p></div>
+          <button class="btn btn-line btn-small" type="button" data-copy="p-triage-1-text">Copy prompt</button>
+        </div>
+        <pre id="p-triage-1-text">You are my senior research analyst. Strict, not reassuring.
+
+CONTEXT
+Physics: <mark class="fill">[hard constraints]</mark>
+Politics: <mark class="fill">[stakeholders, incentives, who is pushing for what]</mark>
+Fear: <mark class="fill">[what's at stake if we get it wrong]</mark>
+
+CHOICE:
+<mark class="fill">[the decision, in one sentence]</mark>
+
+NUMERICAL COMMITMENT (if any):
+<mark class="fill">[the promised target. If there is none: none]</mark>
+
+HYPOTHESIS:
+<mark class="fill">[the structural thesis, stated strongly]</mark>
+
+DOSSIER:
+<mark class="fill">[list the sources with their type. If you have none: none]</mark>
+
+TASKS:
+- If the dossier has fewer than 5 sources, suggest 2-4 relevant additional sources.
+- For each source, one table row: Source / Verdict (STRONG-MEDIUM-WEAK) / Reason (one line).
+- A 5-6 line summary: count of verdicts, most important signal, verdict on the hypothesis, plausibility of the numerical commitment.
+
+Short answers. Short cells. No preamble.</pre>
+      </article>
+      
+      <article class="pcard" id="p-triage-2">
+        <div class="pcard-head">
+          <div><h3>Prompt 2: incentives and omissions</h3><p class="ch">Same conversation, after Prompt 1. For high-stakes decisions</p></div>
+          <button class="btn btn-line btn-small" type="button" data-copy="p-triage-2-text">Copy prompt</button>
+        </div>
+        <pre id="p-triage-2-text">Let's refine the triage. For each source in the table, dig into the incentive of whoever produced it and into what it probably leaves out. Then update the verdict if needed.
+
+TASKS:
+1. For each source, in prose: who produced it and what they gain if I believe it; what it probably leaves out.
+2. Reissue the 3-column table with updated verdicts. If a verdict changes, mark it "up" or "down".
+3. Rewrite the summary. Is there evidence laundering in the dossier (the same original claim repeated as if it came from several sources)? Does the verdict on the hypothesis change?
+
+Short answers.</pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block" id="templates">
+    <div class="tpl-top">
+      <div>
+        <h2>Templates</h2>
+        <p class="intro">Blank versions of the book’s main artefacts. Fill them in by hand or digitally.</p>
+      </div>
+      <a class="btn btn-main" href="pdf/all-templates.pdf" download>Download all templates (PDF)</a>
+    </div>
+    
+      <article class="tpl" id="t-self-test">
+        <div class="tpl-head">
+          <div><h3>Self-diagnosis test</h3><p class="ch">Chapter 1 &nbsp; 10 minutes, no AI needed</p></div>
+          <a class="btn btn-line btn-small" href="pdf/self-diagnosis-test.pdf" download>Download PDF</a>
+        </div>
+        <p class="tpl-intro">Five questions about your last strategic decision: a snapshot of how you decide today. Tick yes or no.</p>
+        
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th class="num">#</th><th>Question</th><th class="yn">Yes</th><th class="yn">No</th><th>If yes, what’s missing</th></tr></thead>
+          <tbody><tr><td class="num">1</td><td>Was the decision approved without anyone raising a serious counter-argument?</td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="miss">A steel-man of the plan</td></tr><tr><td class="num">2</td><td>Did you choose the only option presented, without comparing at least three different paths?</td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="miss">A set of alternatives with trade-offs</td></tr><tr><td class="num">3</td><td>If the decision failed in six months, would you say “it was unpredictable” rather than admit you had ignored signals that were already visible?</td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="miss">A pre-mortem of the risks</td></tr><tr><td class="num">4</td><td>Were stop rules missing: conditions defined in advance that would have made you stop and reconsider?</td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="miss">Measurable stop triggers</td></tr><tr><td class="num">5</td><td>Would you be unable to reconstruct the full reasoning: assumptions, alternatives considered, trade-offs weighed?</td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="yn"><span class="box" aria-hidden="true"></span></td><td class="miss">A table of assumptions with confidence levels</td></tr></tbody>
+        </table></div>
+        <div class="tpl-notes">
+          <p>Every “yes” points to a specific fragility in your decision process. It is not a personal flaw, but a point where the environment and your habits make you decide worse than you could.</p>
+          <p>If you answered “yes” to three or more questions, you are in good company: most executives Andrea has worked with answer this way. Treat it as a starting point, not a verdict.</p>
+          <p>If you answered “no” to all of them, ask yourself whether you are answering about your last real decision or the one you wish you had made.</p>
+        </div>
+        <p class="pdf-foot">From <i>Sparring with AI</i> by Andrea Gigli &nbsp; andrgig.github.io/sparring-with-ai</p>
+      </article>
+      <article class="tpl" id="t-journal">
+        <div class="tpl-head">
+          <div><h3>Your Decision Journal</h3><p class="ch">Chapter 1 &nbsp; no AI needed</p></div>
+          <a class="btn btn-line btn-small" href="pdf/decision-journal.pdf" download>Download PDF</a>
+        </div>
+        <p class="tpl-intro">How to use it: fill in fields 1–4 before the decision. Update field 5 at 30, 90 and 360 days. Fill in field 6 after 6–12 months, after rereading what you wrote.</p>
+        <ol class="fields"><li><h4>The situation</h4><p>What was the context? Who were the players? What was going on?</p><div class="write" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></li><li><h4>The need</h4><p>How did the decision come about? Was it urgent, expected, imposed? Who brought it to the table?</p><div class="write" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></li><li><h4>The reasoning</h4><p>How did you think about the problem? Which assumptions did you make explicit? Which alternatives did you consider? What convinced you?</p><div class="write" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li><li><h4>The decision</h4><p>What exactly did you decide? With what level of confidence? What was the stop rule?</p><div class="write" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></li><li><h4>The effects</h4><p>What happened? At 30, 90 and 360 days. Not only the final outcome: the signals along the way.</p><div class="write" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li><li><h4>What changed in my thinking</h4><p>What was the assumption you hadn’t seen? What would you do differently? What did you learn about the way you decide?</p><div class="write" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li></ol>
+        <p class="pdf-foot">From <i>Sparring with AI</i> by Andrea Gigli &nbsp; andrgig.github.io/sparring-with-ai</p>
+      </article>
+      <article class="tpl" id="t-failures">
+        <div class="tpl-head">
+          <div><h3>Cognitive failure modes card</h3><p class="ch">Chapter 2</p></div>
+          <a class="btn btn-line btn-small" href="pdf/cognitive-failure-modes.pdf" download>Download PDF</a>
+        </div>
+        <p class="tpl-intro">Before every important decision, run down the “warning sign” column. If you recognise one, go straight to the tool indicated.</p>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Failure mode</th><th>Warning sign</th><th>Tools in the book</th></tr></thead><tbody><tr><td><b>Confirmation bias</b></td><td>You only cite sources in favour; after using AI you feel more certain but have tested nothing</td><td>S-P-R-I-N-G step P (steel-man); Advisory Board with the Skeptical Board Member</td></tr><tr><td><b>Premature convergence</b></td><td>The set of options collapses in 10 minutes; “we don’t have time to explore”</td><td>S-P-R-I-N-G step I (alternatives); Scenario Canvas (3 scenarios)</td></tr><tr><td><b>Narrative instead of evidence</b></td><td>The plan “sounds right” but nobody can name a test; you confuse “I read it” with “we have evidence”</td><td>Evidence Triage (Ch. 8); S-P-R-I-N-G step S (confidence levels)</td></tr><tr><td><b>Anchoring</b></td><td>The first estimate dominates; you debate small deltas instead of different ranges</td><td>Reference class forecasting (Ch. 2); S-P-R-I-N-G step S (falsifiers)</td></tr><tr><td><b>Availability bias</b></td><td>You react to the latest incident; you treat an anecdote as a trend</td><td>S-P-R-I-N-G step S (base rates); Evidence Triage</td></tr><tr><td><b>Authority bias</b></td><td>Junior voices go quiet; disagreement softens when the senior person speaks</td><td>Advisory Board (anonymous dissent); S-P-R-I-N-G step P (pre-mortem)</td></tr><tr><td><b>Sunk cost lock-in</b></td><td>“We’ve already invested too much”; you reinterpret negative evidence to protect the decision</td><td>Stop rules (Ch. 5); the “blank sheet” test (Ch. 2)</td></tr><tr><td><b>Second-order blindness</b></td><td>You talk about benefits but not operational constraints; implementation is “details to sort out later”</td><td>Advisory Board with the Head of Operations; S-P-R-I-N-G step R (consequence map)</td></tr></tbody></table></div>
+        <p class="pdf-foot">From <i>Sparring with AI</i> by Andrea Gigli &nbsp; andrgig.github.io/sparring-with-ai</p>
+      </article>
+      <article class="tpl" id="t-operations">
+        <div class="tpl-head">
+          <div><h3>Catalogue of cognitive operations</h3><p class="ch">Chapters 3–4</p></div>
+          <a class="btn btn-line btn-small" href="pdf/cognitive-operations.pdf" download>Download PDF</a>
+        </div>
+        <p class="tpl-intro">The cognitive operations you can ask AI for, organised by function.</p>
+        <div class="ops"><div><h4>Challenge operations</h4><p class="ops-why">They counter confirmation bias and overconfidence.</p><ul><li>Stress-test assumptions</li><li>Build the strongest counter-argument (steel-man)</li><li>Identify the most likely failure modes</li><li>Run a pre-mortem (“it’s a year from now and this has failed: why?”)</li><li>Surface the objection nobody in the room is raising</li></ul></div><div><h4>Expansion operations</h4><p class="ops-why">They counter premature convergence.</p><ul><li>Generate genuine alternatives (conservative, aggressive, staged)</li><li>Reframe the problem in completely different ways</li><li>Map all the stakeholders and their perspectives</li><li>Identify second- and third-order effects</li><li>Explore “Scenario Zero”: if this option were forbidden, what would we do?</li></ul></div><div><h4>Structuring operations</h4><p class="ops-why">They counter narrative over evidence.</p><ul><li>Separate verifiable facts from opinions and hypotheses</li><li>Assign explicit confidence levels (high / medium / low)</li><li>Build evidence maps with sources and the sources’ incentives</li><li>Identify what could make each conclusion misleading</li><li>Define tests and falsifiers for every key assumption</li></ul></div><div><h4>Closing operations</h4><p class="ops-why">They turn analysis into action.</p><ul><li>Identify the 2-3 key trade-offs that drive the choice</li><li>Prioritise by potential impact and level of uncertainty</li><li>Define stop rules with measurable triggers</li><li>State the next concrete action and what it will verify</li><li>Write a one-page summary: decision, key assumptions, counter-argument, uncertainty, next action</li></ul></div></div>
+        <p class="pdf-foot">From <i>Sparring with AI</i> by Andrea Gigli &nbsp; andrgig.github.io/sparring-with-ai</p>
+      </article>
+      <article class="tpl" id="t-canvas">
+        <div class="tpl-head">
+          <div><h3>Decision Canvas</h3><p class="ch">Chapter 5</p></div>
+          <a class="btn btn-line btn-small" href="pdf/decision-canvas.pdf" download>Download PDF</a>
+        </div>
+        <p class="tpl-intro">Use it when the future is uncertain and you still have to act: the Canvas forces you to design for uncertainty instead of pretending to be certain. The fields at the top are your Minimal Context, written before you open the AI.</p>
+        
+        <dl class="lines top-lines">
+          <div><dt>Decision</dt><dd></dd></div>
+          <div><dt>Goal</dt><dd></dd></div>
+          <div><dt>Horizon</dt><dd></dd></div>
+        </dl>
+        <h4>Context</h4>
+        <dl class="lines">
+          <div><dt>Physics</dt><dd></dd></div>
+          <div><dt>Politics</dt><dd></dd></div>
+          <div><dt>Fear</dt><dd></dd></div>
+        </dl>
+        <h4>Drivers</h4>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Driver</th><th>Type (endo / exo)</th><th>If it goes well</th><th>If it goes badly</th></tr></thead><tbody><tr class="blank"><td>1.</td><td></td><td></td><td></td></tr><tr class="blank"><td>2.</td><td></td><td></td><td></td></tr><tr class="blank"><td>3.</td><td></td><td></td><td></td></tr></tbody></table></div>
+        <h4>Scenarios: performance</h4>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Scenario</th><th>Performance</th><th>What works</th><th>What breaks</th></tr></thead><tbody><tr class="blank"><td>Best</td><td></td><td></td><td></td></tr><tr class="blank"><td>Base</td><td></td><td></td><td></td></tr><tr class="blank"><td>Worst</td><td></td><td></td><td></td></tr></tbody></table></div>
+        <h4 class="pb">Scenarios: description</h4>
+        <p class="tpl-hint">For each scenario: a narrative description, the concrete situation at month 6 and month 12, the preferable entry or execution model, and an early signal you can observe by month 3.</p>
+        <div class="scens">
+          <div class="scen">
+            <h5>Scenario: best</h5>
+            <dl class="lines">
+              <div><dt>Description</dt><dd></dd></div>
+              <div><dt>Month 6 (KPIs)</dt><dd></dd></div>
+              <div><dt>Month 12 (KPIs)</dt><dd></dd></div>
+              <div><dt>Model</dt><dd></dd></div>
+              <div><dt>Early signal (month 3)</dt><dd></dd></div>
+            </dl>
+          </div>
+          <div class="scen">
+            <h5>Scenario: base</h5>
+            <dl class="lines">
+              <div><dt>Description</dt><dd></dd></div>
+              <div><dt>Month 6 (KPIs)</dt><dd></dd></div>
+              <div><dt>Month 12 (KPIs)</dt><dd></dd></div>
+              <div><dt>Model</dt><dd></dd></div>
+              <div><dt>Early signal (month 3)</dt><dd></dd></div>
+            </dl>
+          </div>
+          <div class="scen">
+            <h5>Scenario: worst</h5>
+            <dl class="lines">
+              <div><dt>Description</dt><dd></dd></div>
+              <div><dt>Month 6 (KPIs)</dt><dd></dd></div>
+              <div><dt>Month 12 (KPIs)</dt><dd></dd></div>
+              <div><dt>Model</dt><dd></dd></div>
+              <div><dt>Early signal (month 3)</dt><dd></dd></div>
+            </dl>
+          </div></div>
+        <h4>Hedges</h4>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Hedge</th><th>Cost</th><th>Downside protection</th><th>Upside preserved</th></tr></thead><tbody><tr class="blank"><td>1.</td><td></td><td></td><td></td></tr><tr class="blank"><td>2.</td><td></td><td></td><td></td></tr><tr class="blank"><td>3.</td><td></td><td></td><td></td></tr></tbody></table></div>
+        <h4>Stop rules</h4>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Condition</th><th>Trigger (threshold + date)</th><th>Response (STOP / PIVOT / DOUBLE DOWN)</th><th>Rationale</th></tr></thead><tbody><tr class="blank"><td>1.</td><td></td><td></td><td></td></tr><tr class="blank"><td>2.</td><td></td><td></td><td></td></tr><tr class="blank"><td>3.</td><td></td><td></td><td></td></tr></tbody></table></div>
+        <p class="checkpoint">Next checkpoint date: <span class="line-in"></span> In the calendar? <span class="box" aria-hidden="true"></span> Yes <span class="box" aria-hidden="true"></span> No</p>
+        <p class="pdf-foot">From <i>Sparring with AI</i> by Andrea Gigli &nbsp; andrgig.github.io/sparring-with-ai</p>
+      </article>
+      <article class="tpl" id="t-roles">
+        <div class="tpl-head">
+          <div><h3>AI Advisory Board role card</h3><p class="ch">Chapter 7</p></div>
+          <a class="btn btn-line btn-small" href="pdf/advisory-board-roles.pdf" download>Download PDF</a>
+        </div>
+        <p class="tpl-intro">Choose 4–5 roles per session. Always include the Skeptical Board Member. Add the roles that cover the risk dimensions most exposed in this specific decision.</p>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Role</th><th>When to bring it in</th><th>Killer question</th></tr></thead><tbody><tr><td><b>Skeptical Board Member</b></td><td>Always: it’s the default</td><td class="kq">“What’s the most fragile assumption?”</td></tr><tr><td><b>CFO / Value Guardian</b></td><td>Significant financial commitment</td><td class="kq">“What’s the base rate for similar initiatives?”</td></tr><tr><td><b>Head of Operations</b></td><td>Launches, transformations, organisational change</td><td class="kq">“What will fail in the rollout?”</td></tr><tr><td><b>Customer Advocate</b></td><td>Product, pricing, service</td><td class="kq">“Why should the customer prefer this?”</td></tr><tr><td><b>Risk &amp; Ethics Officer</b></td><td>Legal or reputational implications</td><td class="kq">“What ends up in the papers?”</td></tr><tr><td><b>Competitor / Disruptor</b></td><td>Positioning, strategy</td><td class="kq">“How would I exploit this move of yours?”</td></tr><tr><td><b>ESG &amp; Purpose Guardian</b></td><td>Impact on non-financial stakeholders</td><td class="kq">“Is it consistent with our stated purpose?”</td></tr></tbody></table></div>
+        <p class="pdf-foot">From <i>Sparring with AI</i> by Andrea Gigli &nbsp; andrgig.github.io/sparring-with-ai</p>
+      </article>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Andrea Gigli. This site sets no cookies, uses no trackers and collects no personal data.</p>
+  <p class="foot-links">
+    <a href="../">Sparring with AI</a>
+    <a href="https://www.linkedin.com/in/agigli/">LinkedIn</a>
+    <a href="https://medium.com/@andreagigli">Medium</a>
+  </p>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = document.getElementById(btn.dataset.copy).innerText;
+    var label = btn.textContent;
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2000); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Select the text to copy it'); });
+    } else { done('Select the text to copy it'); }
+  });
+});
+</script>
+</body>
+</html>
