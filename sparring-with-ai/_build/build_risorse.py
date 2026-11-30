@@ -537,6 +537,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {{
   }});
 }});
 </script>
+<script data-goatcounter="https://andrgig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
