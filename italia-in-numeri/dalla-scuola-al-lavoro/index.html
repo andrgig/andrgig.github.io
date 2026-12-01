@@ -138,6 +138,12 @@ select{font:inherit;color:var(--text-primary);background:var(--surface-1);border
 .measures .card p{margin:6px 0 0;font-size:15px}
 .measures .card .big{font-size:26px;font-weight:700;line-height:1.15;margin:6px 0 0}
 @media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}}
+.pizza{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:36px 0 12px;padding:18px 20px;border:1px solid var(--border,var(--line,#ddd));border-radius:12px;background:var(--surface-1,transparent)}
+.pizza p{margin:0;flex:1 1 340px;font-size:15px;line-height:1.55;color:var(--text-secondary,var(--mute,inherit))}
+.pizza p strong{color:var(--text-primary,var(--ink,inherit))}
+.pizza a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--accent,var(--acc,currentColor));border-radius:999px;color:var(--text-primary,var(--ink,inherit));font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.pizza a:hover{background:color-mix(in srgb,var(--accent,var(--acc,#888)) 12%,transparent)}
+.pizza a:focus-visible{outline:3px solid var(--accent,var(--acc,currentColor));outline-offset:3px}
 </style>
 </head>
 <body>
@@ -313,6 +319,10 @@ select{font:inherit;color:var(--text-primary);background:var(--surface-1);border
   </div>
 </section>
 
+<aside class="pizza" aria-label="Sostieni «L'Italia in numeri»">
+  <p><strong>Ti è stata utile questa pagina?</strong> Le pagine di «L'Italia in numeri» le preparo nel tempo libero, senza pubblicità. Se vuoi sostenerle, puoi offrirmi una pizza.</p>
+  <a href="https://buymeacoffee.com/andrgig" target="_blank" rel="noopener" data-goatcounter-click="pizza-dalla-scuola-al-lavoro" data-goatcounter-title="Offrimi una pizza (dalla-scuola-al-lavoro)">🍕 Offrimi una pizza</a>
+</aside>
 <footer>Dati aggiornati a novembre 2026. Tutti i calcoli avvengono nel tuo browser. Le stime servono a dare un ordine di grandezza.</footer>
 </main>
 
