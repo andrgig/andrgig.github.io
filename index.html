@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="t9nlsYgR8ccu2PAKzy9eF30cpW_QXL72d883wMAz_GI">
 <title>I miei progetti · andrgig</title>
-<meta name="description" content="Il mio parco giochi: Leggi per me, l'app che legge ad alta voce i documenti fotografati; L'Italia in numeri, pagine interattive su tasse, prezzi e stipendi; Sparring con l’AI, il mio libro sull'intelligenza artificiale come sparring partner per i manager.">
+<meta name="description" content="Il mio parco giochi: Leggi per me, l'app che legge ad alta voce i documenti fotografati; L'Italia in numeri, pagine interattive sull'Italia con i dati ufficiali; Sparring con l’AI, il mio libro sull'intelligenza artificiale come sparring partner per i manager.">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light dark;
@@ -44,6 +44,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .js .fold.open>li{display:flex}
 .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--acc);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .more:hover{text-decoration:underline}
+.more[hidden]{display:none}
 .more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .more[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
 .more:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
@@ -78,14 +79,14 @@ footer a{color:var(--mute)}
     <article class="card">
       <div class="badge"><i style="background:var(--acc)"></i>Pagine informative</div>
       <h2>L'Italia in numeri</h2>
-      <p>Pagine interattive che spiegano l'Italia con i dati ufficiali: tasse, spesa pubblica, prezzi, stipendi, istruzione, lavoro, demografia, pensioni, immigrazione e criminalità. In ogni pagina puoi scegliere le voci o inserire i tuoi numeri. Le ultime pubblicate:</p>
+      <p>Pagine interattive che spiegano l'Italia con i dati ufficiali, a partire da tasse e spesa pubblica. In ogni pagina puoi scegliere le voci o inserire i tuoi numeri. Pagine pubblicate:</p>
       <ul class="fold" id="pagine">
-        <li><div><a href="italia-in-numeri/criminalita-in-italia/">Criminalità in Italia</a><br><span>Quali reati crescono e quali calano, dove sono più frequenti, chi sono autori e vittime.</span></div></li>
-        <li><div><a href="italia-in-numeri/immigrazione-in-italia/">Immigrazione in Italia</a><br><span>Chi arriva e perché, chi resta, che lavori fa, quali servizi e aiuti riceve e quanto pesa nei conti pubblici.</span></div></li>
-        <li><div><a href="italia-in-numeri/dalla-scuola-al-lavoro/">Dalla scuola al lavoro</a><br><span>Cosa si studia, che lavoro si trova e quanto conta l'intelligenza artificiale.</span></div></li>
-        <li><div><a href="italia-in-numeri/inverno-demografico-pensioni/">Inverno demografico e pensioni</a><br><span>Nascite, invecchiamento, conti INPS e rendimento dei contributi.</span></div></li>
-        <li><div><a href="italia-in-numeri/fuga-dei-cervelli/">Fuga dei cervelli</a><br><span>Quanti italiani partono, quanti tornano e quanto costa formarli.</span></div></li>
-        <li><div><a href="italia-in-numeri/impatto-inflazione-su-salari/">L'impatto dell'inflazione sui salari</a><br><span>Quanto dovresti guadagnare oggi rispetto al 2011, fiscal drag incluso.</span></div></li>
+        <!-- NASCOSTA fino alla pubblicazione (criminalita-in-italia): <li><div><a href="italia-in-numeri/criminalita-in-italia/">Criminalità in Italia</a><br><span>Quali reati crescono e quali calano, dove sono più frequenti, chi sono autori e vittime.</span></div></li> -->
+        <!-- NASCOSTA fino alla pubblicazione (immigrazione-in-italia): <li><div><a href="italia-in-numeri/immigrazione-in-italia/">Immigrazione in Italia</a><br><span>Chi arriva e perché, chi resta, che lavori fa, quali servizi e aiuti riceve e quanto pesa nei conti pubblici.</span></div></li> -->
+        <!-- NASCOSTA fino alla pubblicazione (dalla-scuola-al-lavoro): <li><div><a href="italia-in-numeri/dalla-scuola-al-lavoro/">Dalla scuola al lavoro</a><br><span>Cosa si studia, che lavoro si trova e quanto conta l'intelligenza artificiale.</span></div></li> -->
+        <!-- NASCOSTA fino alla pubblicazione (inverno-demografico-pensioni): <li><div><a href="italia-in-numeri/inverno-demografico-pensioni/">Inverno demografico e pensioni</a><br><span>Nascite, invecchiamento, conti INPS e rendimento dei contributi.</span></div></li> -->
+        <!-- NASCOSTA fino alla pubblicazione (fuga-dei-cervelli): <li><div><a href="italia-in-numeri/fuga-dei-cervelli/">Fuga dei cervelli</a><br><span>Quanti italiani partono, quanti tornano e quanto costa formarli.</span></div></li> -->
+        <!-- NASCOSTA fino alla pubblicazione (impatto-inflazione-su-salari): <li><div><a href="italia-in-numeri/impatto-inflazione-su-salari/">L'impatto dell'inflazione sui salari</a><br><span>Quanto dovresti guadagnare oggi rispetto al 2011, fiscal drag incluso.</span></div></li> -->
         <li><div><a href="italia-in-numeri/dove-vanno-le-tasse/">Dove vanno le tasse</a><br><span>Da dove arrivano i soldi pubblici e dove finiscono.</span></div></li>
       </ul>
       <button class="more" type="button" aria-controls="pagine" aria-expanded="false" hidden></button>
