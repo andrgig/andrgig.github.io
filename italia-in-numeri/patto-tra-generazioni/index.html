@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- NASCOSTA: togliere alla pubblicazione -->
+<title>Il patto tra generazioni: quanto possono dare le pensioni di oggi – L'Italia in numeri</title>
+<meta name="description" content="Contributo di solidarietà e stretta sulla rivalutazione delle pensioni: quanto renderebbero, a quanti pensionati toccherebbero, quali limiti ha fissato la Corte costituzionale e cosa si potrebbe finanziare per i giovani. Con un simulatore sui dati INPS 2025.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececea; --axis:#9a9a9a;
+  --s1:#257de0; --s2:#f47230; --ref:#8a8a8a;
+  --accent:#257de0; --good:#006c10; --bad:#c0302f; --warn-bg:#fff4ec;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+    --s1:#338ced; --s2:#e76624; --ref:#8c8c8c;
+    --accent:#338ced; --good:#3fc256; --bad:#eb6263; --warn-bg:#2a1d14; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+  --s1:#338ced; --s2:#e76624; --ref:#8c8c8c;
+  --accent:#338ced; --good:#3fc256; --bad:#eb6263; --warn-bg:#2a1d14; --shadow:none;
+}
+:root{--base:color-mix(in srgb,var(--text-secondary) 38%,var(--surface-1))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{flex:none;color:var(--text-secondary);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.menu a:hover,nav.menu a.active{color:var(--text-primary);background:var(--surface-2)}
+button.theme{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+section{margin:0 0 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--text-secondary);font-size:18px;max-width:760px;margin:0 0 16px}
+.sub{color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi .label{color:var(--text-secondary);font-size:13px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
+.kpi .note{color:var(--text-secondary);font-size:13px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--text-secondary);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:190px;opacity:0;transition:opacity .1s;z-index:5;white-space:nowrap}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-wrap:wrap;background:var(--surface-1)}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--text-secondary);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--text-primary);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0 0}
+.warn{border-left:3px solid var(--s2);background:var(--warn-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0 0;font-size:14px}
+.cap{font-size:13px;color:var(--text-secondary)}
+small.muted,.muted{color:var(--text-secondary)}
+ul.tight{margin:0;padding-left:18px}
+ul.tight li{margin:0 0 6px}
+/* simulatore */
+.presetbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 6px}
+.presetbar .lbl{font-size:14px;color:var(--text-secondary)}
+.preset-note{font-size:14px;color:var(--text-secondary);margin:8px 0 16px;max-width:820px}
+.levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.lever h3{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.lever .desc{font-size:14px;color:var(--text-secondary);margin:0 0 12px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.lever.off .body{opacity:.45;pointer-events:none}
+.sw-s1{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--s1)}
+.sw-s2{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--s2)}
+input[type=number],select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:9px;padding:7px 10px}
+input[type=number]{width:92px;text-align:right}
+select{width:100%}
+label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary);margin:0 0 12px}
+.ctlrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--text-secondary);margin:0 0 12px}
+.ratetab td,.ratetab th{padding:5px 6px}
+.ratetab td:first-child{font-size:13px}
+.ratetab input{width:78px}
+.out{margin-top:20px}
+.kpi .range{font-size:12px;color:var(--text-secondary)}
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.eq .card{padding:14px 16px}
+.eq b{display:block;font-size:22px;line-height:1.2;margin:2px 0}
+.eq span{font-size:13px;color:var(--text-secondary)}
+.pizza{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:36px 0 12px;padding:18px 20px;border:1px solid var(--border,var(--line,#ddd));border-radius:12px;background:var(--surface-1,transparent)}
+.pizza p{margin:0;flex:1 1 340px;font-size:15px;line-height:1.55;color:var(--text-secondary,var(--mute,inherit))}
+.pizza p strong{color:var(--text-primary,var(--ink,inherit))}
+.pizza a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--accent,var(--acc,currentColor));border-radius:999px;color:var(--text-primary,var(--ink,inherit));font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.pizza a:hover{background:color-mix(in srgb,var(--accent,var(--acc,#888)) 12%,transparent)}
+.pizza a:focus-visible{outline:3px solid var(--accent,var(--acc,currentColor));outline-offset:3px}
+footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+@media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}.levers{grid-template-columns:minmax(0,1fr)}.card{padding:16px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../" title="Tutte le pagine">←<span class="brand-txt"> L'Italia in numeri</span></a>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#soldi">Dove sono i soldi</a>
+      <a href="#leve">Le due leve</a>
+      <a href="#simula">Simulatore</a>
+      <a href="#giovani">Per i giovani</a>
+      <a href="#argomenti">Pro e contro</a>
+      <a href="#metodo">Metodo e fonti</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambia tema">◐ Tema</button>
+  </div>
+</header>
+
+<main>
+<section id="sintesi">
+  <h1>Il patto tra generazioni: quanto possono dare le pensioni di oggi</h1>
+  <p class="lead">Chiedere qualcosa alle pensioni più alte per aiutare i giovani, che avranno pensioni calcolate solo sui contributi e spesso carriere discontinue, è un'idea che torna a ogni legge di bilancio. Qui vediamo quanto renderebbe davvero, quanti pensionati toccherebbe e quali limiti ha fissato la Corte costituzionale. Poi puoi provare le tue regole nel simulatore.</p>
+  <p class="sub" style="font-size:14px">Questa pagina continua <a href="../inverno-demografico-pensioni/#totale">«Inverno demografico e pensioni»</a>, dove abbiamo visto quanto costano ancora le regole del vecchio calcolo retributivo.</p>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="label">Pensionati in Italia a fine 2025</div><div class="value">16,4 mln</div><div class="note">Ricevono in tutto 372 miliardi l'anno di pensioni lorde (dati INPS)</div></div>
+    <div class="card kpi"><div class="label">Chi prende più di 3.000 € lordi al mese</div><div class="value">15%</div><div class="note">dei pensionati, ma riceve il <strong>34%</strong> della spesa</div></div>
+    <div class="card kpi"><div class="label">Stretta sulla rivalutazione nella manovra 2027</div><div class="value">885 mln</div><div class="note">Risparmio netto stimato dal Governo per ciascun anno dal 2027 al 2029. Riguarda le pensioni sopra 2.447 € lordi al mese</div></div>
+    <div class="card kpi"><div class="label">Contributo sulle pensioni sopra 100mila € (2019-2021)</div><div class="value">76 mln</div><div class="note">Risparmio netto stimato per il 2019 su 24.287 pensioni. È durato tre anni</div></div>
+  </div>
+  <div class="callout"><strong>In sintesi.</strong> Toccare solo le pensioni più alte rende poco, decine o al massimo poche centinaia di milioni l'anno. Per arrivare a un miliardo bisogna coinvolgere milioni di pensionati con assegni medi e medio-alti, come fa la stretta sulla rivalutazione proposta per il 2027. In tutti e due i casi lo Stato incassa poco più della metà di quanto perdono i pensionati, perché su una pensione più bassa si pagano anche meno tasse.</div>
+</section>
+
+<section id="soldi">
+  <h2>Dove sono i soldi delle pensioni</h2>
+  <p class="sub">I 16,4 milioni di pensionati divisi per fascia di reddito pensionistico mensile: per ogni fascia, la quota dei pensionati e la quota della spesa. Il reddito comprende tutte le pensioni della stessa persona (per esempio la sua pensione più quella di reversibilità) ed è il totale dell'anno diviso 12, quindi include la tredicesima.</p>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--base)"></i>Quota dei pensionati</span><span><i style="background:var(--s1)"></i>Quota della spesa</span></div>
+    <div class="chart" id="chartSoldi"></div>
+    <p class="cap" style="margin:8px 0 0">Euro lordi al mese (reddito pensionistico annuo diviso 12) · pensionati al 31 dicembre 2025 · INPS</p>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>Pochi in alto, tanti nel mezzo</h3>
+      <p style="margin:0 0 10px">Sopra i 5.000 euro lordi al mese ci sono <strong>478mila pensionati</strong>, il 2,9% del totale, con l'11% della spesa. Sono le pensioni più alte, ma sono poche: anche un prelievo pesante su di loro raccoglie relativamente poco.</p>
+      <p style="margin:0">Tra 2.500 e 5.000 euro ci sono invece <strong>3,7 milioni di pensionati</strong> che ricevono il 38% della spesa. Chi vuole raccogliere cifre importanti finisce per guardare qui.</p>
+    </div>
+    <div class="card">
+      <h3>Dove passa la soglia delle «pensioni alte»</h3>
+      <p style="margin:0 0 10px">Le regole sulla rivalutazione usano come metro il <strong>trattamento minimo INPS</strong>: 611,85 euro al mese nel 2026, per 13 mensilità. La rivalutazione piena si ferma a 4 volte il minimo, cioè <strong>2.447 euro lordi al mese</strong>.</p>
+      <p style="margin:0">Nella scala del grafico, che divide per 12 anche la tredicesima, la stessa soglia vale circa 2.650 euro. Netti, sono circa 1.850 euro al mese.</p>
+    </div>
+  </div>
+  <details><summary>Vedi i dati per fascia</summary>
+    <div class="tablewrap"><table id="tabSoldi"><thead><tr><th>Fascia (€ lordi al mese, reddito annuo/12)</th><th>Pensionati</th><th>% pensionati</th><th>Spesa (mln €)</th><th>% spesa</th><th>Media al mese</th></tr></thead><tbody>
+      <tr><td>fino a 249</td><td>415.985</td><td>2,5%</td><td>644</td><td>0,2%</td><td>129 €</td></tr>
+      <tr><td>250–499</td><td>1.278.164</td><td>7,8%</td><td>5.682</td><td>1,5%</td><td>370 €</td></tr>
+      <tr><td>500–749</td><td>1.056.511</td><td>6,4%</td><td>7.911</td><td>2,1%</td><td>624 €</td></tr>
+      <tr><td>750–999</td><td>1.759.129</td><td>10,7%</td><td>17.839</td><td>4,8%</td><td>845 €</td></tr>
+      <tr><td>1.000–1.249</td><td>1.165.715</td><td>7,1%</td><td>15.742</td><td>4,2%</td><td>1.125 €</td></tr>
+      <tr><td>1.250–1.499</td><td>1.706.063</td><td>10,4%</td><td>28.066</td><td>7,5%</td><td>1.371 €</td></tr>
+      <tr><td>1.500–1.749</td><td>1.298.866</td><td>7,9%</td><td>25.362</td><td>6,8%</td><td>1.627 €</td></tr>
+      <tr><td>1.750–1.999</td><td>1.417.927</td><td>8,6%</td><td>32.007</td><td>8,6%</td><td>1.881 €</td></tr>
+      <tr><td>2.000–2.249</td><td>1.148.942</td><td>7,0%</td><td>29.258</td><td>7,9%</td><td>2.122 €</td></tr>
+      <tr><td>2.250–2.499</td><td>986.877</td><td>6,0%</td><td>28.095</td><td>7,5%</td><td>2.372 €</td></tr>
+      <tr><td>2.500–2.999</td><td>1.659.180</td><td>10,1%</td><td>54.190</td><td>14,5%</td><td>2.722 €</td></tr>
+      <tr><td>3.000–3.499</td><td>1.081.763</td><td>6,6%</td><td>41.795</td><td>11,2%</td><td>3.220 €</td></tr>
+      <tr><td>3.500–3.999</td><td>523.440</td><td>3,2%</td><td>23.396</td><td>6,3%</td><td>3.725 €</td></tr>
+      <tr><td>4.000–4.499</td><td>269.833</td><td>1,6%</td><td>13.688</td><td>3,7%</td><td>4.227 €</td></tr>
+      <tr><td>4.500–4.999</td><td>159.024</td><td>1,0%</td><td>9.037</td><td>2,4%</td><td>4.736 €</td></tr>
+      <tr><td>5.000 e oltre</td><td>477.654</td><td>2,9%</td><td>39.739</td><td>10,7%</td><td>6.933 €</td></tr>
+      <tr><td><strong>Totale</strong></td><td>16.405.073</td><td>100%</td><td>372.450</td><td>100%</td><td>1.892 €</td></tr>
+    </tbody></table></div>
+    <p class="cap">INPS, Osservatorio sulle prestazioni pensionistiche e i beneficiari, beneficiari totali per classe d'importo, anno 2025. Sopra i 5.000 euro l'INPS non pubblica fasce più fini.</p>
+  </details>
+</section>
+
+<section id="leve">
+  <h2>Le due leve, e i limiti fissati dalla Corte</h2>
+  <p class="sub">Negli ultimi anni i governi hanno usato due strumenti diversi. La Corte costituzionale li ha esaminati entrambi più volte e ha indicato a quali condizioni sono ammessi.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3><span class="sw-s2"></span> Il contributo di solidarietà</h3>
+      <p style="margin:0 0 10px">Si toglie una percentuale della pensione sopra una certa soglia, per un periodo limitato. È stato applicato nel 2014-2016 alle pensioni oltre 14 volte il minimo e nel 2019-2021 a quelle <strong>sopra 100mila euro lordi l'anno</strong>, con aliquote dal 15% al 40%.</p>
+      <p style="margin:0 0 8px">Cosa ha detto la Corte (sentenza 234/2020):</p>
+      <ul class="tight">
+        <li>il prelievo è legittimo se è una misura di solidarietà interna al sistema pensionistico: i risparmi restano alla previdenza, non vanno nel bilancio generale;</li>
+        <li>deve essere temporaneo: la durata di cinque anni prevista nel 2019 è stata giudicata eccessiva e il contributo si è fermato dopo tre anni, a fine 2021;</li>
+        <li>a favore del contributo del 2019 la Corte ha considerato che fosse progressivo e che non facesse scendere nessun assegno sotto la soglia di partenza.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="sw-s1"></span> Il raffreddamento della rivalutazione</h3>
+      <p style="margin:0 0 10px">Ogni gennaio le pensioni crescono con l'inflazione. Con le regole ordinarie l'aumento è pieno fino a 4 volte il minimo, del 90% tra 4 e 5 volte e del 75% sopra, ciascuno sulla propria parte di assegno. Il «raffreddamento» riduce queste percentuali per le pensioni più alte.</p>
+      <p style="margin:0 0 8px">Cosa ha detto la Corte:</p>
+      <ul class="tight">
+        <li>le strette del 2023 e del 2024 sono legittime (sentenze 19/2025 e 52/2026), anche con il calcolo «a blocchi» sull'intero assegno;</li>
+        <li>non è un'imposta (167/2025) e la Costituzione non obbliga ad adeguare ogni anno tutte le pensioni all'inflazione;</li>
+        <li>la Corte ha però chiesto al legislatore regole più stabili, invece di interventi ripetuti.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><strong>La differenza che conta.</strong> Il contributo toglie una parte dell'assegno per qualche anno, poi la pensione torna intera. Il raffreddamento toglie poco ogni anno, ma la perdita non si recupera: gli aumenti degli anni seguenti si calcolano sull'importo già più basso. Per questo la relazione tecnica della manovra 2027 stima risparmi anche dopo il 2027: 885 milioni netti l'anno fino al 2029 e ancora 801 milioni nel 2036.</div>
+  <div class="card" style="margin-top:16px">
+    <h3>La manovra 2027: cosa propone l'articolo 55</h3>
+    <p style="margin:0 0 10px">Per il solo 2027 il disegno di legge di bilancio torna al meccanismo del 2023: la percentuale della fascia in cui cade la pensione si applica <strong>a tutto l'assegno</strong>, non solo alla parte sopra la soglia. Con l'inflazione al 3,2% fissata dal decreto di novembre 2026:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Pensione lorda mensile 2026 (13 mensilità)</th><th>Rivalutazione riconosciuta</th><th>Aumento 2027</th><th>Con le regole ordinarie</th></tr></thead>
+      <tbody>
+        <tr><td>fino a 2.447 € (4 volte il minimo)</td><td>100%</td><td>3,2%</td><td>3,2%</td></tr>
+        <tr><td>2.447–3.059 € (4-5 volte)</td><td>85%</td><td>2,72%</td><td>da 3,20% a 3,14%</td></tr>
+        <tr><td>3.059–3.671 € (5-6 volte)</td><td>53%</td><td>1,70%</td><td>da 3,14% a 3,01%</td></tr>
+        <tr><td>3.671–4.895 € (6-8 volte)</td><td>47%</td><td>1,50%</td><td>da 3,01% a 2,86%</td></tr>
+        <tr><td>4.895–6.119 € (8-10 volte)</td><td>37%</td><td>1,18%</td><td>da 2,86% a 2,77%</td></tr>
+        <tr><td>oltre 6.119 € (oltre 10 volte)</td><td>32%</td><td>1,02%</td><td>da 2,77% verso il 2,40%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap" style="margin-top:10px">Chi sta appena sopra una soglia ha una clausola di salvaguardia: non può finire sotto chi sta appena sotto. Il testo è ancora all'esame del Parlamento, che deve approvarlo entro il 31 dicembre, e sono stati proposti emendamenti per alzare la soglia della rivalutazione piena.</p>
+    <p style="margin:10px 0 0">Quasi tutto il risparmio viene dall'applicare la percentuale <strong>all'intero assegno</strong>. Secondo il simulatore, con le stesse percentuali applicate solo alla parte sopra ogni soglia, come nelle regole ordinarie, il risparmio netto del 2027 scenderebbe da circa 1,06 miliardi a circa 180 milioni.</p>
+  </div>
+</section>
+
+<section id="simula">
+  <h2>Prova tu: cosa succede se…</h2>
+  <p class="sub">Parti da una delle proposte reali o costruisci la tua. Il calcolo usa i 16,4 milioni di pensionati INPS divisi per fascia, l'IRPEF 2026 e l'inflazione che scegli. I risultati sono per un anno.</p>
+  <div class="card">
+    <div class="presetbar"><span class="lbl">Parti da:</span>
+      <div class="seg" id="presets" role="group" aria-label="Scenari">
+        <button type="button" data-p="art55" aria-pressed="true">Manovra 2027</button>
+        <button type="button" data-p="c2019" aria-pressed="false">Contributo 2019-2021</button>
+        <button type="button" data-p="ddl2018" aria-pressed="false">Proposta Senato 2018</button>
+        <button type="button" data-p="libero" aria-pressed="false">Libero</button>
+      </div>
+    </div>
+    <p class="preset-note" id="presetNote"></p>
+    <div class="ctlrow"><label for="inf">Inflazione da recuperare nel 2027 (%)</label><input type="number" id="inf" min="0" max="15" step="0.1" value="3.2"><small class="muted">3,2% è il tasso provvisorio fissato dal decreto di novembre 2026</small></div>
+    <div class="levers">
+      <div class="card lever" id="leverR" style="box-shadow:none">
+        <h3><label class="switch"><input type="checkbox" id="rafOn" checked> <span class="sw-s1"></span> Raffreddamento della rivalutazione</label></h3>
+        <p class="desc">Percentuale dell'inflazione riconosciuta a chi supera ogni soglia. Sotto 4 volte il minimo resta il 100%.</p>
+        <div class="body">
+          <label class="ctl">Come si applica
+            <select id="rafMode">
+              <option value="fasce">A fasce, su tutto l'assegno</option>
+              <option value="scaglioni">A scaglioni, solo sopra la soglia</option>
+            </select>
+          </label>
+          <table class="ratetab"><thead><tr><th>Pensione lorda mensile</th><th>% riconosciuta</th></tr></thead><tbody id="rateRows"></tbody></table>
+        </div>
+      </div>
+      <div class="card lever" id="leverC" style="box-shadow:none">
+        <h3><label class="switch"><input type="checkbox" id="conOn"> <span class="sw-s2"></span> Contributo di solidarietà</label></h3>
+        <p class="desc">Percentuale trattenuta sulla parte di pensione annua che supera ogni soglia (somma di tutte le pensioni della persona).</p>
+        <div class="body">
+          <table class="ratetab"><thead><tr><th>Sopra (mila € lordi l'anno)</th><th>Aliquota %</th><th>≈ € al mese</th></tr></thead><tbody id="conRows"></tbody></table>
+          <div class="ctlrow" style="margin-top:10px"><label for="quota">Quota della pensione soggetta (%)</label><input type="number" id="quota" min="0" max="100" step="5" value="100"></div>
+          <p class="cap" style="margin:-6px 0 10px">Con 100% il prelievo vale su tutto l'assegno. La proposta del 2018 lo limitava alla parte calcolata col retributivo, che i dati pubblici non permettono di separare: abbassa la quota per simularlo.</p>
+          <div class="ctlrow"><label for="anni">Durata (anni)</label><input type="number" id="anni" min="1" max="10" step="1" value="3"></div>
+          <div class="warn" id="anniWarn" hidden>Nel 2020 la Corte costituzionale ha giudicato troppo lunga la durata di cinque anni del contributo 2019 e lo ha fermato dopo tre.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="out" id="out" aria-live="polite">
+      <div class="grid kpis" id="kpiOut"></div>
+      <div class="warn" id="tailWarn" hidden></div>
+      <h3 style="margin:22px 0 4px">Quanto perde in media un pensionato, fascia per fascia</h3>
+      <p class="cap" style="margin:0 0 8px">Euro lordi l'anno, media su tutti i pensionati della fascia · tra parentesi la quota di pensionati toccati</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Rivalutazione più bassa</span><span><i style="background:var(--s2)"></i>Contributo di solidarietà</span></div>
+      <div class="chart" id="chartLoss"></div>
+      <h3 style="margin:22px 0 4px">A cosa equivale ogni anno il risparmio netto</h3>
+      <p class="cap" style="margin:0">Solo per dare l'ordine di grandezza: sono equivalenze aritmetiche, non proposte.</p>
+      <div class="eq" id="eqOut"></div>
+    </div>
+    <noscript><p class="warn">Il simulatore richiede JavaScript. I risultati dei quattro scenari sono nella tabella qui sotto.</p></noscript>
+    <details><summary>Risultati degli scenari (tabella)</summary>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Scenario (inflazione 3,2%)</th><th>Pensionati toccati</th><th>Perdita lorda dei pensionati</th><th>Risparmio netto per lo Stato</th></tr></thead>
+        <tbody>
+          <tr><td>Manovra 2027, art. 55 (sei fasce)</td><td>3,7 milioni</td><td>1,81 miliardi</td><td>1,06 miliardi</td></tr>
+          <tr><td>Manovra 2027, art. 55, con l'inflazione al 2,8% della relazione tecnica</td><td>3,7 milioni</td><td>1,59 miliardi</td><td>0,93 miliardi (il Governo stima 0,885)</td></tr>
+          <tr><td>Contributo 2019-2021 (15-40% sopra 100mila € l'anno), su tutto l'assegno</td><td>circa 80mila (70-100mila)</td><td>0,82 miliardi (0,57-0,98)</td><td>0,45 miliardi (0,31-0,54)</td></tr>
+          <tr><td>Proposta Senato 2018 (6-12-18% sopra 14, 20 e 30 volte il minimo), su tutto l'assegno</td><td>circa 55mila (49-64mila)</td><td>0,30 miliardi (0,16-0,38)</td><td>0,16 miliardi (0,09-0,21)</td></tr>
+          <tr><td>Manovra 2027 più contributo 2019-2021</td><td>3,7 milioni</td><td>2,60 miliardi (2,35-2,75)</td><td>1,49 miliardi (1,35-1,57)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap">Valori per un anno. Tra parentesi l'intervallo che si ottiene cambiando l'ipotesi su come si distribuiscono le pensioni sopra 5.000 euro al mese (vedi il metodo). Per il contributo 2019-2021 la relazione tecnica del 2018 contava solo le pensioni dirette con una parte retributiva: 24.287 pensioni e 76,1 milioni netti nel 2019.</p>
+    </details>
+  </div>
+</section>
+
+<section id="giovani">
+  <h2>E per i giovani, cosa si potrebbe finanziare?</h2>
+  <p class="sub">In Italia ci sono 12,2 milioni di persone tra 15 e 34 anni, e 5,25 milioni di loro lavorano. Avranno pensioni calcolate interamente sui contributi versati: chi ha periodi di disoccupazione, contratti brevi o stipendi bassi accumula poco.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>L'idea del disegno di legge del 2018</h3>
+      <p style="margin:0 0 10px">Nell'ottobre 2018 un gruppo di senatori del PD, primo firmatario Edoardo Patriarca, ha proposto un contributo sulle pensioni sopra 14 volte il minimo, con le aliquote del contributo 2014-2016 (6%, 12% e 18%), solo sulla parte retributiva e per tre anni per ciascun pensionato.</p>
+      <p style="margin:0">I soldi sarebbero andati in un fondo INPS per chi allora aveva meno di 35 anni, una carriera discontinua e una pensione attesa sotto 1,5 volte il minimo. Restando dentro la previdenza, i soldi avrebbero rispettato il vincolo indicato dalla Corte costituzionale.</p>
+    </div>
+    <div class="card">
+      <h3>Tre unità di misura</h3>
+      <p style="margin:0 0 8px">Il simulatore traduce il risparmio netto in tre esempi, con i costi del 2026:</p>
+      <ul class="tight">
+        <li><strong>Anni di laurea riscattati gratis.</strong> Il riscatto agevolato costa 6.206,64 euro per ogni anno di studio.</li>
+        <li><strong>Assunzioni di under 35 senza contributi per un anno.</strong> Il bonus giovani 2026 copre i contributi del datore fino a 500 euro al mese, cioè 6.000 euro l'anno (650 al mese nella ZES Sud).</li>
+        <li><strong>Euro in più sul conto pensione di ogni giovane che lavora.</strong> Il risparmio diviso per i 5,25 milioni di occupati tra 15 e 34 anni.</li>
+      </ul>
+      <p class="cap" style="margin:10px 0 0">Con la stretta della manovra 2027 e l'inflazione al 3,2%, circa 1 miliardo netto l'anno vale circa 170mila anni di laurea riscattati, oppure circa 200 euro l'anno sul conto di ogni giovane occupato.</p>
+    </div>
+  </div>
+</section>
+
+<section id="argomenti">
+  <h2>Gli argomenti delle due parti</h2>
+  <p class="sub">Su queste misure il dibattito è aperto. Ecco le ragioni che portano di solito chi le sostiene e chi le contesta.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Chi è a favore</h3>
+      <ul class="tight">
+        <li>Le pensioni calcolate con il vecchio retributivo pagano in media più di quanto coperto dai contributi versati: circa 25 euro su 100 secondo le stime disponibili. I giovani non avranno questo vantaggio.</li>
+        <li>Un contributo temporaneo e progressivo chiede di più a chi riceve di più. La Corte ne ha riconosciuto anche la funzione di riequilibrio tra generazioni.</li>
+        <li>Una stretta sulla rivalutazione chiede poco a ogni singolo pensionato e raccoglie cifre consistenti: con l'articolo 55, tre pensionati toccati su quattro perdono in media tra 150 e 600 euro lordi l'anno.</li>
+        <li>Destinare i risparmi alle pensioni future dei giovani con carriere discontinue renderebbe la misura uno scambio esplicito tra generazioni.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Chi è contrario</h3>
+      <ul class="tight">
+        <li>Chi è già in pensione ha fatto le sue scelte contando su quell'importo e non può più cambiarle: tagliare dopo mina la fiducia nelle regole.</li>
+        <li>Molte pensioni alte sono in buona parte frutto di contributi alti. Un prelievo sull'intero assegno non distingue tra chi ha avuto un vantaggio dal retributivo e chi no.</li>
+        <li>La stretta sulla rivalutazione tocca anche assegni da 2.500 euro lordi, circa 1.900 netti, che difficilmente si possono chiamare pensioni d'oro. E la perdita resta negli anni.</li>
+        <li>Gli interventi ripetuti, anno dopo anno, rendono incerte le regole. La stessa Corte ha chiesto una disciplina più stabile.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Metodo, ipotesi e fonti</h2>
+  <div class="card">
+    <h3>I dati sui pensionati</h3>
+    <ul>
+      <li>Beneficiari totali di pensione al 31 dicembre 2025 per classe d'importo, dall'Osservatorio INPS sul Casellario centrale dei pensionati: 16.405.073 persone e 372.450 milioni di euro l'anno. Comprendono pensioni di vecchiaia, anzianità, invalidità, superstiti e assistenziali. L'importo è il reddito pensionistico annuo lordo diviso 12 e somma tutte le pensioni della stessa persona: è la grandezza giusta, perché sia la rivalutazione sia il contributo guardano all'importo complessivo.</li>
+      <li>Per passare all'importo mensile su 13 mensilità usato dalle regole si moltiplica per 12/13. Gli importi 2025 sono portati al 2026 con la rivalutazione dell'1,4% (piena fino a 4 volte il minimo 2025, 90% tra 4 e 5 volte, 75% sopra).</li>
+      <li>Dentro ogni classe di 250 o 500 euro gli importi sono distribuiti in modo da rispettare la media della classe pubblicata dall'INPS.</li>
+      <li><strong>Sopra i 5.000 euro</strong> l'INPS non pubblica fasce più fini. Ipotizziamo una distribuzione di Pareto a due tratti: uno tra 5.000 euro e 100.000 euro l'anno e uno oltre, con un indice di coda pari a 3, tarata in modo da rispettare il numero di pensionati e la spesa della classe (478mila persone, 39,7 miliardi). Con questa ipotesi i pensionati con più di 100.000 euro lordi l'anno nel 2025 sono circa 68mila. Gli intervalli mostrati usano un indice di coda tra 2,5 e 4,5. L'ipotesi pesa solo sui contributi con soglie alte, non sulla rivalutazione.</li>
+      <li>Per confronto: nel 2018 la relazione tecnica sul contributo 2019 contava 24.287 pensioni sopra 100.000 euro, ma solo quelle dirette, con una parte retributiva e pagate dalle gestioni coinvolte. I nostri numeri sommano invece tutte le pensioni della persona, comprese quelle di reversibilità, sono riferiti al 2025 e vanno letti come un limite superiore.</li>
+    </ul>
+    <h3>Le regole simulate</h3>
+    <ul>
+      <li>Trattamento minimo 2026: 611,85 euro al mese. Regole ordinarie di rivalutazione: 100% fino a 4 volte il minimo, 90% tra 4 e 5 volte, 75% sopra, ciascuna sulla propria parte di assegno.</li>
+      <li>Manovra 2027, articolo 55 del disegno di legge di bilancio (testo presentato alla Camera): sei fasce sull'intero assegno, 100%, 85%, 53%, 47%, 37% e 32%, con la clausola di salvaguardia per chi sta appena sopra una soglia. Il risparmio è la differenza rispetto alle regole ordinarie.</li>
+      <li>Contributo di solidarietà: aliquote per scaglioni sulla pensione annua 2027, dopo la rivalutazione. Contributo 2019-2021: 15% tra 100 e 130mila euro, 25% fino a 200mila, 30% fino a 350mila, 35% fino a 500mila, 40% oltre. Proposta Senato 2018: 6% tra 14 e 20 volte il minimo annuo (111 e 159mila euro nel 2026), 12% fino a 30 volte (239mila), 18% oltre.</li>
+      <li>Dal lordo al netto: per ogni pensionato si ricalcola l'IRPEF 2026 (aliquote 23%, 33% e 43%, detrazione per redditi di pensione dell'art. 13 del TUIR) prima e dopo, e si aggiunge un 2% di addizionali regionali e comunali. Si ipotizza che il pensionato non abbia altri redditi. Il risparmio netto è la perdita lorda meno le minori tasse.</li>
+      <li>Verifica: con l'inflazione al 2,8% usata dal Governo, il simulatore stima per l'articolo 55 un risparmio netto di 926 milioni nel 2027, contro gli 885 della relazione tecnica (+5%), e 3,7 milioni di pensionati toccati, contro i circa 3,5 milioni riportati dalla stampa.</li>
+      <li>Non sono considerati: i pensionati che muoiono o entrano nel sistema durante l'anno, gli effetti sui consumi, le pensioni delle casse dei professionisti escluse da alcune misure, le regole particolari per alcune categorie.</li>
+    </ul>
+    <h3>Le equivalenze per i giovani</h3>
+    <ul>
+      <li>Riscatto agevolato della laurea 2026: 33% del minimale di artigiani e commercianti (18.808 euro), cioè 6.206,64 euro per anno di studio.</li>
+      <li>Bonus giovani 2026 (decreto-legge 62/2026): esonero dei contributi del datore di lavoro fino a 500 euro al mese (650 nella ZES unica), per 12-24 mesi. Usiamo 6.000 euro per un anno.</li>
+      <li>Occupati tra 15 e 34 anni: 5.254mila a dicembre 2025 (1.018mila tra 15 e 24 anni, 4.236mila tra 25 e 34), dati destagionalizzati ISTAT.</li>
+    </ul>
+    <h3>Fonti</h3>
+    <ul>
+      <li><a href="https://servizi2.inps.it/servizi/osservatoristatistici/4/47/o/413" target="_blank" rel="noopener">INPS – Osservatorio sulle prestazioni pensionistiche e i beneficiari, beneficiari totali per classe d'importo, anno 2025</a></li>
+      <li><a href="https://servizi2.inps.it/servizi/osservatoristatistici/api/getAllegato/?idAllegato=1007" target="_blank" rel="noopener">INPS – Statistiche in breve: trattamenti pensionistici e beneficiari al 31 dicembre 2025</a></li>
+      <li><a href="https://documenti.camera.it/leg19/dossier/Pdf/LA0244.pdf" target="_blank" rel="noopener">Camera dei deputati, Servizio Studi – Legge di bilancio 2027, profili di interesse della Commissione Lavoro</a> (relazione tecnica dell'articolo 55)</li>
+      <li><a href="https://www.apensione.it/manovra-2027-e-pensioni-cosa-cambia-davvero-articolo-per-articolo/" target="_blank" rel="noopener">Manovra 2027 e pensioni, articolo per articolo</a> (le sei fasce dell'articolo 55)</li>
+      <li><a href="https://www.edotto.com/articolo/pensioni-2027-cambia-la-rivalutazione-aumenti-ridotti-per-gli-assegni-piu-alti" target="_blank" rel="noopener">Edotto – Ddl Bilancio 2027, rivalutazione delle pensioni</a> (tasso del 2,8% usato dalla relazione tecnica)</li>
+      <li><a href="https://www.pensioniefisco.it/perequazione-pensioni-2027-decreto-gazzetta-ufficiale-aumento-3-2-per-cento" target="_blank" rel="noopener">Decreto 13 novembre 2026 sulla perequazione delle pensioni dal 1° gennaio 2027 (GU n. 274 del 24 novembre 2026)</a></li>
+      <li><a href="https://lazio.cgil.it/2026/01/rivalutazione-pensioni-2026-importi-e-novita/" target="_blank" rel="noopener">Rivalutazione delle pensioni 2026 e trattamento minimo</a></li>
+      <li><a href="https://www.milanofinanza.it/news/pensioni-dal-2027-cambia-la-rivalutazione-ecco-chi-perdera-di-piu-e-quanto-202611061610254119" target="_blank" rel="noopener">Milano Finanza – Pensioni, dal 2027 cambia la rivalutazione</a> (platea di circa 3,5 milioni)</li>
+      <li><a href="https://www.finanza.com/?p=191775" target="_blank" rel="noopener">Rivalutazione 2027, gli emendamenti in discussione</a></li>
+      <li><a href="https://www.cortecostituzionale.it/scheda-pronuncia/2020/234" target="_blank" rel="noopener">Corte costituzionale – sentenza 234/2020</a> e <a href="https://www.cortecostituzionale.it/stampa-pdf-pronuncia/2022/172" target="_blank" rel="noopener">ordinanza 172/2022</a></li>
+      <li><a href="https://cortecostituzionale.it/documenti/comunicatistampa/CC_CS_20250214133611.pdf" target="_blank" rel="noopener">Corte costituzionale – sentenza 19/2025 (comunicato)</a>, <a href="https://www.cortecostituzionale.it/uploads/release/6915b8a4b49ed.pdf" target="_blank" rel="noopener">167/2025</a> e <a href="https://www.cortecostituzionale.it/uploads/release/69e0a456422a9.pdf" target="_blank" rel="noopener">52/2026</a></li>
+      <li><a href="https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2062%20del%2007-05-2019.pdf" target="_blank" rel="noopener">INPS – Circolare 62/2019 sul contributo per le pensioni sopra 100.000 euro</a></li>
+      <li><a href="https://en.ilsole24ore.com/art/pensioni-d-oro-stretta-24mila-assegni-e-tagli-dell-indicizzazione-AEbtvr2G" target="_blank" rel="noopener">Il Sole 24 Ore – Pensioni d'oro, stretta su 24mila assegni</a> (relazione tecnica del 2018)</li>
+      <li><a href="https://www.senato.it/service/PDF/PDFServer/BGT/01360713.pdf" target="_blank" rel="noopener">Senato – Disegno di legge sul contributo di solidarietà a favore delle future pensioni contributive, 25 ottobre 2018</a></li>
+      <li><a href="https://www.itinerariprevidenziali.it/wp-content/uploads/2025/11/Osservazioni-sulla-proposta-di-ricalcolo-delle-pensioni-oltre-4.000-euro-netti-al-mese-o-80.000-euro-lordi-lanno.pdf" target="_blank" rel="noopener">Itinerari Previdenziali – Osservazioni sulla proposta di ricalcolo delle pensioni oltre 4.000 euro netti</a></li>
+      <li><a href="https://www.diritto.it/irpef-2026-aliquote-detrazioni-riduzioni-imposta/" target="_blank" rel="noopener">IRPEF 2026: aliquote e detrazioni</a> e <a href="https://leggeinchiaro.it/detrazioni-pensione-2026-importi/" target="_blank" rel="noopener">detrazione per redditi di pensione</a></li>
+      <li><a href="https://www.pmi.it/servizi/295943/calcolo-riscatto-laurea.html" target="_blank" rel="noopener">Riscatto della laurea agevolato 2026</a></li>
+      <li><a href="https://www.pmi.it/economia/lavoro/494306/bonus-giovani-2026-assunzioni-under-35.html" target="_blank" rel="noopener">Bonus giovani 2026 per le assunzioni di under 35</a></li>
+      <li><a href="https://www.istat.it/wp-content/uploads/2026/01/CS_Occupati-e-disoccupati_DICEMBRE_2025.pdf" target="_blank" rel="noopener">ISTAT – Occupati e disoccupati, dicembre 2025</a></li>
+    </ul>
+  </div>
+</section>
+
+<aside class="pizza" aria-label="Sostieni «L'Italia in numeri»">
+  <p><strong>Ti è stata utile questa pagina?</strong> Le pagine di «L'Italia in numeri» le preparo nel tempo libero, senza pubblicità. Se vuoi sostenerle, puoi offrirmi una pizza.</p>
+  <a href="https://buymeacoffee.com/andrgig" target="_blank" rel="noopener" data-goatcounter-click="pizza-patto-tra-generazioni" data-goatcounter-title="Offrimi una pizza (patto-tra-generazioni)">🍕 Offrimi una pizza</a>
+</aside>
+<footer>Dati aggiornati a dicembre 2026: pensionati al 31 dicembre 2025, regole e proposte in discussione al 2 dicembre 2026. Tutti i calcoli avvengono nel tuo browser. Le stime servono a dare un ordine di grandezza e non sono consulenza previdenziale.</footer>
+</main>
+
+<script>
+/* ================= DATI ================= */
+const TM=611.85,TMA=TM*13;   // trattamento minimo 2026, mensile e annuo
+// INPS, beneficiari totali al 31/12/2025: [da, a, pensionati, reddito annuo in milioni]; importo = reddito annuo/12
+const CL=[[0,250,415985,644],[250,500,1278164,5682],[500,750,1056511,7911],[750,1000,1759129,17839],
+[1000,1250,1165715,15742],[1250,1500,1706063,28066],[1500,1750,1298866,25362],[1750,2000,1417927,32007],
+[2000,2250,1148942,29258],[2250,2500,986877,28095],[2500,3000,1659180,54190],[3000,3500,1081763,41795],
+[3500,4000,523440,23396],[4000,4500,269833,13688],[4500,5000,159024,9037],[5000,null,477654,39739]];
+const NTOT=CL.reduce((s,c)=>s+c[2],0);
+const GROUPS=[['fino a 1.000',[0,1,2,3]],['1.000–1.499',[4,5]],['1.500–1.999',[6,7]],['2.000–2.499',[8,9]],['2.500–2.999',[10]],['3.000–3.999',[11,12]],['4.000–4.999',[13,14]],['5.000 e oltre',[15]]];
+const TAILT=100000/12,TAILB=3,TAIL_LO=4.5,TAIL_HI=2.5; // coda di Pareto sopra 100.000 € l'anno: centrale e intervallo
+const BANDS=[4,5,6,8,10];
+const LAUREA=6206.64,BONUS=6000,GIOVANI=5254000,ADD=0.02;
+const PRESETS={
+  art55:{i:3.2,raf:{on:true,mode:'fasce',rates:[85,53,47,37,32]},con:{on:false,rows:[[100,15],[130,25],[200,30],[350,35],[500,40]],quota:100,anni:1},
+    note:"La proposta del Governo per il 2027 (articolo 55 del disegno di legge di bilancio): sei fasce, percentuale sull'intero assegno. È ancora in discussione in Parlamento."},
+  c2019:{i:3.2,raf:{on:false,mode:'fasce',rates:[85,53,47,37,32]},con:{on:true,rows:[[100,15],[130,25],[200,30],[350,35],[500,40]],quota:100,anni:3},
+    note:"Il contributo applicato dal 2019 al 2021 alle pensioni sopra 100mila euro lordi l'anno. Allora valeva solo per le pensioni dirette con una parte retributiva: qui si applica a tutto il reddito pensionistico, quindi il risultato è un limite superiore."},
+  ddl2018:{i:3.2,raf:{on:false,mode:'fasce',rates:[85,53,47,37,32]},con:{on:true,rows:[[+(14*TMA/1000).toFixed(1),6],[+(20*TMA/1000).toFixed(1),12],[+(30*TMA/1000).toFixed(1),18],[0,0],[0,0]],quota:100,anni:3},
+    note:"Il disegno di legge presentato al Senato nell'ottobre 2018: 6%, 12% e 18% sopra 14, 20 e 30 volte il minimo, per tre anni a pensionato, con il ricavato destinato alle future pensioni dei giovani. Prevedeva il prelievo solo sulla parte retributiva: abbassa la «quota soggetta» per avvicinarti."},
+  libero:{note:"Cambia le percentuali, le soglie e le aliquote come vuoi: i risultati si aggiornano subito."}
+};
+
+/* ================= UTILITÀ ================= */
+const nf=(v,d=0)=>{try{return v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'})}catch(e){return v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})}};
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function tipBox(host){const t=document.createElement('div');t.className='tip';host.appendChild(t);return t;}
+function placeTip(tip,host,x,y){const r=host.getBoundingClientRect();tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let l=x+14;if(l+tw>r.width)l=Math.max(0,x-tw-14);let t=y-th/2;t=Math.max(-8,Math.min(t,r.height-th));tip.style.left=l+'px';tip.style.top=t+'px';}
+function hbar(x,y,w,h,r){r=Math.min(r,h/2,w);if(w<=0)return'';return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`;}
+const money=v=>v>=1e9?nf(v/1e9,2)+' mld':v>=1e6?nf(v/1e6,0)+' mln':nf(v/1e3,0)+' mila';
+const people=v=>v>=1e6?nf(v/1e6,2)+' mln':v>=1e4?nf(Math.round(v/1e3),0)+'mila':nf(Math.round(v/100)*100,0);
+
+/* ================= MOTORE ================= */
+function tailA(L,T,m,b){const mean=a=>{const r=L/T;return L+L/(a-1)*(1-Math.pow(r,a-1))+Math.pow(r,a)*T/(b-1);};
+  let lo=1.0001,hi=40;for(let k=0;k<200;k++){const mid=(lo+hi)/2;if(mean(mid)>m)lo=mid;else hi=mid;}return (lo+hi)/2;}
+function buildPoints(B){const out=[];
+  CL.forEach((c,ci)=>{const [a,b,n,mln]=c,m=mln*1e6/n/12,xs=[];
+    if(b!=null){const K=24,w=b-a,mid=(a+b)/2;let s=6*(m-mid)/w;s=Math.max(-.95,Math.min(.95,s));
+      for(let j=0;j<K;j++){const p=(j+.5)/K,u=Math.abs(s)<1e-9?p:(-(1-s)+Math.sqrt((1-s)*(1-s)+4*s*p))/(2*s);xs.push(a+u*w);}}
+    else{const K=600,al=tailA(a,TAILT,m,B),ST=Math.pow(a/TAILT,al);
+      for(let j=0;j<K;j++){const q=1-(j+.5)/K;xs.push(q>=ST?a*Math.pow(q,-1/al):TAILT*Math.pow(q/ST,-1/B));}}
+    const k=m*xs.length/xs.reduce((s,x)=>s+x,0);xs.forEach(x=>out.push({ci,x:x*k,w:n/xs.length}));});
+  return out;}
+function up26(P25){const T4=4*603.40,T5=5*603.40;return P25+0.014*(Math.min(P25,T4)+0.9*Math.max(0,Math.min(P25,T5)-T4)+0.75*Math.max(0,P25-T5));}
+function irpef(A){let t=0.23*Math.min(A,28000)+0.33*Math.max(0,Math.min(A,50000)-28000)+0.43*Math.max(0,A-50000);
+  let d=A<=8500?1955:A<=28000?700+1255*(28000-A)/19500:A<=50000?700*(50000-A)/22000:0;if(A>25000&&A<=29000)d+=50;return Math.max(0,t-d);}
+function incBase(P,i){const T4=4*TM,T5=5*TM;return i*(Math.min(P,T4)+0.9*Math.max(0,Math.min(P,T5)-T4)+0.75*Math.max(0,P-T5));}
+function incScheme(P,i,rates,mode){const r=[100,...rates].map(v=>v/100);
+  if(mode==='scaglioni'){let inc=i*Math.min(P,BANDS[0]*TM);for(let k=0;k<BANDS.length;k++){const lo=BANDS[k]*TM,hi=k+1<BANDS.length?BANDS[k+1]*TM:Infinity;inc+=i*r[k+1]*Math.max(0,Math.min(P,hi)-lo);}return inc;}
+  let k=0;while(k<BANDS.length&&P>BANDS[k]*TM)k++;
+  let inc=P*i*r[k];if(k>0){const thr=BANDS[k-1]*TM;inc=Math.max(inc,thr*(1+i*r[k-1])-P);}return inc;}
+function contrib(A,rows,quota){let c=0;const rs=rows.filter(r=>r.aliq>0&&r.da>0).sort((a,b)=>a.da-b.da);
+  rs.forEach((r,k)=>{const hi=k+1<rs.length?rs[k+1].da:Infinity;c+=r.aliq/100*Math.max(0,Math.min(A,hi)-r.da);});return c*quota;}
+function simulate(PTS,opt){const i=opt.i,byC=CL.map(()=>({n:0,lossR:0,lossC:0,touched:0}));let G=0,N=0,T=0,GR=0,GC=0,TR=0,TC=0;
+  for(const p of PTS){const P=up26(p.x*12/13),Ab=13*(P+incBase(P,i));let lr=0,lc=0;
+    if(opt.raf.on){lr=13*(incBase(P,i)-incScheme(P,i,opt.raf.rates,opt.raf.mode));if(lr<0)lr=0;}
+    if(opt.con.on)lc=contrib(Ab-lr,opt.con.rows,opt.con.quota);
+    const l=lr+lc,c=byC[p.ci];c.n+=p.w;
+    if(l>0.5){const net=l-(irpef(Ab)-irpef(Ab-l))-ADD*l;G+=l*p.w;N+=net*p.w;GR+=lr*p.w;GC+=lc*p.w;T+=p.w;if(lr>0.5)TR+=p.w;if(lc>0.5)TC+=p.w;
+      c.lossR+=lr*p.w;c.lossC+=lc*p.w;c.touched+=p.w;}}
+  return {G,N,T,GR,GC,TR,TC,byC};}
+const PTS=buildPoints(TAILB),PTS_LO=buildPoints(TAIL_LO),PTS_HI=buildPoints(TAIL_HI);
+
+/* ================= GRAFICO: DOVE SONO I SOLDI ================= */
+function renderSoldi(){
+  const host=document.getElementById('chartSoldi');host.innerHTML='';
+  const ST=CL.reduce((s,c)=>s+c[3],0),W=host.clientWidth||700,sm=W<560;
+  const rows=GROUPS.map(([l,ix])=>{const n=ix.reduce((s,i)=>s+CL[i][2],0),r=ix.reduce((s,i)=>s+CL[i][3],0);return {l,n,r,sp:100*n/NTOT,ss:100*r/ST};});
+  const bh=12,gap=3,lab=sm?18:0,rowH=lab+bh*2+gap+14,m={l:sm?0:110,r:46,t:20,b:4},H=m.t+m.b+rows.length*rowH;
+  const max=30,xS=v=>m.l+v/max*(W-m.l-m.r);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Quota di pensionati e quota di spesa per fascia di pensione mensile lorda, 2025'},host);
+  [0,10,20,30].forEach(t=>{el('line',{x1:xS(t),x2:xS(t),y1:m.t-4,y2:H-m.b,style:`stroke:${t?'var(--grid)':'var(--axis)'}`},svg);el('text',{x:xS(t),y:12,'text-anchor':'middle'},svg).textContent=t+'%';});
+  const tip=tipBox(host);
+  rows.forEach((d,k)=>{const y0=m.t+k*rowH;
+    if(sm)el('text',{x:6,y:y0+12,style:'fill:var(--text-primary);font-size:13px;paint-order:stroke;stroke:var(--surface-1);stroke-width:4px'},svg).textContent=d.l+' €';
+    else el('text',{x:m.l-10,y:y0+bh+4,'text-anchor':'end',style:'fill:var(--text-primary);font-size:13px'},svg).textContent=d.l+' €';
+    [[d.sp,'var(--base)',0],[d.ss,'var(--s1)',1]].forEach(([v,c,j])=>{const y=y0+lab+j*(bh+gap);
+      el('path',{d:hbar(m.l,y,xS(v)-m.l,bh,3),style:`fill:${c}`},svg);
+      el('text',{x:xS(v)+5,y:y+bh-2,style:'fill:var(--text-primary);font-weight:600;font-size:12px'},svg).textContent=nf(v,1)+'%';});
+    const hit=el('rect',{x:0,y:y0,width:W,height:rowH-6,fill:'transparent'},svg);
+    const show=()=>{const r=svg.getBoundingClientRect();tip.innerHTML=`<b>${d.l} € lordi al mese</b><div class="row"><span><i class="sw" style="background:var(--base)"></i>Pensionati</span><span>${people(d.n)} · ${nf(d.sp,1)}%</span></div><div class="row"><span><i class="sw" style="background:var(--s1)"></i>Spesa</span><span>${nf(d.r/1000,1)} mld · ${nf(d.ss,1)}%</span></div><div class="row"><span>Media a testa</span><span>${nf(d.r*1e6/d.n/12,0)} € al mese</span></div>`;
+      placeTip(tip,host,xS(Math.max(d.sp,d.ss))*r.width/W,(y0+rowH/2)*r.height/H);};
+    hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  });
+}
+
+/* ================= SIMULATORE: INTERFACCIA ================= */
+const $=id=>document.getElementById(id);
+function buildInputs(){
+  const lab=['oltre 4 volte il minimo','oltre 5 volte','oltre 6 volte','oltre 8 volte','oltre 10 volte'];
+  $('rateRows').innerHTML=BANDS.map((b,k)=>`<tr><td>${lab[k]}<br><small class="muted">${nf(b*TM,0)} € al mese</small></td><td><input type="number" id="r${k}" min="0" max="100" step="1" aria-label="Percentuale riconosciuta ${lab[k]}"></td></tr>`).join('');
+  $('conRows').innerHTML=[0,1,2,3,4].map(k=>`<tr><td><input type="number" id="cd${k}" min="0" step="1" aria-label="Soglia ${k+1} in migliaia di euro l'anno"></td><td><input type="number" id="ca${k}" min="0" max="100" step="1" aria-label="Aliquota ${k+1}"></td><td><small class="muted" id="cm${k}"></small></td></tr>`).join('');
+}
+function setPreset(key){
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===key));
+  const p=PRESETS[key];$('presetNote').textContent=p.note;
+  if(key!=='libero'){
+    $('inf').value=p.i;$('rafOn').checked=p.raf.on;$('rafMode').value=p.raf.mode;p.raf.rates.forEach((v,k)=>$('r'+k).value=v);
+    $('conOn').checked=p.con.on;p.con.rows.forEach((r,k)=>{$('cd'+k).value=r[0]||'';$('ca'+k).value=r[1]||'';});
+    $('quota').value=p.con.quota;$('anni').value=p.con.anni;}
+  run();
+}
+function readOpt(){
+  const v=id=>{const x=parseFloat($(id).value);return isFinite(x)?x:0;};
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  return {i:clamp(v('inf'),0,15)/100,
+    raf:{on:$('rafOn').checked,mode:$('rafMode').value,rates:[0,1,2,3,4].map(k=>clamp(v('r'+k),0,100))},
+    con:{on:$('conOn').checked,rows:[0,1,2,3,4].map(k=>({da:Math.max(0,v('cd'+k))*1000,aliq:clamp(v('ca'+k),0,100)})),quota:clamp(v('quota'),0,100)/100},
+    anni:Math.round(clamp(v('anni'),1,10))};
+}
+function run(){
+  const o=readOpt();
+  $('leverR').classList.toggle('off',!o.raf.on);$('leverC').classList.toggle('off',!o.con.on);
+  [0,1,2,3,4].forEach(k=>{const d=o.con.rows[k].da;$('cm'+k).textContent=d>0?nf(d/13,0)+' €':'';});
+  $('anniWarn').hidden=!(o.con.on&&o.anni>3);
+  const r=simulate(PTS,o);
+  let lo=null,hi=null;
+  if(o.con.on&&r.GC>0){lo=simulate(PTS_LO,o);hi=simulate(PTS_HI,o);}
+  const rng=(f,fmt)=>{if(!lo)return'';const a=Math.min(f(lo),f(hi)),b=Math.max(f(lo),f(hi));if(b-a<0.04*f(r))return'';return `<div class="range">tra ${fmt(a)} e ${fmt(b)} a seconda delle ipotesi sopra 5.000 €</div>`;};
+  const avg=r.T?r.G/r.T:0;
+  let k=`<div class="card kpi"><div class="label">Perdita lorda dei pensionati</div><div class="value">${money(r.G)}</div><div class="note">nel primo anno</div>${rng(x=>x.G,money)}</div>`+
+    `<div class="card kpi"><div class="label">Risparmio netto per lo Stato</div><div class="value">${money(r.N)}</div><div class="note">dopo le minori tasse pagate dai pensionati</div>${rng(x=>x.N,money)}</div>`+
+    `<div class="card kpi"><div class="label">Pensionati toccati</div><div class="value">${people(r.T)}</div><div class="note">${nf(100*r.T/NTOT,1)}% dei pensionati</div>${rng(x=>x.T,people)}</div>`+
+    `<div class="card kpi"><div class="label">Perdita media di chi è toccato</div><div class="value">${nf(avg,0)} €</div><div class="note">lordi l'anno, circa ${nf(avg/13,0)} € al mese</div></div>`;
+  $('kpiOut').innerHTML=k;
+  const notes=[];
+  if(o.con.on&&r.GC>0&&o.anni>1)notes.push(`Il contributo vale ogni anno per ${o.anni} anni: in tutto circa <strong>${money(r.N*(r.GC/(r.G||1))*o.anni)}</strong> netti, se i pensionati restano gli stessi.`);
+  if(o.raf.on&&r.GR>0)notes.push(`La stretta sulla rivalutazione non si recupera: anche negli anni successivi le pensioni restano più basse, quindi il risparmio continua.`);
+  if(!(o.raf.on||o.con.on))notes.push('Attiva almeno una delle due leve.');
+  $('tailWarn').innerHTML=notes.join(' ');$('tailWarn').hidden=!notes.length;
+  renderLoss(r);
+  const net=Math.max(0,r.N);
+  $('eqOut').innerHTML=`<div class="card"><span>Anni di laurea riscattati gratis</span><b>${people(net/LAUREA)}</b><span>a 6.206,64 € l'uno</span></div>`+
+    `<div class="card"><span>Assunzioni di under 35 senza contributi per un anno</span><b>${people(net/BONUS)}</b><span>al tetto del bonus giovani, 500 € al mese</span></div>`+
+    `<div class="card"><span>In più sul conto pensione di ogni occupato under 35</span><b>${nf(net/GIOVANI,0)} € l'anno</b><span>su 5,25 milioni di giovani che lavorano</span></div>`;
+  lastRes=r;
+}
+let lastRes=null;
+function renderLoss(r){
+  r=r||lastRes;if(!r)return;
+  const host=$('chartLoss');host.innerHTML='';
+  const idx=[8,9,10,11,12,13,14,15],W=host.clientWidth||700,sm=W<560;
+  const lab=i=>CL[i][1]?nf(CL[i][0],0)+'–'+nf(CL[i][1]-1,0)+' €':nf(CL[i][0],0)+' € e oltre';
+  const rows=idx.map(i=>{const c=r.byC[i];return {i,l:lab(i),R:c.n?c.lossR/c.n:0,C:c.n?c.lossC/c.n:0,t:c.n?c.touched/c.n:0,touched:c.touched,n:c.n,avgT:c.touched?(c.lossR+c.lossC)/c.touched:0};});
+  const vmax=Math.max(50,...rows.map(d=>d.R+d.C));
+  const step=[100,200,250,500,1000,2000,2500,5000,10000,20000].find(s=>vmax/s<=5)||50000,max=Math.ceil(vmax/step)*step;
+  const bh=18,labH=sm?18:0,rowH=labH+bh+12,m={l:sm?0:130,r:sm?70:96,t:20,b:4},H=m.t+m.b+rows.length*rowH,xS=v=>m.l+v/max*(W-m.l-m.r);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Perdita media annua per pensionato per fascia di reddito pensionistico'},host);
+  for(let t=0;t<=max+1e-9;t+=step){el('line',{x1:xS(t),x2:xS(t),y1:m.t-4,y2:H-m.b,style:`stroke:${t?'var(--grid)':'var(--axis)'}`},svg);
+    if(!sm||t%(step*2)===0||t===max)el('text',{x:xS(t),y:12,'text-anchor':'middle'},svg).textContent=nf(t,0)+' €';}
+  const tip=tipBox(host);
+  rows.forEach((d,k)=>{const y0=m.t+k*rowH,y=y0+labH;
+    if(sm)el('text',{x:6,y:y0+12,style:'fill:var(--text-primary);font-size:13px;paint-order:stroke;stroke:var(--surface-1);stroke-width:4px'},svg).textContent=d.l;
+    else el('text',{x:m.l-10,y:y+bh-5,'text-anchor':'end',style:'fill:var(--text-primary);font-size:13px'},svg).textContent=d.l;
+    const wR=xS(d.R)-m.l,wC=xS(d.R+d.C)-xS(d.R);
+    if(wR>0.5)el('path',{d:wC>0.5?`M${m.l},${y}H${m.l+wR}V${y+bh}H${m.l}Z`:hbar(m.l,y,wR,bh,3),style:'fill:var(--s1)'},svg);
+    if(wC>0.5)el('path',{d:hbar(m.l+Math.max(0,wR),y,wC,bh,3),style:'fill:var(--s2)'},svg);
+    el('text',{x:xS(d.R+d.C)+6,y:y+bh-5,style:'fill:var(--text-primary);font-weight:600;font-size:12px'},svg).textContent=nf(d.R+d.C,0)+' €'+(d.t>0&&d.t<0.995?` (${nf(100*d.t,0)}%)`:d.t===0?'':'');
+    const hit=el('rect',{x:0,y:y0,width:W,height:rowH-4,fill:'transparent'},svg);
+    const show=()=>{const rc=svg.getBoundingClientRect();
+      tip.innerHTML=`<b>${d.l} lordi al mese</b><div class="row"><span>Pensionati nella fascia</span><span>${people(d.n)}</span></div><div class="row"><span>Toccati</span><span>${people(d.touched)} · ${nf(100*d.t,0)}%</span></div>`+
+        (d.R>0?`<div class="row"><span><i class="sw" style="background:var(--s1)"></i>Rivalutazione</span><span>${nf(d.R,0)} € in media</span></div>`:'')+
+        (d.C>0?`<div class="row"><span><i class="sw" style="background:var(--s2)"></i>Contributo</span><span>${nf(d.C,0)} € in media</span></div>`:'')+
+        (d.touched?`<div class="row"><span>Chi è toccato perde</span><span>${nf(d.avgT,0)} € l'anno</span></div>`:'');
+      placeTip(tip,host,Math.min(xS(d.R+d.C),W-200)*rc.width/W,(y+bh/2)*rc.height/H);};
+    hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  });
+}
+
+/* ================= AVVIO ================= */
+function renderAllCharts(){renderSoldi();renderLoss();}
+$('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderAllCharts,120)});
+const links=[...document.querySelectorAll('nav.menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+buildInputs();
+document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>setPreset(b.dataset.p)));
+document.querySelectorAll('#simula input, #simula select').forEach(x=>x.addEventListener('input',()=>{
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==='libero'));$('presetNote').textContent=PRESETS.libero.note;run();}));
+renderSoldi();setPreset('art55');
+</script>
+<script data-goatcounter="https://andrgig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
