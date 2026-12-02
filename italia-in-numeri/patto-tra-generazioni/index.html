@@ -111,6 +111,15 @@ label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--
 .eq .card{padding:14px 16px}
 .eq b{display:block;font-size:22px;line-height:1.2;margin:2px 0}
 .eq span{font-size:13px;color:var(--text-secondary)}
+.plain{background:var(--surface-1);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:16px 0 0}
+.plain h3{margin:0 0 8px}
+.plain ul{margin:0;padding-left:18px}.plain li{margin:0 0 6px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}
+.gloss div{font-size:14px;color:var(--text-secondary)}.gloss b{display:block;font-size:15px;color:var(--text-primary)}
+.mycalc{background:var(--surface-2);border-radius:12px;padding:14px 16px;margin:14px 0 0}
+.mycalc .ctlrow{margin:0 0 8px}
+.mycalc p{margin:0;font-size:15px}
+.steps{margin:0 0 14px;padding-left:20px;font-size:14px;color:var(--text-secondary)}
 .pizza{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:36px 0 12px;padding:18px 20px;border:1px solid var(--border,var(--line,#ddd));border-radius:12px;background:var(--surface-1,transparent)}
 .pizza p{margin:0;flex:1 1 340px;font-size:15px;line-height:1.55;color:var(--text-secondary,var(--mute,inherit))}
 .pizza p strong{color:var(--text-primary,var(--ink,inherit))}
@@ -142,20 +151,40 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
 <main>
 <section id="sintesi">
   <h1>Il patto tra generazioni: quanto possono dare le pensioni di oggi</h1>
-  <p class="lead">Chiedere qualcosa alle pensioni più alte per aiutare i giovani, che avranno pensioni calcolate solo sui contributi e spesso carriere discontinue, è un'idea che torna a ogni legge di bilancio. Qui vediamo quanto renderebbe davvero, quanti pensionati toccherebbe e quali limiti ha fissato la Corte costituzionale. Poi puoi provare le tue regole nel simulatore.</p>
+  <p class="lead">I giovani avranno pensioni calcolate solo sui contributi versati, e molti hanno lavori discontinui. Per questo a ogni legge di bilancio torna un'idea: chiedere qualcosa alle pensioni più alte per aiutare chi viene dopo. Qui vediamo quanto si raccoglierebbe davvero, a quanti pensionati toccherebbe e cosa permette la Corte costituzionale. Poi puoi provare le tue regole nel simulatore.</p>
   <p class="sub" style="font-size:14px">Questa pagina continua <a href="../inverno-demografico-pensioni/#totale">«Inverno demografico e pensioni»</a>, dove abbiamo visto quanto costano ancora le regole del vecchio calcolo retributivo.</p>
   <div class="grid kpis">
     <div class="card kpi"><div class="label">Pensionati in Italia a fine 2025</div><div class="value">16,4 mln</div><div class="note">Ricevono in tutto 372 miliardi l'anno di pensioni lorde (dati INPS)</div></div>
     <div class="card kpi"><div class="label">Chi prende più di 3.000 € lordi al mese</div><div class="value">15%</div><div class="note">dei pensionati, ma riceve il <strong>34%</strong> della spesa</div></div>
-    <div class="card kpi"><div class="label">Stretta sulla rivalutazione nella manovra 2027</div><div class="value">885 mln</div><div class="note">Risparmio netto stimato dal Governo per ciascun anno dal 2027 al 2029. Riguarda le pensioni sopra 2.447 € lordi al mese</div></div>
-    <div class="card kpi"><div class="label">Contributo sulle pensioni sopra 100mila € (2019-2021)</div><div class="value">76 mln</div><div class="note">Risparmio netto stimato per il 2019 su 24.287 pensioni. È durato tre anni</div></div>
+    <div class="card kpi"><div class="label">Aumenti più bassi nella manovra 2027</div><div class="value">885 mln</div><div class="note">Quanto risparmierebbe lo Stato ogni anno dal 2027 al 2029, secondo il Governo. Riguarda le pensioni sopra 2.447 € lordi al mese</div></div>
+    <div class="card kpi"><div class="label">Prelievo sulle pensioni sopra 100mila € l'anno (2019-2021)</div><div class="value">76 mln</div><div class="note">Quanto ha risparmiato lo Stato nel 2019, secondo le stime: 24.287 pensioni toccate. È durato tre anni</div></div>
   </div>
-  <div class="callout"><strong>In sintesi.</strong> Toccare solo le pensioni più alte rende poco, decine o al massimo poche centinaia di milioni l'anno. Per arrivare a un miliardo bisogna coinvolgere milioni di pensionati con assegni medi e medio-alti, come fa la stretta sulla rivalutazione proposta per il 2027. In tutti e due i casi lo Stato incassa poco più della metà di quanto perdono i pensionati, perché su una pensione più bassa si pagano anche meno tasse.</div>
+  <div class="plain">
+    <h3>In parole semplici</h3>
+    <ul>
+      <li>Le pensioni davvero alte sono poche. Tagliare solo quelle porta pochi soldi: al massimo qualche centinaio di milioni l'anno.</li>
+      <li>Per arrivare a circa un miliardo bisogna toccare milioni di pensioni medie. È quello che propone la manovra 2027: chi prende più di 2.447 euro lordi al mese avrebbe un aumento più basso per l'inflazione.</li>
+      <li>Lo Stato incassa poco più della metà di quello che perdono i pensionati, perché su una pensione più bassa si pagano anche meno tasse.</li>
+      <li>La Corte costituzionale ammette entrambe le strade, ma con dei limiti: un prelievo deve essere temporaneo e i soldi devono restare al sistema delle pensioni.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Le parole che servono</h3>
+    <div class="gloss">
+      <div><b>Rivalutazione (o perequazione)</b>L'aumento che ogni gennaio adegua le pensioni all'inflazione.</div>
+      <div><b>Raffreddamento</b>Quando alle pensioni più alte si riconosce solo una parte di quell'aumento.</div>
+      <div><b>Contributo di solidarietà</b>Un prelievo temporaneo sulla parte di pensione che supera una certa soglia.</div>
+      <div><b>Trattamento minimo</b>La pensione minima INPS: 611,85 euro al mese nel 2026. Le soglie si contano in «volte il minimo».</div>
+      <div><b>Lordo e netto</b>Il lordo è prima delle tasse, il netto è quello che arriva sul conto.</div>
+      <div><b>Retributivo e contributivo</b>Il vecchio calcolo, sugli ultimi stipendi, e quello di oggi, su quanto si è versato.</div>
+      <div><b>Relazione tecnica</b>Il documento con cui il Governo stima quanto costa o fa risparmiare una legge.</div>
+    </div>
+  </div>
 </section>
 
 <section id="soldi">
   <h2>Dove sono i soldi delle pensioni</h2>
-  <p class="sub">I 16,4 milioni di pensionati divisi per fascia di reddito pensionistico mensile: per ogni fascia, la quota dei pensionati e la quota della spesa. Il reddito comprende tutte le pensioni della stessa persona (per esempio la sua pensione più quella di reversibilità) ed è il totale dell'anno diviso 12, quindi include la tredicesima.</p>
+  <p class="sub">I 16,4 milioni di pensionati divisi per quanto prendono al mese. Per ogni fascia, la barra grigia dice quanti sono e quella blu quanta parte dei soldi ricevono. Si sommano tutte le pensioni della stessa persona, per esempio la sua e quella di reversibilità, e anche la tredicesima: per questo l'importo è il totale dell'anno diviso 12.</p>
   <div class="card">
     <div class="legend"><span><i style="background:var(--base)"></i>Quota dei pensionati</span><span><i style="background:var(--s1)"></i>Quota della spesa</span></div>
     <div class="chart" id="chartSoldi"></div>
@@ -199,35 +228,35 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
 
 <section id="leve">
   <h2>Le due leve, e i limiti fissati dalla Corte</h2>
-  <p class="sub">Negli ultimi anni i governi hanno usato due strumenti diversi. La Corte costituzionale li ha esaminati entrambi più volte e ha indicato a quali condizioni sono ammessi.</p>
+  <p class="sub">Per chiedere qualcosa ai pensionati, negli ultimi anni i governi hanno usato due strumenti. La Corte costituzionale li ha esaminati più volte e ha detto a quali condizioni si possono usare.</p>
   <div class="grid two">
     <div class="card">
-      <h3><span class="sw-s2"></span> Il contributo di solidarietà</h3>
-      <p style="margin:0 0 10px">Si toglie una percentuale della pensione sopra una certa soglia, per un periodo limitato. È stato applicato nel 2014-2016 alle pensioni oltre 14 volte il minimo e nel 2019-2021 a quelle <strong>sopra 100mila euro lordi l'anno</strong>, con aliquote dal 15% al 40%.</p>
+      <h3><span class="sw-s2"></span> 1. Un prelievo temporaneo (contributo di solidarietà)</h3>
+      <p style="margin:0 0 10px">Per qualche anno si trattiene una percentuale della parte di pensione che supera una soglia. È stato applicato nel 2014-2016 alle pensioni oltre 14 volte il minimo e nel 2019-2021 a quelle <strong>sopra 100mila euro lordi l'anno</strong>, con aliquote dal 15% al 40%.</p>
       <p style="margin:0 0 8px">Cosa ha detto la Corte (sentenza 234/2020):</p>
       <ul class="tight">
-        <li>il prelievo è legittimo se è una misura di solidarietà interna al sistema pensionistico: i risparmi restano alla previdenza, non vanno nel bilancio generale;</li>
-        <li>deve essere temporaneo: la durata di cinque anni prevista nel 2019 è stata giudicata eccessiva e il contributo si è fermato dopo tre anni, a fine 2021;</li>
-        <li>a favore del contributo del 2019 la Corte ha considerato che fosse progressivo e che non facesse scendere nessun assegno sotto la soglia di partenza.</li>
+        <li>è ammesso se i soldi restano al sistema delle pensioni e non finiscono nel bilancio generale dello Stato;</li>
+        <li>deve durare poco: i cinque anni previsti nel 2019 sono stati giudicati troppi, e il prelievo si è fermato dopo tre anni, a fine 2021;</li>
+        <li>per il prelievo del 2019 la Corte ha apprezzato che chiedesse di più a chi prende di più e che nessuna pensione scendesse sotto i 100mila euro.</li>
       </ul>
     </div>
     <div class="card">
-      <h3><span class="sw-s1"></span> Il raffreddamento della rivalutazione</h3>
-      <p style="margin:0 0 10px">Ogni gennaio le pensioni crescono con l'inflazione. Con le regole ordinarie l'aumento è pieno fino a 4 volte il minimo, del 90% tra 4 e 5 volte e del 75% sopra, ciascuno sulla propria parte di assegno. Il «raffreddamento» riduce queste percentuali per le pensioni più alte.</p>
+      <h3><span class="sw-s1"></span> 2. Aumenti più bassi per l'inflazione (raffreddamento)</h3>
+      <p style="margin:0 0 10px">Ogni gennaio le pensioni aumentano per recuperare l'inflazione. Con le regole normali l'aumento è pieno fino a 4 volte la pensione minima, cioè 2.447 euro lordi al mese; sulla parte che supera questa cifra è un po' più basso. Il «raffreddamento» riduce ancora l'aumento per le pensioni più alte.</p>
       <p style="margin:0 0 8px">Cosa ha detto la Corte:</p>
       <ul class="tight">
-        <li>le strette del 2023 e del 2024 sono legittime (sentenze 19/2025 e 52/2026), anche con il calcolo «a blocchi» sull'intero assegno;</li>
-        <li>non è un'imposta (167/2025) e la Costituzione non obbliga ad adeguare ogni anno tutte le pensioni all'inflazione;</li>
+        <li>gli aumenti ridotti del 2023 e del 2024 sono legittimi (sentenze 19/2025 e 52/2026), anche se la riduzione valeva su tutta la pensione;</li>
+        <li>non è una tassa (167/2025), e la Costituzione non obbliga ad adeguare ogni anno tutte le pensioni all'inflazione;</li>
         <li>la Corte ha però chiesto al legislatore regole più stabili, invece di interventi ripetuti.</li>
       </ul>
     </div>
   </div>
-  <div class="callout"><strong>La differenza che conta.</strong> Il contributo toglie una parte dell'assegno per qualche anno, poi la pensione torna intera. Il raffreddamento toglie poco ogni anno, ma la perdita non si recupera: gli aumenti degli anni seguenti si calcolano sull'importo già più basso. Per questo la relazione tecnica della manovra 2027 stima risparmi anche dopo il 2027: 885 milioni netti l'anno fino al 2029 e ancora 801 milioni nel 2036.</div>
+  <div class="callout"><strong>La differenza che conta.</strong> Il prelievo toglie una parte della pensione per qualche anno, poi la pensione torna intera. L'aumento ridotto toglie poco, ma per sempre: gli aumenti degli anni dopo partono da una pensione già più bassa. Per questo la relazione tecnica della manovra 2027 stima risparmi anche dopo il 2027: 885 milioni netti l'anno fino al 2029 e ancora 801 milioni nel 2036.</div>
   <div class="card" style="margin-top:16px">
     <h3>La manovra 2027: cosa propone l'articolo 55</h3>
-    <p style="margin:0 0 10px">Per il solo 2027 il disegno di legge di bilancio torna al meccanismo del 2023: la percentuale della fascia in cui cade la pensione si applica <strong>a tutto l'assegno</strong>, non solo alla parte sopra la soglia. Con l'inflazione al 3,2% fissata dal decreto di novembre 2026:</p>
+    <p style="margin:0 0 10px">Nel 2027 le pensioni dovrebbero aumentare del 3,2% per l'inflazione. Il Governo propone di dare l'aumento pieno solo a chi prende fino a 2.447 euro lordi al mese. Gli altri avrebbero solo una parte dell'aumento, tanto più piccola quanto più alta è la pensione, e calcolata <strong>su tutta la pensione</strong>, non solo sulla parte sopra la soglia:</p>
     <div class="tablewrap"><table>
-      <thead><tr><th>Pensione lorda mensile 2026 (13 mensilità)</th><th>Rivalutazione riconosciuta</th><th>Aumento 2027</th><th>Con le regole ordinarie</th></tr></thead>
+      <thead><tr><th>Pensione lorda mensile 2026 (13 mensilità)</th><th>Parte dell'aumento</th><th>Aumento 2027</th><th>Con le regole di oggi</th></tr></thead>
       <tbody>
         <tr><td>fino a 2.447 € (4 volte il minimo)</td><td>100%</td><td>3,2%</td><td>3,2%</td></tr>
         <tr><td>2.447–3.059 € (4-5 volte)</td><td>85%</td><td>2,72%</td><td>da 3,20% a 3,14%</td></tr>
@@ -238,13 +267,17 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
       </tbody>
     </table></div>
     <p class="cap" style="margin-top:10px">Chi sta appena sopra una soglia ha una clausola di salvaguardia: non può finire sotto chi sta appena sotto. Il testo è ancora all'esame del Parlamento, che deve approvarlo entro il 31 dicembre, e sono stati proposti emendamenti per alzare la soglia della rivalutazione piena.</p>
-    <p style="margin:10px 0 0">Quasi tutto il risparmio viene dall'applicare la percentuale <strong>all'intero assegno</strong>. Secondo il simulatore, con le stesse percentuali applicate solo alla parte sopra ogni soglia, come nelle regole ordinarie, il risparmio netto del 2027 scenderebbe da circa 1,06 miliardi a circa 180 milioni.</p>
+    <p style="margin:10px 0 0">Quasi tutto il risparmio viene dall'applicare la percentuale <strong>all'intero assegno</strong>. Secondo il simulatore, con le stesse percentuali applicate solo alla parte sopra ogni soglia, come nelle regole di oggi, il risparmio netto del 2027 scenderebbe da circa 1,06 miliardi a circa 180 milioni.</p>
+    <div class="mycalc">
+      <div class="ctlrow"><label for="myP"><strong>E sulla tua pensione?</strong> Pensione lorda al mese nel 2026 (€)</label><input type="number" id="myP" min="0" step="50" value="3000"></div>
+      <p id="myOut" aria-live="polite">Con 2.500 € lordi al mese si perderebbero circa 150 € lordi l'anno; con 3.500 € circa 610; con 5.000 € circa 1.080.</p>
+    </div>
   </div>
 </section>
 
 <section id="simula">
   <h2>Prova tu: cosa succede se…</h2>
-  <p class="sub">Parti da una delle proposte reali o costruisci la tua. Il calcolo usa i 16,4 milioni di pensionati INPS divisi per fascia, l'IRPEF 2026 e l'inflazione che scegli. I risultati sono per un anno.</p>
+  <p class="sub">Parti da una proposta vera o costruisci la tua. Il calcolo usa i 16,4 milioni di pensionati INPS, le tasse del 2026 e l'inflazione che scegli. I risultati valgono per un anno.</p>
   <div class="card">
     <div class="presetbar"><span class="lbl">Parti da:</span>
       <div class="seg" id="presets" role="group" aria-label="Scenari">
@@ -255,11 +288,12 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
       </div>
     </div>
     <p class="preset-note" id="presetNote"></p>
+    <ol class="steps"><li>Scegli uno scenario qui sopra.</li><li>Guarda i risultati sotto i riquadri.</li><li>Se vuoi, cambia i numeri: i risultati si aggiornano subito.</li></ol>
     <div class="ctlrow"><label for="inf">Inflazione da recuperare nel 2027 (%)</label><input type="number" id="inf" min="0" max="15" step="0.1" value="3.2"><small class="muted">3,2% è il tasso provvisorio fissato dal decreto di novembre 2026</small></div>
     <div class="levers">
       <div class="card lever" id="leverR" style="box-shadow:none">
-        <h3><label class="switch"><input type="checkbox" id="rafOn" checked> <span class="sw-s1"></span> Raffreddamento della rivalutazione</label></h3>
-        <p class="desc">Percentuale dell'inflazione riconosciuta a chi supera ogni soglia. Sotto 4 volte il minimo resta il 100%.</p>
+        <h3><label class="switch"><input type="checkbox" id="rafOn" checked> <span class="sw-s1"></span> Aumenti più bassi per l'inflazione</label></h3>
+        <p class="desc">Quanta parte dell'aumento per l'inflazione riceve chi supera ogni soglia. Fino a 2.447 € al mese resta il 100%.</p>
         <div class="body">
           <label class="ctl">Come si applica
             <select id="rafMode">
@@ -267,16 +301,16 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
               <option value="scaglioni">A scaglioni, solo sopra la soglia</option>
             </select>
           </label>
-          <table class="ratetab"><thead><tr><th>Pensione lorda mensile</th><th>% riconosciuta</th></tr></thead><tbody id="rateRows"></tbody></table>
+          <table class="ratetab"><thead><tr><th>Pensione lorda mensile</th><th>% dell'aumento</th></tr></thead><tbody id="rateRows"></tbody></table>
         </div>
       </div>
       <div class="card lever" id="leverC" style="box-shadow:none">
-        <h3><label class="switch"><input type="checkbox" id="conOn"> <span class="sw-s2"></span> Contributo di solidarietà</label></h3>
-        <p class="desc">Percentuale trattenuta sulla parte di pensione annua che supera ogni soglia (somma di tutte le pensioni della persona).</p>
+        <h3><label class="switch"><input type="checkbox" id="conOn"> <span class="sw-s2"></span> Prelievo sulle pensioni alte</label></h3>
+        <p class="desc">Percentuale trattenuta sulla parte di pensione annua che supera ogni soglia (contributo di solidarietà).</p>
         <div class="body">
           <table class="ratetab"><thead><tr><th>Sopra (mila € lordi l'anno)</th><th>Aliquota %</th><th>≈ € al mese</th></tr></thead><tbody id="conRows"></tbody></table>
-          <div class="ctlrow" style="margin-top:10px"><label for="quota">Quota della pensione soggetta (%)</label><input type="number" id="quota" min="0" max="100" step="5" value="100"></div>
-          <p class="cap" style="margin:-6px 0 10px">Con 100% il prelievo vale su tutto l'assegno. La proposta del 2018 lo limitava alla parte calcolata col retributivo, che i dati pubblici non permettono di separare: abbassa la quota per simularlo.</p>
+          <div class="ctlrow" style="margin-top:10px"><label for="quota">Parte della pensione su cui si applica (%)</label><input type="number" id="quota" min="0" max="100" step="5" value="100"></div>
+          <p class="cap" style="margin:-6px 0 10px">Con 100% il prelievo vale su tutta la pensione. La proposta del 2018 lo limitava alla parte calcolata col vecchio sistema retributivo, che nei dati pubblici non si vede: abbassa la percentuale per simularlo.</p>
           <div class="ctlrow"><label for="anni">Durata (anni)</label><input type="number" id="anni" min="1" max="10" step="1" value="3"></div>
           <div class="warn" id="anniWarn" hidden>Nel 2020 la Corte costituzionale ha giudicato troppo lunga la durata di cinque anni del contributo 2019 e lo ha fermato dopo tre.</div>
         </div>
@@ -288,7 +322,7 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
       <div class="warn" id="tailWarn" hidden></div>
       <h3 style="margin:22px 0 4px">Quanto perde in media un pensionato, fascia per fascia</h3>
       <p class="cap" style="margin:0 0 8px">Euro lordi l'anno, media su tutti i pensionati della fascia · tra parentesi la quota di pensionati toccati</p>
-      <div class="legend"><span><i style="background:var(--s1)"></i>Rivalutazione più bassa</span><span><i style="background:var(--s2)"></i>Contributo di solidarietà</span></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Aumento più basso</span><span><i style="background:var(--s2)"></i>Prelievo</span></div>
       <div class="chart" id="chartLoss"></div>
       <h3 style="margin:22px 0 4px">A cosa equivale ogni anno il risparmio netto</h3>
       <p class="cap" style="margin:0">Solo per dare l'ordine di grandezza: sono equivalenze aritmetiche, non proposte.</p>
@@ -297,7 +331,7 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
     <noscript><p class="warn">Il simulatore richiede JavaScript. I risultati dei quattro scenari sono nella tabella qui sotto.</p></noscript>
     <details><summary>Risultati degli scenari (tabella)</summary>
       <div class="tablewrap"><table>
-        <thead><tr><th>Scenario (inflazione 3,2%)</th><th>Pensionati toccati</th><th>Perdita lorda dei pensionati</th><th>Risparmio netto per lo Stato</th></tr></thead>
+        <thead><tr><th>Scenario (inflazione 3,2%)</th><th>Pensionati toccati</th><th>Quanto perdono i pensionati (lordo)</th><th>Quanto risparmia lo Stato (netto)</th></tr></thead>
         <tbody>
           <tr><td>Manovra 2027, art. 55 (sei fasce)</td><td>3,7 milioni</td><td>1,81 miliardi</td><td>1,06 miliardi</td></tr>
           <tr><td>Manovra 2027, art. 55, con l'inflazione al 2,8% della relazione tecnica</td><td>3,7 milioni</td><td>1,59 miliardi</td><td>0,93 miliardi (il Governo stima 0,885)</td></tr>
@@ -317,8 +351,8 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
   <div class="grid two">
     <div class="card">
       <h3>L'idea del disegno di legge del 2018</h3>
-      <p style="margin:0 0 10px">Nell'ottobre 2018 un gruppo di senatori del PD, primo firmatario Edoardo Patriarca, ha proposto un contributo sulle pensioni sopra 14 volte il minimo, con le aliquote del contributo 2014-2016 (6%, 12% e 18%), solo sulla parte retributiva e per tre anni per ciascun pensionato.</p>
-      <p style="margin:0">I soldi sarebbero andati in un fondo INPS per chi allora aveva meno di 35 anni, una carriera discontinua e una pensione attesa sotto 1,5 volte il minimo. Restando dentro la previdenza, i soldi avrebbero rispettato il vincolo indicato dalla Corte costituzionale.</p>
+      <p style="margin:0 0 10px">Nell'ottobre 2018 un gruppo di senatori del PD, primo firmatario Edoardo Patriarca, ha proposto un prelievo sulle pensioni sopra 14 volte il minimo, oggi circa 111mila euro lordi l'anno. Le percentuali erano quelle del prelievo 2014-2016: 6%, 12% e 18%. Valeva solo sulla parte di pensione calcolata con il vecchio sistema retributivo e durava tre anni per ogni pensionato.</p>
+      <p style="margin:0">I soldi sarebbero andati a un fondo INPS per i giovani: chi allora aveva meno di 35 anni, una carriera discontinua e una pensione attesa sotto 1,5 volte il minimo. Restando dentro la previdenza, i soldi avrebbero rispettato il vincolo indicato dalla Corte costituzionale.</p>
     </div>
     <div class="card">
       <h3>Tre unità di misura</h3>
@@ -328,21 +362,21 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
         <li><strong>Assunzioni di under 35 senza contributi per un anno.</strong> Il bonus giovani 2026 copre i contributi del datore fino a 500 euro al mese, cioè 6.000 euro l'anno (650 al mese nella ZES Sud).</li>
         <li><strong>Euro in più sul conto pensione di ogni giovane che lavora.</strong> Il risparmio diviso per i 5,25 milioni di occupati tra 15 e 34 anni.</li>
       </ul>
-      <p class="cap" style="margin:10px 0 0">Con la stretta della manovra 2027 e l'inflazione al 3,2%, circa 1 miliardo netto l'anno vale circa 170mila anni di laurea riscattati, oppure circa 200 euro l'anno sul conto di ogni giovane occupato.</p>
+      <p class="cap" style="margin:10px 0 0">Un esempio: secondo il simulatore la manovra 2027 farebbe risparmiare circa 1 miliardo l'anno. Con quei soldi si potrebbero riscattare circa 170mila anni di laurea, oppure versare circa 200 euro l'anno sul conto pensione di ogni giovane che lavora.</p>
     </div>
   </div>
 </section>
 
 <section id="argomenti">
   <h2>Gli argomenti delle due parti</h2>
-  <p class="sub">Su queste misure il dibattito è aperto. Ecco le ragioni che portano di solito chi le sostiene e chi le contesta.</p>
+  <p class="sub">Su queste misure il dibattito è aperto. Ecco le ragioni di chi le sostiene e di chi le contesta.</p>
   <div class="grid two">
     <div class="card">
       <h3>Chi è a favore</h3>
       <ul class="tight">
         <li>Le pensioni calcolate con il vecchio retributivo pagano in media più di quanto coperto dai contributi versati: circa 25 euro su 100 secondo le stime disponibili. I giovani non avranno questo vantaggio.</li>
         <li>Un contributo temporaneo e progressivo chiede di più a chi riceve di più. La Corte ne ha riconosciuto anche la funzione di riequilibrio tra generazioni.</li>
-        <li>Una stretta sulla rivalutazione chiede poco a ogni singolo pensionato e raccoglie cifre consistenti: con l'articolo 55, tre pensionati toccati su quattro perdono in media tra 150 e 600 euro lordi l'anno.</li>
+        <li>Un aumento ridotto chiede poco a ogni pensionato e raccoglie cifre consistenti: con l'articolo 55, tre pensionati toccati su quattro perdono in media tra 150 e 600 euro lordi l'anno.</li>
         <li>Destinare i risparmi alle pensioni future dei giovani con carriere discontinue renderebbe la misura uno scambio esplicito tra generazioni.</li>
       </ul>
     </div>
@@ -351,7 +385,7 @@ footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--bor
       <ul class="tight">
         <li>Chi è già in pensione ha fatto le sue scelte contando su quell'importo e non può più cambiarle: tagliare dopo mina la fiducia nelle regole.</li>
         <li>Molte pensioni alte sono in buona parte frutto di contributi alti. Un prelievo sull'intero assegno non distingue tra chi ha avuto un vantaggio dal retributivo e chi no.</li>
-        <li>La stretta sulla rivalutazione tocca anche assegni da 2.500 euro lordi, circa 1.900 netti, che difficilmente si possono chiamare pensioni d'oro. E la perdita resta negli anni.</li>
+        <li>L'aumento ridotto tocca anche pensioni da 2.500 euro lordi, circa 1.900 netti, che difficilmente si possono chiamare pensioni d'oro. E la perdita resta negli anni.</li>
         <li>Gli interventi ripetuti, anno dopo anno, rendono incerte le regole. La stessa Corte ha chiesto una disciplina più stabile.</li>
       </ul>
     </div>
@@ -538,14 +572,14 @@ function run(){
   if(o.con.on&&r.GC>0){lo=simulate(PTS_LO,o);hi=simulate(PTS_HI,o);}
   const rng=(f,fmt)=>{if(!lo)return'';const a=Math.min(f(lo),f(hi)),b=Math.max(f(lo),f(hi));if(b-a<0.04*f(r))return'';return `<div class="range">tra ${fmt(a)} e ${fmt(b)} a seconda delle ipotesi sopra 5.000 €</div>`;};
   const avg=r.T?r.G/r.T:0;
-  let k=`<div class="card kpi"><div class="label">Perdita lorda dei pensionati</div><div class="value">${money(r.G)}</div><div class="note">nel primo anno</div>${rng(x=>x.G,money)}</div>`+
-    `<div class="card kpi"><div class="label">Risparmio netto per lo Stato</div><div class="value">${money(r.N)}</div><div class="note">dopo le minori tasse pagate dai pensionati</div>${rng(x=>x.N,money)}</div>`+
+  let k=`<div class="card kpi"><div class="label">Quanto perdono i pensionati</div><div class="value">${money(r.G)}</div><div class="note">nel primo anno, prima delle tasse</div>${rng(x=>x.G,money)}</div>`+
+    `<div class="card kpi"><div class="label">Quanto risparmia davvero lo Stato</div><div class="value">${money(r.N)}</div><div class="note">meno, perché i pensionati pagano anche meno tasse</div>${rng(x=>x.N,money)}</div>`+
     `<div class="card kpi"><div class="label">Pensionati toccati</div><div class="value">${people(r.T)}</div><div class="note">${nf(100*r.T/NTOT,1)}% dei pensionati</div>${rng(x=>x.T,people)}</div>`+
     `<div class="card kpi"><div class="label">Perdita media di chi è toccato</div><div class="value">${nf(avg,0)} €</div><div class="note">lordi l'anno, circa ${nf(avg/13,0)} € al mese</div></div>`;
   $('kpiOut').innerHTML=k;
   const notes=[];
-  if(o.con.on&&r.GC>0&&o.anni>1)notes.push(`Il contributo vale ogni anno per ${o.anni} anni: in tutto circa <strong>${money(r.N*(r.GC/(r.G||1))*o.anni)}</strong> netti, se i pensionati restano gli stessi.`);
-  if(o.raf.on&&r.GR>0)notes.push(`La stretta sulla rivalutazione non si recupera: anche negli anni successivi le pensioni restano più basse, quindi il risparmio continua.`);
+  if(o.con.on&&r.GC>0&&o.anni>1)notes.push(`Il prelievo dura ${o.anni} anni: in tutto lo Stato risparmierebbe circa <strong>${money(r.N*(r.GC/(r.G||1))*o.anni)}</strong>, se i pensionati restano gli stessi.`);
+  if(o.raf.on&&r.GR>0)notes.push(`L'aumento perso non si recupera: anche negli anni dopo le pensioni restano più basse, quindi il risparmio continua.`);
   if(!(o.raf.on||o.con.on))notes.push('Attiva almeno una delle due leve.');
   $('tailWarn').innerHTML=notes.join(' ');$('tailWarn').hidden=!notes.length;
   renderLoss(r);
@@ -579,14 +613,21 @@ function renderLoss(r){
     const hit=el('rect',{x:0,y:y0,width:W,height:rowH-4,fill:'transparent'},svg);
     const show=()=>{const rc=svg.getBoundingClientRect();
       tip.innerHTML=`<b>${d.l} lordi al mese</b><div class="row"><span>Pensionati nella fascia</span><span>${people(d.n)}</span></div><div class="row"><span>Toccati</span><span>${people(d.touched)} · ${nf(100*d.t,0)}%</span></div>`+
-        (d.R>0?`<div class="row"><span><i class="sw" style="background:var(--s1)"></i>Rivalutazione</span><span>${nf(d.R,0)} € in media</span></div>`:'')+
-        (d.C>0?`<div class="row"><span><i class="sw" style="background:var(--s2)"></i>Contributo</span><span>${nf(d.C,0)} € in media</span></div>`:'')+
+        (d.R>0?`<div class="row"><span><i class="sw" style="background:var(--s1)"></i>Aumento più basso</span><span>${nf(d.R,0)} € in media</span></div>`:'')+
+        (d.C>0?`<div class="row"><span><i class="sw" style="background:var(--s2)"></i>Prelievo</span><span>${nf(d.C,0)} € in media</span></div>`:'')+
         (d.touched?`<div class="row"><span>Chi è toccato perde</span><span>${nf(d.avgT,0)} € l'anno</span></div>`:'');
       placeTip(tip,host,Math.min(xS(d.R+d.C),W-200)*rc.width/W,(y+bh/2)*rc.height/H);};
     hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);
   });
 }
 
+/* ================= LA TUA PENSIONE ================= */
+function renderMy(){
+  const P=Math.max(0,parseFloat($('myP').value)||0),i=0.032,A55=[85,53,47,37,32];
+  const b=incBase(P,i),n=incScheme(P,i,A55,'fasce'),loss=13*(b-n),Ab=13*(P+b),net=loss-(irpef(Ab)-irpef(Ab-loss))-ADD*loss;
+  $('myOut').innerHTML=P<=4*TM?`Con ${nf(P,0)} € lordi al mese l'aumento resta pieno: circa <strong>${nf(b,0)} € al mese</strong> in più nel 2027. Non perdi nulla.`:
+    `Con le regole di oggi l'aumento 2027 sarebbe di circa ${nf(b,0)} € lordi al mese; con la manovra di <strong>${nf(n,0)} €</strong>. In un anno perderesti circa <strong>${nf(loss,0)} € lordi</strong>, cioè circa ${nf(net,0)} € netti, e la perdita resta anche negli anni dopo.`;
+}
 /* ================= AVVIO ================= */
 function renderAllCharts(){renderSoldi();renderLoss();}
 $('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
@@ -601,6 +642,7 @@ document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('#simula input, #simula select').forEach(x=>x.addEventListener('input',()=>{
   document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==='libero'));$('presetNote').textContent=PRESETS.libero.note;run();}));
 renderSoldi();setPreset('art55');
+$('myP').addEventListener('input',renderMy);renderMy();
 </script>
 <script data-goatcounter="https://andrgig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

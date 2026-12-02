@@ -143,6 +143,11 @@ small.muted{color:var(--text-secondary)}
 .sq i{width:16px;height:16px;border-radius:3px;background:var(--s2)}
 .sq i.p{background:linear-gradient(90deg,var(--s2) var(--p),transparent var(--p));box-shadow:inset 0 0 0 1px var(--axis)}
 @media (max-width:640px){.tot-row,.grow{grid-template-columns:minmax(0,1fr)}.tot-row .waffle{max-width:200px}.mrow{grid-template-columns:minmax(0,1fr) 44px}.mrow .ml{grid-column:1/-1}}
+.plain{background:var(--surface-1);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:16px 0 0}
+.plain h3{margin:0 0 8px}
+.plain ul{margin:0;padding-left:18px}.plain li{margin:0 0 6px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}
+.gloss div{font-size:14px;color:var(--text-secondary)}.gloss b{display:block;font-size:15px;color:var(--text-primary)}
 .pizza{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:36px 0 12px;padding:18px 20px;border:1px solid var(--border,var(--line,#ddd));border-radius:12px;background:var(--surface-1,transparent)}
 .pizza p{margin:0;flex:1 1 340px;font-size:15px;line-height:1.55;color:var(--text-secondary,var(--mute,inherit))}
 .pizza p strong{color:var(--text-primary,var(--ink,inherit))}
@@ -172,12 +177,33 @@ small.muted{color:var(--text-secondary)}
 <main>
 <section id="sintesi">
   <h1>Inverno demografico e pensioni: cosa dicono i numeri</h1>
-  <p class="lead">In Italia nascono sempre meno bambini, si vive più a lungo e la popolazione resta stabile solo grazie a chi arriva dall'estero. Cosa significa per il rapporto tra chi lavora e chi no, per i conti dell'INPS e per quanto rende, generazione per generazione, un euro di contributi.</p>
+  <p class="lead">In Italia nascono sempre meno bambini e si vive più a lungo. La popolazione resta stabile solo grazie a chi arriva dall'estero. Vediamo cosa significa per chi lavora, per i conti dell'INPS e per le pensioni di ogni generazione.</p>
   <div class="grid kpis">
     <div class="card kpi"><div class="label">Nascite nel 2025</div><div class="value">355mila</div><div class="note">−38% rispetto alle 577mila del 2008. Figli per donna: 1,14</div></div>
-    <div class="card kpi"><div class="label">Decessi nel 2025</div><div class="value">652mila</div><div class="note">Saldo naturale: <strong class="neg">−296mila</strong></div></div>
-    <div class="card kpi"><div class="label">Saldo migratorio con l'estero, 2025</div><div class="value pos">+296mila</div><div class="note">Compensa quasi del tutto il saldo naturale</div></div>
+    <div class="card kpi"><div class="label">Decessi nel 2025</div><div class="value">652mila</div><div class="note">Nati meno morti: <strong class="neg">−296mila</strong></div></div>
+    <div class="card kpi"><div class="label">Arrivati dall'estero meno partiti, 2025</div><div class="value pos">+296mila</div><div class="note">Compensano quasi del tutto il calo tra nati e morti</div></div>
     <div class="card kpi"><div class="label">Persone con 65 anni e più</div><div class="value">25,1%</div><div class="note">Al 1° gennaio 2026 (24,7% un anno prima). Erano il 18,4% nel 2001</div></div>
+  </div>
+  <div class="plain">
+    <h3>In parole semplici</h3>
+    <ul>
+      <li>In Italia muoiono più persone di quante ne nascano: nel 2025 sono nati 355mila bambini e sono morte 652mila persone. La popolazione regge solo grazie a chi arriva dall'estero.</li>
+      <li>Gli anziani crescono rispetto a chi lavora: nel 2050, ogni 100 persone tra 15 e 64 anni, ce ne saranno circa 81 più giovani o più anziane, di cui 62 anziani.</li>
+      <li>I conti dell'INPS reggono perché l'età della pensione sale con la vita media e perché le pensioni nuove si calcolano sui contributi versati. La spesa più alta arriverà intorno al 2041.</li>
+      <li>Chi è andato in pensione con il vecchio calcolo riceve di più di quanto ha versato: su 100 euro di pensione, circa 25 non sono coperti dai contributi. I giovani non avranno questo vantaggio.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Le parole che servono</h3>
+    <div class="gloss">
+      <div><b>Saldo naturale</b>Nati meno morti in un anno.</div>
+      <div><b>Saldo migratorio</b>Persone arrivate dall'estero meno persone partite.</div>
+      <div><b>Sistema a ripartizione</b>I contributi di chi lavora oggi pagano le pensioni di oggi.</div>
+      <div><b>Retributivo</b>Il vecchio calcolo della pensione, basato sugli ultimi stipendi.</div>
+      <div><b>Contributivo</b>Il calcolo di oggi, basato su quanto si è versato in tutta la vita lavorativa.</div>
+      <div><b>PIL</b>Il valore di tutto quello che l'Italia produce in un anno.</div>
+      <div><b>Lordo e netto</b>Prima e dopo le tasse.</div>
+    </div>
   </div>
 </section>
 
@@ -187,21 +213,21 @@ small.muted{color:var(--text-secondary)}
   <div class="grid two">
     <div class="card">
       <h3>Nascite e decessi</h3>
-      <p class="sub" style="font-size:14px;margin-bottom:8px">Migliaia, 2011-2025. L'area tra le due linee è il saldo naturale.</p>
+      <p class="sub" style="font-size:14px;margin-bottom:8px">Migliaia, 2011-2025. L'area colorata è la differenza tra nati e morti, cioè il saldo naturale.</p>
       <div class="legend"><span><i style="background:var(--s1)"></i>Nascite</span><span><i style="background:var(--s2)"></i>Decessi</span></div>
       <div class="chart" id="chartBD"></div>
     </div>
     <div class="card">
-      <h3>Saldo naturale contro saldo migratorio</h3>
+      <h3>Nati meno morti, e arrivi meno partenze</h3>
       <p class="sub" style="font-size:14px;margin-bottom:8px">Migliaia, 2015-2025. La linea è la somma dei due.</p>
-      <div class="legend"><span><i style="background:var(--s2)"></i>Saldo naturale</span><span><i style="background:var(--s3)"></i>Saldo migratorio estero</span><span><i class="line"></i>Somma</span></div>
+      <div class="legend"><span><i style="background:var(--s2)"></i>Nati meno morti</span><span><i style="background:var(--s3)"></i>Arrivi meno partenze (estero)</span><span><i class="line"></i>Somma</span></div>
       <div class="chart" id="chartNM"></div>
     </div>
   </div>
   <div class="card" style="margin-top:16px">
     <h3>Il 2025 diviso per cittadinanza</h3>
     <div class="tablewrap"><table>
-      <thead><tr><th></th><th>Saldo naturale</th><th>Saldo migratorio con l'estero</th><th>Totale</th></tr></thead>
+      <thead><tr><th></th><th>Nati meno morti</th><th>Arrivi meno partenze</th><th>Totale</th></tr></thead>
       <tbody>
         <tr><td>Cittadini italiani</td><td class="neg">−333mila</td><td class="neg">−53mila</td><td class="neg"><strong>−386mila</strong></td></tr>
         <tr><td>Cittadini stranieri</td><td class="pos">+36mila</td><td class="pos">+348mila</td><td class="pos"><strong>+384mila</strong></td></tr>
@@ -213,7 +239,7 @@ small.muted{color:var(--text-secondary)}
 
 <section id="futuro">
   <h2>Il futuro: le previsioni ISTAT</h2>
-  <p class="sub">Scenario mediano delle previsioni ISTAT con base 1° gennaio 2025. L'area colorata indica l'intervallo in cui la popolazione dovrebbe cadere con il 90% di probabilità: più ci si allontana, più l'incertezza cresce.</p>
+  <p class="sub">È la previsione centrale dell'ISTAT, fatta a partire dal 1° gennaio 2025. La fascia colorata mostra dove dovrebbe stare la popolazione in 9 casi su 10: più si guarda lontano, più l'incertezza cresce.</p>
   <div class="grid two">
     <div class="card">
       <h3>Popolazione residente</h3>
@@ -226,8 +252,8 @@ small.muted{color:var(--text-secondary)}
         <tbody>
           <tr><td>Nascite</td><td>355</td><td>355</td><td>335</td><td>281</td></tr>
           <tr><td>Decessi</td><td>652</td><td>708</td><td colspan="2" style="text-align:center"><small class="muted">picco di 869 nel 2058</small></td></tr>
-          <tr><td>Saldo naturale</td><td class="neg">−296</td><td class="neg">−353</td><td colspan="2" style="text-align:center"><small class="muted">minimo di circa −570 nel 2059</small></td></tr>
-          <tr><td>Saldo migratorio estero</td><td class="pos">+296</td><td class="pos">+247</td><td class="pos">+204</td><td class="pos">+221</td></tr>
+          <tr><td>Nati meno morti</td><td class="neg">−296</td><td class="neg">−353</td><td colspan="2" style="text-align:center"><small class="muted">minimo di circa −570 nel 2059</small></td></tr>
+          <tr><td>Arrivi meno partenze (estero)</td><td class="pos">+296</td><td class="pos">+247</td><td class="pos">+204</td><td class="pos">+221</td></tr>
         </tbody>
       </table></div>
       <p style="font-size:14px;margin:12px 0 0">Le previsioni includono già oltre 200mila arrivi netti dall'estero ogni anno. Non bastano a compensare il saldo naturale, che peggiora perché le generazioni del baby boom invecchiano e le donne in età fertile sono sempre meno: chi oggi ha 30-40 anni è nato quando la fecondità era già scesa sotto 1,5 figli per donna.</p>
@@ -237,7 +263,7 @@ small.muted{color:var(--text-secondary)}
 
 <section id="struttura">
   <h2>Chi lavora e chi no</h2>
-  <p class="sub">Il modo più semplice per misurare il peso sulle spalle di chi è in età da lavoro: quante persone sotto i 15 anni e sopra i 64 ci sono ogni 100 persone tra 15 e 64 anni (indice di dipendenza strutturale).</p>
+  <p class="sub">Per ogni 100 persone in età da lavoro, tra 15 e 64 anni, quante ce ne sono fuori da quell'età, cioè bambini sotto i 15 anni e anziani dai 65 in su? È il modo più semplice per misurare il peso che grava su chi lavora (si chiama indice di dipendenza strutturale).</p>
   <div class="card">
     <div class="legend"><span><i style="background:var(--q2)"></i>Under 15</span><span><i style="background:var(--s1)"></i>65 anni e più</span><span><i style="background:var(--ref);opacity:.55"></i>Solo totale disponibile</span><span><i style="background:transparent;border:1px dashed var(--text-secondary)"></i>Previsione ISTAT</span></div>
     <div class="chart" id="chartDep"></div>
@@ -252,7 +278,7 @@ small.muted{color:var(--text-secondary)}
 
 <section id="conti">
   <h2>Perché i conti INPS reggono, e fino a quando</h2>
-  <p class="sub">Spesa pubblica per pensioni in percentuale del PIL, secondo la Ragioneria Generale dello Stato (rapporto di luglio 2026, scenario nazionale base, a legislazione vigente).</p>
+  <p class="sub">Quanto spende lo Stato per le pensioni, in percentuale del PIL, cioè del valore di tutto quello che l'Italia produce in un anno. È la previsione della Ragioneria Generale dello Stato (luglio 2026), fatta con le leggi in vigore oggi.</p>
   <div class="card">
     <div class="chart" id="chartSpesa"></div>
     <p style="font-size:14px;margin:8px 0 0">La spesa sale dal 15,2% del PIL nel 2025 al picco del <strong>17,1% nel 2041</strong>, la cosiddetta "gobba": vanno in pensione le generazioni del baby boom e il numero di pensioni cresce più degli occupati. Poi scende al 14% nel 2070.</p>
@@ -262,7 +288,7 @@ small.muted{color:var(--text-secondary)}
       <h3>Cosa tiene in equilibrio il sistema</h3>
       <ul style="margin:0;padding-left:18px">
         <li><strong>L'età di pensione segue la speranza di vita.</strong> La pensione di vecchiaia passa da 67 anni a 67 anni e 1 mese nel 2027 e a 67 anni e 3 mesi nel 2028.</li>
-        <li><strong>Il calcolo contributivo.</strong> Chi va in pensione riceve in proporzione a quanto ha versato. Il tasso di sostituzione lordo di un dipendente privato (prima pensione su ultimo stipendio) scende dal 73,6% del 2010 al 58,4% previsto nel 2070.</li>
+        <li><strong>Il calcolo contributivo.</strong> Chi va in pensione riceve in proporzione a quanto ha versato. Per un dipendente privato la prima pensione valeva il 73,6% dell'ultimo stipendio nel 2010; nel 2070 varrà il 58,4% (importi lordi).</li>
         <li><strong>Più persone al lavoro.</strong> Il tasso di occupazione 15-64 anni è salito dal 56,3% del 2010 al 62,2% del 2024; la Ragioneria ipotizza il 67,9% nel 2050.</li>
       </ul>
     </div>
@@ -279,7 +305,7 @@ small.muted{color:var(--text-secondary)}
 
 <section id="rendimento">
   <h2>Quanto rende un euro di contributi, generazione per generazione</h2>
-  <p class="sub">Il sistema italiano è "a ripartizione": i contributi di oggi pagano le pensioni di oggi. Ma possiamo chiederci, per un lavoratore tipo, quanto riceverà di pensione per ogni euro versato (lui e il datore di lavoro), a prezzi costanti. Quattro casi di dipendente privato con carriera continua.</p>
+  <p class="sub">In Italia i contributi di chi lavora oggi pagano le pensioni di oggi (è il sistema «a ripartizione»). Ma possiamo chiederci quanto riceverà di pensione un lavoratore tipo per ogni euro versato da lui e dal suo datore di lavoro, tolta l'inflazione. Ecco quattro casi di dipendenti privati che hanno lavorato senza interruzioni.</p>
   <div class="grid kpis" id="cohortCards"></div>
   <div class="card" style="margin-top:16px">
     <div class="legend"><span><i style="background:var(--s1)"></i>Euro di pensione ricevuti per ogni euro versato</span></div>
@@ -300,13 +326,13 @@ small.muted{color:var(--text-secondary)}
       <label class="ctl">Crescita reale dello stipendio (% l'anno)
         <input type="number" id="labG" min="-1" max="5" step="0.1">
       </label>
-      <label class="ctl">Rivalutazione reale del montante (% l'anno)
+      <label class="ctl">Quanto crescono i contributi versati, oltre l'inflazione (% l'anno)
         <input type="number" id="labR" min="-1" max="4" step="0.1">
-        <small class="muted">Nel contributivo segue la crescita del PIL</small>
+        <small class="muted">Nel contributivo segue la crescita dell'economia (PIL)</small>
       </label>
-      <label class="ctl">Coefficiente di trasformazione (%)
+      <label class="ctl">Quanta parte dei contributi accumulati diventa pensione ogni anno (%)
         <input type="number" id="labK" min="3" max="8" step="0.01">
-        <small class="muted">5,608% a 67 anni nel 2026</small>
+        <small class="muted">Si chiama coefficiente di trasformazione: 5,608% a 67 anni nel 2026</small>
       </label>
       <label class="ctl">Anni di pensione
         <input type="number" id="labD" min="5" max="35" step="0.5">
@@ -316,7 +342,7 @@ small.muted{color:var(--text-secondary)}
   </div>
   <div class="card" style="margin-top:16px" id="totale">
     <h3>E in totale? Quanto costano le vecchie regole</h3>
-    <p>Il retributivo calcolava la pensione sugli ultimi stipendi, il contributivo su quanto si è versato. Una stima ufficiale recente della differenza non esiste. La più completa che abbiamo trovato è di Stefano e Fabrizio Patriarca, pubblicata dal Sole 24 Ore nel 2015: hanno preso gli 11,3 milioni di pensioni di vecchiaia e anzianità pagate nel 2012 e le hanno ricalcolate una per una con le regole del contributivo, sui contributi effettivamente versati.</p>
+    <p>Il retributivo calcolava la pensione sugli ultimi stipendi, il contributivo su quanto si è versato. Una stima ufficiale recente della differenza non esiste. La più completa che abbiamo trovato è di Stefano e Fabrizio Patriarca, pubblicata dal Sole 24 Ore nel 2015. Hanno preso gli 11,3 milioni di pensioni di vecchiaia e anzianità pagate nel 2012 e le hanno ricalcolate una per una con le regole di oggi, cioè sui contributi davvero versati.</p>
 
     <div class="tot-part">
       <h4>Quanto pesa: su 100 euro di pensione</h4>
@@ -324,7 +350,7 @@ small.muted{color:var(--text-secondary)}
         <div class="waffle" role="img" aria-label="100 quadratini: 75 grigi per la parte coperta dai contributi, 25 arancioni per la parte in più"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div>
         <div>
           <div class="legend tot-legend"><span><i style="background:var(--base)"></i>circa 75 euro: quanto avrebbero ricevuto con il contributivo</span><span><i style="background:var(--s2)"></i>circa 25 euro: in più, grazie alle regole del retributivo</span></div>
-          <p>Nel 2012, su 100 euro di pensioni di vecchiaia e anzianità, circa 75 corrispondevano a quanto i pensionati avrebbero ricevuto con le regole del contributivo, in base ai contributi versati. Gli altri 25 erano il frutto delle regole più generose del retributivo, legittime quando sono state applicate: <strong>circa 46 miliardi l'anno su 186,9, circa 3 punti di PIL</strong>.</p>
+          <p>Nel 2012, su 100 euro di pensioni di vecchiaia e anzianità, circa 75 erano coperti dai contributi versati: è quanto i pensionati avrebbero ricevuto con le regole di oggi. Gli altri 25 venivano dalle regole più generose del vecchio calcolo, legittime quando sono state applicate: <strong>circa 46 miliardi l'anno su 186,9, circa 3 punti di PIL</strong>.</p>
           <p class="cap">Oggi la quota dovrebbe essere più bassa, perché molte pensioni sono calcolate in parte con il contributivo, ma nessuno l'ha ricalcolata.</p>
         </div>
       </div>
@@ -347,7 +373,7 @@ small.muted{color:var(--text-secondary)}
       <div class="legend"><span><i style="background:var(--base)"></i>Quota dei pensionati</span><span><i style="background:var(--s1)"></i>Quota della spesa</span></div>
       <div class="chart" id="chartFasce"></div>
       <p class="cap">Euro lordi al mese: reddito pensionistico annuo diviso 12, comprese eventuali altre pensioni della stessa persona · INPS, 2025</p>
-      <p>Non esiste una stima del vantaggio fascia per fascia. Ma se, come indicano gli studi, in percentuale è simile per tutti gli importi, si divide come la spesa: <strong>circa tre quarti nelle fasce tra 1.250 e 4.000 euro</strong> lordi al mese, circa un quinto sopra i 4.000, meno di un decimo sotto i 1.250. Per le pensioni più alte la quota è probabilmente un po' più bassa, perché lì il vantaggio in percentuale tende a ridursi.</p>
+      <p>Nessuno ha stimato il vantaggio fascia per fascia. Gli studi però indicano che, in percentuale, è simile per tutti gli importi. Allora si divide come la spesa: <strong>circa tre quarti va alle pensioni tra 1.250 e 4.000 euro</strong> lordi al mese, circa un quinto a quelle sopra i 4.000 e meno di un decimo a quelle sotto i 1.250. Per le pensioni più alte la quota è probabilmente un po' più bassa, perché lì il vantaggio in percentuale tende a ridursi.</p>
       <details><summary>Vedi i dati per fascia</summary>
         <div class="tablewrap"><table><thead><tr><th>Fascia (lordi al mese)</th><th>Pensionati</th><th>% pensionati</th><th>Spesa (mld €)</th><th>% spesa</th><th>Media al mese</th></tr></thead><tbody><tr><td>fino a 1.250 €</td><td>2.341.522</td><td>20,3%</td><td>23,2</td><td>7,4%</td><td>826 €</td></tr><tr><td>1.250–2.500 €</td><td>5.243.335</td><td>45,5%</td><td>116,7</td><td>37,4%</td><td>1.854 €</td></tr><tr><td>2.500–4.000 €</td><td>3.060.685</td><td>26,6%</td><td>112,0</td><td>35,9%</td><td>3.049 €</td></tr><tr><td>oltre 4.000 €</td><td>865.932</td><td>7,5%</td><td>59,9</td><td>19,2%</td><td>5.767 €</td></tr><tr><td><strong>Totale</strong></td><td>11.511.474</td><td>100%</td><td>311,8</td><td>100%</td><td>2.257 €</td></tr></tbody></table></div>
         <p class="cap" style="margin-top:12px">Gli scaglioni completi INPS, con le quote cumulate:</p>
@@ -357,7 +383,7 @@ small.muted{color:var(--text-secondary)}
 
     <div class="tot-part">
       <h4>E le pensioni d'oro?</h4>
-      <p>Sono poche. Le pensioni sopra i 4.000 euro netti al mese, cioè circa 80.000 euro lordi l'anno, stanno tutte nell'ultima colonna del grafico, e ricalcolarle libera poco rispetto al totale.</p>
+      <p>Sono poche. Le pensioni sopra i 4.000 euro netti al mese, cioè circa 80.000 euro lordi l'anno, stanno tutte nell'ultima colonna del grafico. Ricalcolarle libererebbe poco rispetto al totale.</p>
       <div class="gold" role="img" aria-label="46 quadratini da un miliardo contro meno di uno e una piccola frazione">
         <div class="grow"><div class="gl"><strong>Vantaggio totale</strong><b>circa 46 miliardi</b><small>Patriarca, dati 2012</small></div><div class="sq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="grow"><div class="gl"><strong>Ricalcolare le pensioni sopra 4.000&nbsp;€&nbsp;netti</strong><b>meno di 1 miliardo</b><small>Itinerari Previdenziali, 2025</small></div><div class="sq"><i class="p" style="--p:94%"></i></div></div>
@@ -484,7 +510,7 @@ function renderBD(){
   el('path',{d:BIRTHS.map((v,i)=>(i?'L':'M')+x(i)+' '+yS(v)).join('')+DEATHS.map((v,i)=>'L'+x(n-1-i)+' '+yS(DEATHS[n-1-i])).join('')+'Z',style:'fill:var(--s2);opacity:.12'},svg);
   [[BIRTHS,'var(--s1)'],[DEATHS,'var(--s2)']].forEach(([a,c])=>el('path',{d:a.map((v,i)=>(i?'L':'M')+x(i)+' '+yS(v)).join(''),style:`fill:none;stroke:${c};stroke-width:2;stroke-linejoin:round`},svg));
   [[BIRTHS,'var(--s1)',14],[DEATHS,'var(--s2)',-8]].forEach(([a,c,dy])=>el('text',{x:x(n-1)-2,y:yS(a[n-1])+dy,'text-anchor':'end',style:'fill:var(--text-primary);font-weight:600'},svg).textContent=nf(a[n-1])+'k');
-  hoverX(svg,host,W,H,m,n,x,i=>`<b>${YRS_BD[i]}${YRS_BD[i]===2020?' (provvisorio)':''}</b><div class="row"><span><span class="sw" style="background:var(--s1)"></span>Nascite</span><strong>${nf(BIRTHS[i])}mila</strong></div><div class="row"><span><span class="sw" style="background:var(--s2)"></span>Decessi</span><strong>${nf(DEATHS[i])}mila</strong></div><div class="row"><span>Saldo naturale</span><strong class="neg">${sgn(BIRTHS[i]-DEATHS[i])}mila</strong></div>`);
+  hoverX(svg,host,W,H,m,n,x,i=>`<b>${YRS_BD[i]}${YRS_BD[i]===2020?' (provvisorio)':''}</b><div class="row"><span><span class="sw" style="background:var(--s1)"></span>Nascite</span><strong>${nf(BIRTHS[i])}mila</strong></div><div class="row"><span><span class="sw" style="background:var(--s2)"></span>Decessi</span><strong>${nf(DEATHS[i])}mila</strong></div><div class="row"><span>Nati meno morti</span><strong class="neg">${sgn(BIRTHS[i]-DEATHS[i])}mila</strong></div>`);
 }
 function renderNM(){
   const host=document.getElementById('chartNM');host.innerHTML='';
@@ -492,7 +518,7 @@ function renderNM(){
   const nat=YRS_NM.map(y=>{const i=YRS_BD.indexOf(y);return BIRTHS[i]-DEATHS[i]}),tot=nat.map((v,i)=>v+MIGR[i]);
   const ticks=niceTicks(Math.min(...nat),Math.max(...MIGR),6),lo=ticks[0],hi=ticks[ticks.length-1];
   const bw=(W-m.l-m.r)/n,w=Math.min(34,bw*.62),cx=i=>m.l+bw*i+bw/2,yS=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Saldo naturale e saldo migratorio 2015-2025'},host);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Nati meno morti e arrivi meno partenze dall\'estero 2015-2025'},host);
   axesY(svg,ticks,yS,m,W,t=>(t<0?'−':t>0?'+':'')+nf(Math.abs(t)));
   YRS_NM.forEach((y,i)=>{const x=cx(i)-w/2,y0=yS(0);
     el('path',{d:rpath(x,yS(MIGR[i]),w,y0-yS(MIGR[i])-1,3,true),style:'fill:var(--s3)'},svg);
@@ -500,7 +526,7 @@ function renderNM(){
     if(i%(W<460?2:1)===0||i===n-1)el('text',{x:cx(i),y:H-8,'text-anchor':'middle'},svg).textContent=W<460?String(y).slice(2):y;});
   el('path',{d:tot.map((v,i)=>(i?'L':'M')+cx(i)+' '+yS(v)).join(''),style:'fill:none;stroke:var(--text-primary);stroke-width:2'},svg);
   tot.forEach((v,i)=>el('circle',{cx:cx(i),cy:yS(v),r:3.5,style:'fill:var(--text-primary);stroke:var(--surface-1);stroke-width:2'},svg));
-  hoverX(svg,host,W,H,m,n,cx,i=>`<b>${YRS_NM[i]}</b><div class="row"><span><span class="sw" style="background:var(--s2)"></span>Saldo naturale</span><strong>${sgn(nat[i])}mila</strong></div><div class="row"><span><span class="sw" style="background:var(--s3)"></span>Saldo migratorio</span><strong>${sgn(MIGR[i])}mila</strong></div><div class="row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px"><span>Somma</span><strong>${sgn(tot[i])}mila</strong></div>`);
+  hoverX(svg,host,W,H,m,n,cx,i=>`<b>${YRS_NM[i]}</b><div class="row"><span><span class="sw" style="background:var(--s2)"></span>Nati meno morti</span><strong>${sgn(nat[i])}mila</strong></div><div class="row"><span><span class="sw" style="background:var(--s3)"></span>Arrivi meno partenze</span><strong>${sgn(MIGR[i])}mila</strong></div><div class="row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px"><span>Somma</span><strong>${sgn(tot[i])}mila</strong></div>`);
 }
 
 /* ================= PROIEZIONE POPOLAZIONE ================= */
@@ -629,8 +655,8 @@ function renderLab(){
   document.getElementById('labOut').innerHTML=
     `<div class="card kpi"><div class="label">Sistema di calcolo</div><div class="value" style="font-size:20px">${m.sys}</div><div class="note">Pensione dal ${m.retire}</div></div>`+
     `<div class="card kpi"><div class="label">Per ogni euro versato ricevi</div><div class="value">${nf(m.ratio,2)} €</div><div class="note">A prezzi costanti, senza attualizzare</div></div>`+
-    `<div class="card kpi"><div class="label">Rendimento reale implicito</div><div class="value">${nf(m.irr,1)}%</div><div class="note">All'anno, al netto dell'inflazione</div></div>`+
-    `<div class="card kpi"><div class="label">Prima pensione su ultimo stipendio</div><div class="value">${nf(m.repl,0)}%</div><div class="note">Tasso di sostituzione lordo</div></div>`;
+    `<div class="card kpi"><div class="label">Rendimento annuo, tolta l'inflazione</div><div class="value">${nf(m.irr,1)}%</div><div class="note">All'anno, al netto dell'inflazione</div></div>`+
+    `<div class="card kpi"><div class="label">Prima pensione rispetto all'ultimo stipendio</div><div class="value">${nf(m.repl,0)}%</div><div class="note">Lordo (tasso di sostituzione)</div></div>`;
 }
 
 /* ================= AVVIO ================= */
