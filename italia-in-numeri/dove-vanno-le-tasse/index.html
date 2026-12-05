@@ -167,7 +167,7 @@ const S=[
  {id:'imu',n:'IMU',sn:'IMU',v:18.2,d:'Imposta comunale sugli immobili diversi dall\'abitazione principale (quota dei Comuni).'},
  {id:'addc',n:'Addizionale comunale IRPEF',sn:'Add. comunale',v:6.4,d:'Quota di IRPEF decisa da ogni Comune.'},
  {id:'altre',n:'Altre entrate',sn:'Altre entrate',v:0,d:'Tariffe e vendite di servizi, ticket, TARI, bollo auto, dividendi, fondi europei. Calcolate per differenza.'},
- {id:'debt',n:'Nuovo debito (deficit)',sn:'Nuovo debito',v:69.7,d:'La spesa 2025 non coperta dalle entrate, finanziata emettendo BTP, BOT e altri titoli di Stato.'}];
+ {id:'debt',n:'Debito in più (deficit)',sn:'Debito in più',v:69.7,d:'La spesa 2025 non coperta dalle entrate, finanziata con nuovi titoli di Stato: è il debito che si aggiunge in un anno. Non comprende i titoli emessi per rimborsare quelli in scadenza (circa 380 miliardi di BTP e altri titoli a medio-lungo termine e poco meno di 170 miliardi di BOT nel 2025): sostituiscono debito vecchio con debito nuovo e non finanziano nuova spesa.'}];
 S.find(s=>s.id==='altre').v=+(TOT-S.reduce((a,s)=>a+s.v,0)).toFixed(1);
 const F=[
  {id:'ps',n:'Protezione sociale',sn:'Prot. sociale',v:490,c:1,d:'Pensioni di vecchiaia, anticipate, ai superstiti e di invalidità; Assegno unico, NASpI, assistenza sociale.'},
