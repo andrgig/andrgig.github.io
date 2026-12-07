@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><!-- NASCOSTA: togliere alla pubblicazione -->
 <title>Inflazione e stipendi in Italia dal 2011 – Calcolatore con fiscal drag</title>
 <meta name="description" content="Quanto dovresti guadagnare oggi per avere lo stesso potere d'acquisto del 2011? Calcolatore interattivo con inflazione ISTAT FOI e fiscal drag (IRPEF, contributi, bonus e cuneo fiscale).">
 <style>
@@ -97,6 +96,11 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12p
 footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
 small.muted{color:var(--text-secondary)}
 @media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}}
+.plain{background:var(--surface-1);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:16px 0 0}
+.plain h3{margin:0 0 8px}
+.plain ul{margin:0;padding-left:18px}.plain li{margin:0 0 6px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}
+.gloss div{font-size:14px;color:var(--text-secondary)}.gloss b{display:block;font-size:15px;color:var(--text-primary)}
 .pizza{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:36px 0 12px;padding:18px 20px;border:1px solid var(--border,var(--line,#ddd));border-radius:12px;background:var(--surface-1,transparent)}
 .pizza p{margin:0;flex:1 1 340px;font-size:15px;line-height:1.55;color:var(--text-secondary,var(--mute,inherit))}
 .pizza p strong{color:var(--text-primary,var(--ink,inherit))}
@@ -114,7 +118,7 @@ small.muted{color:var(--text-secondary)}
       <a href="#inflazione">Inflazione</a>
       <a href="#calcolatore">Calcolatore</a>
       <a href="#inverso">Oggi → 2011</a>
-      <a href="#confronto">Confronto RAL</a>
+      <a href="#confronto">Tre stipendi</a>
       <a href="#fiscal-drag">Fiscal drag</a>
       <a href="#metodo">Metodo e fonti</a>
     </nav>
@@ -125,25 +129,45 @@ small.muted{color:var(--text-secondary)}
 <main>
 <section id="sintesi">
   <h1>Il tuo stipendio del 2011, a prezzi di oggi</h1>
-  <p class="lead">Quanto dovresti guadagnare oggi per comprare le stesse cose che compravi nel 2011? Il calcolo usa l'inflazione ufficiale ISTAT (indice FOI) e tiene conto del <strong>fiscal drag</strong>, cioè delle tasse e dei contributi che si mangiano parte di ogni aumento.</p>
+  <p class="lead">Quanto dovresti guadagnare oggi per comprare le stesse cose che compravi nel 2011? Il calcolo usa l'inflazione ufficiale dell'ISTAT e tiene conto del <strong>fiscal drag</strong>: quando lo stipendio sale, una parte dell'aumento se ne va in tasse e contributi.</p>
   <div class="grid kpis" id="heroKpis"></div>
+  <div class="plain">
+    <h3>In parole semplici</h3>
+    <ul>
+      <li>Tra il 2011 e ottobre 2026 i prezzi sono saliti del 33%: 100 euro del 2011 oggi valgono 75 euro.</li>
+      <li>Nel 2026 l'inflazione è tornata a correre: a novembre i prezzi erano del 5,5% più alti di un anno prima, soprattutto per l'energia.</li>
+      <li>Chi prendeva 40.000 euro lordi l'anno nel 2011 oggi dovrebbe prenderne circa 52.800 per avere lo stesso netto, a parità di prezzi.</li>
+      <li>Per gli stipendi bassi i tagli di tasse e contributi hanno più che compensato: a chi prendeva 30.000 euro oggi ne bastano circa 37.900, meno dei 39.200 che servirebbero con la sola inflazione. Per gli stipendi alti è il contrario: a chi prendeva 70.000 euro ne servono circa 93.200 invece di 91.500.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Le parole che servono</h3>
+    <div class="gloss">
+      <div><b>RAL</b>Retribuzione annua lorda: lo stipendio di un anno prima di tasse e contributi.</div>
+      <div><b>Netto</b>Quello che arriva davvero in busta paga.</div>
+      <div><b>Potere d'acquisto</b>Quante cose si possono comprare con lo stesso stipendio.</div>
+      <div><b>Indice FOI</b>L'indice ISTAT dei prezzi per le famiglie di operai e impiegati, usato per legge per adeguare affitti e assegni.</div>
+      <div><b>Fiscal drag</b>La parte di un aumento che se ne va in tasse perché si passa a una fascia di IRPEF più alta.</div>
+      <div><b>Inflazione acquisita</b>L'inflazione dell'anno se i prezzi restassero fermi da oggi a dicembre.</div>
+    </div>
+  </div>
 </section>
 
 <section id="inflazione">
   <h2>Inflazione anno per anno</h2>
-  <p class="sub">Variazione media annua dell'indice FOI (senza tabacchi), l'indice che l'ISTAT usa per le rivalutazioni monetarie. Quasi tutta la perdita di potere d'acquisto arriva in tre momenti: il 2011-12, lo shock energetico del 2022-23 e la nuova fiammata del 2026.</p>
+  <p class="sub">Di quanto sono saliti i prezzi ogni anno, in media. È l'indice FOI dell'ISTAT, quello che si usa per legge per adeguare affitti e assegni. Gran parte della perdita di potere d'acquisto arriva in tre momenti: il 2012, lo shock dell'energia del 2022-23 e la nuova fiammata del 2026.</p>
   <div class="card">
-    <div class="legend"><span><i class="box" style="background:var(--s1)"></i>Inflazione media annua</span><span><i class="box" style="background:var(--s1);opacity:.45"></i>2026: stima (inflazione acquisita a ottobre)</span></div>
+    <div class="legend"><span><i class="box" style="background:var(--s1)"></i>Inflazione media annua</span><span><i class="box" style="background:var(--s1);opacity:.45"></i>2026: stima (inflazione acquisita a novembre)</span></div>
     <div class="chart" id="chartInfl"></div>
   </div>
 </section>
 
 <section id="calcolatore">
-  <h2>Calcolatore: dalla RAL del 2011 a quella di oggi</h2>
-  <p class="sub">Inserisci la tua RAL del 2011. Il grafico mostra, anno per anno, quanto lordo ti sarebbe servito per avere lo stesso netto reale.</p>
+  <h2>Calcolatore: dal tuo stipendio del 2011 a quello di oggi</h2>
+  <p class="sub">Inserisci la tua RAL del 2011, cioè lo stipendio lordo di un anno. Il grafico mostra, anno per anno, quanto lordo ti sarebbe servito per avere lo stesso netto, a parità di prezzi.</p>
   <div class="card">
     <div class="controls">
-      <label class="ctl">RAL nel 2011 (€)
+      <label class="ctl">Stipendio lordo annuo (RAL) nel 2011 (€)
         <input type="number" id="ral" min="10000" max="500000" step="1000" value="40000">
         <input type="range" id="ralRange" min="15000" max="300000" step="1000" value="40000" aria-label="RAL 2011">
       </label>
@@ -179,7 +203,7 @@ small.muted{color:var(--text-secondary)}
 
 <section id="inverso">
   <h2>Al contrario: quanto vale oggi il mio stipendio, in euro del 2011?</h2>
-  <p class="sub">Inserisci la RAL di oggi: ti diciamo a quale RAL del 2011 corrisponde, a parità di netto reale.</p>
+  <p class="sub">Inserisci il tuo stipendio lordo annuo di oggi: ti diciamo a quale stipendio del 2011 corrisponde, a parità di netto e di prezzi.</p>
   <div class="card">
     <div class="controls">
       <label class="ctl">RAL di oggi (2026, €)
@@ -191,8 +215,8 @@ small.muted{color:var(--text-secondary)}
 </section>
 
 <section id="confronto">
-  <h2>Confronto: 30k, 40k e 70k di RAL nel 2011</h2>
-  <p class="sub">RAL necessaria anno per anno per tre livelli di partenza. In <strong>%</strong> o in <strong>base 100</strong> compare anche la linea della sola inflazione: sopra la linea tratteggiata il fisco si mangia parte dell'aumento, sotto i tagli fiscali compensano.</p>
+  <h2>Tre stipendi a confronto: 30, 40 e 70 mila euro lordi nel 2011</h2>
+  <p class="sub">Quanto lordo serve, anno per anno, a tre stipendi diversi per non perdere potere d'acquisto. Scegliendo <strong>%</strong> o <strong>Base 100</strong> compare anche la linea tratteggiata della sola inflazione: chi sta sopra perde una parte dell'aumento in tasse, chi sta sotto è stato aiutato dai tagli di tasse e contributi.</p>
   <div class="card">
     <div class="seg unit-seg" role="group" aria-label="Unità del grafico" style="margin-bottom:12px">
       <button type="button" data-unit="eur" aria-pressed="true">Euro</button>
@@ -210,9 +234,9 @@ small.muted{color:var(--text-secondary)}
   <div class="grid two">
     <div class="card">
       <h3>L'idea in breve</h3>
-      <p>L'IRPEF è progressiva e gli scaglioni sono in euro nominali, senza adeguamento automatico all'inflazione. Se il tuo stipendio sale solo quanto i prezzi, scivoli in aliquote marginali più alte: paghi più tasse in proporzione e il netto reale scende.</p>
-      <div class="callout"><strong>Esempio.</strong> Sopra i 50.000 € di reddito, ogni 100 € di aumento lordo diventano circa 51 € netti (43% di IRPEF, addizionali e contributi). Per recuperare il 30% di inflazione sul netto, il lordo deve crescere un po' più del 30%.</div>
-      <p>Per i redditi bassi è successo il contrario: bonus 80 €, trattamento integrativo, decontribuzione e nuovo cuneo fiscale hanno più che compensato il drenaggio fiscale.</p>
+      <p>L'IRPEF è progressiva: più si guadagna, più alta è la percentuale di tasse sugli ultimi euro. Le soglie però sono fisse in euro e non seguono l'inflazione. Così, se lo stipendio sale solo quanto i prezzi, una parte dell'aumento finisce in una fascia di tasse più alta e il netto, a parità di prezzi, scende.</p>
+      <div class="callout"><strong>Esempio.</strong> Sopra i 50.000 € di reddito, ogni 100 € di aumento lordo diventano circa 50 € netti: il resto se ne va in contributi, IRPEF al 43% e addizionali. Per recuperare il 30% di inflazione sul netto, il lordo deve crescere un po' più del 30%.</div>
+      <p>Per i redditi bassi è successo il contrario: il bonus da 80 euro, il trattamento integrativo, il taglio dei contributi e il nuovo cuneo fiscale hanno più che compensato l'effetto.</p>
     </div>
     <div class="card">
       <h3>Cosa è cambiato dal 2011 (lavoratori dipendenti)</h3>
@@ -246,7 +270,8 @@ small.muted{color:var(--text-secondary)}
       <li>Contributi INPS del 9,19%, più l'1% sopra la prima fascia di retribuzione pensionabile di ogni anno.</li>
       <li>Addizionali regionale e comunale fisse al valore scelto, per tutti gli anni.</li>
       <li>Bonus 80 € (2014–giugno 2020), trattamento integrativo e detrazione aggiuntiva (luglio 2020–2021), esonero contributivo (2022–2024) e cuneo fiscale (2025–2026). Per gli anni con cambi a metà anno si usa una media.</li>
-      <li>Inflazione: coefficienti ISTAT FOI per tradurre i valori in euro del 2025. Il 2026 è una stima: inflazione acquisita a ottobre (+3,4%) per la media annua, oppure indice di ottobre 2026 (105,4, base 2025=100).</li>
+      <li>Inflazione: coefficienti ISTAT FOI per tradurre i valori in euro del 2025. Le variazioni annue del grafico sono ricavate da questi coefficienti e possono differire di un decimo da quelle pubblicate.</li>
+      <li>Il 2026 è una stima. Per la media annua si usa l'inflazione acquisita a novembre (+3,3%), cioè la media che si avrebbe se i prezzi restassero fermi fino a dicembre: è calcolata sull'indice NIC, perché per il FOI l'ISTAT non la pubblica. In alternativa si può usare l'indice FOI di ottobre 2026, l'ultimo disponibile (105,4, base 2025=100).</li>
       <li>Non si considerano: benefit e welfare aziendale, detassazione dei premi, flat tax sugli aumenti, deduzioni e detrazioni personali.</li>
     </ul>
     <p class="callout">Le stime servono a dare un ordine di grandezza. Non sono una consulenza fiscale: per la tua situazione precisa rivolgiti a un CAF o a un commercialista.</p>
@@ -255,6 +280,8 @@ small.muted{color:var(--text-secondary)}
       <li><a href="https://www.istat.it/?p=16952" target="_blank" rel="noopener">ISTAT – Indice dei prezzi per le rivalutazioni monetarie (FOI)</a></li>
       <li><a href="https://www.istat.it/wp-content/uploads/2026/01/coefficienti_annuali_1861_2025.pdf" target="_blank" rel="noopener">ISTAT – Coefficienti per tradurre i valori monetari in euro del 2025</a></li>
       <li><a href="https://www.istat.it/wp-content/uploads/2026/11/CS_Prezzi-al-consumo_Def_Ottobre2026.pdf" target="_blank" rel="noopener">ISTAT – Prezzi al consumo, ottobre 2026 (dati definitivi)</a></li>
+      <li><a href="https://www.istat.it/?p=142093" target="_blank" rel="noopener">ISTAT – Prezzi al consumo, novembre 2026 (dati provvisori)</a></li>
+      <li><a href="https://www.istat.it/comunicato-stampa/prezzi-al-consumo-dicembre-2011/" target="_blank" rel="noopener">ISTAT – Prezzi al consumo, dicembre 2011 (FOI medio 2011: +2,7%)</a></li>
       <li><a href="https://www.diritto.it/irpef-2026-aliquote-detrazioni-riduzioni-imposta/" target="_blank" rel="noopener">IRPEF 2026: aliquote e detrazioni (Legge di Bilancio 2026)</a></li>
     </ul>
   </div>
@@ -265,7 +292,7 @@ small.muted{color:var(--text-secondary)}
   <a href="https://buymeacoffee.com/andrgig" target="_blank" rel="noopener" data-goatcounter-click="pizza-impatto-inflazione-su-salari" data-goatcounter-title="Offrimi una pizza (impatto-inflazione-su-salari)">🍕 Offrimi una pizza</a>
 </aside>
 <footer>
-  Dati aggiornati a novembre 2026 (ultimo indice FOI disponibile: ottobre 2026). Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato.
+  Dati aggiornati a dicembre 2026: ultimo indice FOI disponibile ottobre 2026, inflazione acquisita a novembre 2026. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato.
 </footer>
 </main>
 
@@ -275,10 +302,10 @@ const YEARS=[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,20
 // ISTAT: valore in euro 2025 di 1 euro dell'anno indicato (FOI)
 const COEF={2011:1.266,2012:1.229,2013:1.215,2014:1.213,2015:1.214,2016:1.215,2017:1.202,2018:1.189,
   2019:1.183,2020:1.187,2021:1.165,2022:1.078,2023:1.023,2024:1.014,2025:1.000};
-const REF2026={media:1.034, ott:1.054}; // inflazione acquisita 2026 / indice ottobre 2026 (2025=100)
+const REF2026={media:1.033, ott:1.054}; // inflazione acquisita a novembre 2026 (NIC) / indice FOI ottobre 2026 (2025=100)
 const MASSIMALE={2011:44204,2012:45530,2013:46031,2014:46123,2015:46123,2016:46123,2017:46123,2018:46630,
   2019:47143,2020:47379,2021:47379,2022:48279,2023:52190,2024:55008,2025:55448,2026:56224};
-const INFL_2011=2.8; // FOI media annua 2011
+const INFL_2011=2.7; // FOI media annua 2011 (ISTAT, gennaio 2012)
 
 const state={ref:'media', add:0.02, unit:'eur'};
 try{const u=localStorage.getItem('unit');if(['eur','pct','idx'].includes(u))state.unit=u;}catch(e){}
@@ -419,10 +446,10 @@ function barChart(host,{labels,values,est}){
     let d; if(v>=0) d=`M${cx-w/2},${y0} V${top+r} Q${cx-w/2},${top} ${cx-w/2+r},${top} H${cx+w/2-r} Q${cx+w/2},${top} ${cx+w/2},${top+r} V${y0} Z`;
     else { const b=top+h; d=`M${cx-w/2},${y0} V${b-r} Q${cx-w/2},${b} ${cx-w/2+r},${b} H${cx+w/2-r} Q${cx+w/2},${b} ${cx+w/2},${b-r} V${y0} Z`; }
     el('path',{d,style:`fill:var(--s1);opacity:${est&&i===labels.length-1?0.45:1}`},svg);
-    if(Math.abs(v)>=5||i===labels.length-1){const tx=el('text',{x:cx,y:v>=0?top-5:top+h+13,'text-anchor':'middle',style:'fill:var(--text-primary);font-weight:600'},svg);tx.textContent=v.toLocaleString('it-IT',{maximumFractionDigits:1})+'%';}
+    if(Math.abs(v)>=5||i===labels.length-1){const tx=el('text',{x:cx,y:v>=0?top-5:top+h+13,'text-anchor':'middle',style:'fill:var(--text-primary);font-weight:600;paint-order:stroke;stroke:var(--surface-1);stroke-width:4px'},svg);tx.textContent=v.toLocaleString('it-IT',{maximumFractionDigits:1})+'%';}
     if(!(i%every)||i===labels.length-1){const tl=el('text',{x:cx,y:H-8,'text-anchor':'middle'},svg);tl.textContent=l;}
     const hit=el('rect',{x:x0,y:m.t,width:bw,height:H-m.t-m.b,fill:'transparent'},svg);
-    const show=()=>{tip.innerHTML=`<b>${l}</b><div class="row"><span>Inflazione FOI</span><strong>${fmtP(v/100)}</strong></div>${est&&i===labels.length-1?'<small class="muted">Inflazione acquisita a ottobre</small>':''}`;
+    const show=()=>{tip.innerHTML=`<b>${l}</b><div class="row"><span>Inflazione FOI</span><strong>${fmtP(v/100)}</strong></div>${est&&i===labels.length-1?'<small class="muted">Inflazione acquisita a novembre</small>':''}`;
       tip.style.opacity=1; const r=svg.getBoundingClientRect(), left=cx*r.width/W+10, tw=tip.offsetWidth; tip.style.left=(left+tw>r.width?left-tw-20:left)+'px'; tip.style.top='4px';};
     hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);
   });
@@ -433,11 +460,11 @@ function kpi(label,value,note,cls=''){return `<div class="card kpi"><div class="
 
 function renderHero(){
   const kMedia=COEF[2011]*REF2026.media, kOtt=COEF[2011]*REF2026.ott;
-  const s=series(40000), last=s[s.length-1];
+  const keep=state.ref; state.ref='media'; const s=series(40000), last=s[s.length-1]; state.ref=keep;
   document.getElementById('heroKpis').innerHTML=
     kpi('Prezzi saliti dal 2011',fmtP(kOtt-1),'Fino a ottobre 2026 (FOI). Sulla media 2026 stimata: '+fmtP(kMedia-1))+
     kpi('100 € del 2011 oggi valgono',fmtE(100/kOtt).replace(/\s?€/,' €'),'Potere d\'acquisto ai prezzi di ottobre 2026')+
-    kpi('Una RAL di 40k del 2011 oggi deve essere',fmtE(last.fd),'Con il fiscal drag. Con la sola inflazione: '+fmtE(last.solo));
+    kpi('Chi prendeva 40.000 € lordi nel 2011 oggi dovrebbe prendere',fmtE(last.fd),'Con tasse e contributi di oggi, sui prezzi medi del 2026 (stima). Con la sola inflazione: '+fmtE(last.solo));
 }
 
 function renderInfl(){
@@ -454,9 +481,9 @@ function renderCalc(){
   const s=series(ral), last=s[s.length-1], n0=net(ral,2011);
   let kp=kpi('Netto annuo 2011',fmtE(n0),'Circa '+fmtE(n0/13)+' al mese su 13 mensilità')+
     kpi('Netto necessario oggi',fmtE(last.target),fmtP(last.k-1)+' di inflazione')+
-    kpi('RAL necessaria oggi',fmtE(last.fd),'Con il fiscal drag');
+    kpi('Lordo necessario oggi (RAL)',fmtE(last.fd),'Con tasse e contributi di oggi');
   const gapE=last.fd-last.solo;
-  kp+=kpi('Effetto fiscale',(gapE>=0?'+':'')+fmtE(gapE),gapE>=0?'In più rispetto alla sola inflazione ('+fmtE(last.solo)+')':'In meno: i tagli fiscali compensano ('+fmtE(last.solo)+' con la sola inflazione)',gapE>=0?'neg':'pos');
+  kp+=kpi('Effetto di tasse e contributi',(gapE>=0?'+':'')+fmtE(gapE),gapE>=0?'In più rispetto alla sola inflazione ('+fmtE(last.solo)+')':'In meno: i tagli fiscali compensano ('+fmtE(last.solo)+' con la sola inflazione)',gapE>=0?'neg':'pos');
   if(now>0){
     const pp=net(now,2026)/last.k/n0-1;
     kp+=kpi('La tua RAL attuale',fmtP(pp),pp>=0?'Potere d\'acquisto netto più alto rispetto al 2011':'Potere d\'acquisto netto più basso rispetto al 2011. Ti mancano '+fmtE(last.fd-now)+' lordi',pp>=0?'pos':'neg');
