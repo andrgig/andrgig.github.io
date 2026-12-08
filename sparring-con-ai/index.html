@@ -179,9 +179,25 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .cover-author{font-family:var(--serif);font-size:17px;margin-top:auto;padding-bottom:4px}
 .cover-fig figcaption{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
 .chapters{margin:8px 0 0;padding:0;list-style:none;counter-reset:ch}
-.chapters li{counter-increment:ch;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding-block:9px;border-top:1px solid var(--rule);font-size:17px}
-.chapters li:last-child{border-bottom:1px solid var(--rule)}
-.chapters li::before{content:counter(ch);font-family:var(--serif);font-weight:600;color:var(--mute)}
+.chapters > li{counter-increment:ch;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding-block:9px;border-top:1px solid var(--rule);font-size:17px}
+.chapters > li:last-child{border-bottom:1px solid var(--rule)}
+.chapters > li::before{content:counter(ch);font-family:var(--serif);font-weight:600;color:var(--mute)}
+.chapters.extra > li::before{content:""}
+.chapters summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.chapters summary::-webkit-details-marker{display:none}
+.chapters summary::after{content:"+";font-size:20px;line-height:1;color:var(--mute);transition:transform .2s}
+.chapters details[open] summary::after{transform:rotate(45deg)}
+.chapters summary:hover{color:var(--you)}
+.chapters summary:focus-visible{outline:3px solid var(--you);outline-offset:3px;border-radius:4px}
+.secs{list-style:none;margin:8px 0 6px;padding:0}
+.secs li{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:0 6px;padding:3px 0;font-size:15.5px;line-height:1.45;color:var(--mute)}
+.secs li span{font-variant-numeric:tabular-nums}
+.secs-note{font-size:15px;color:var(--mute);margin:4px 0 6px}
+.secs-note a{color:var(--ink)}
+.toc-hint{font-size:15px;color:var(--mute);margin-top:18px}
+.toc-all{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.toc-all:focus-visible{outline:3px solid var(--you);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.chapters summary::after{transition:none}}
 .book .part-label{font-family:var(--serif);font-weight:600;font-size:19px;margin-top:26px}
 .book .after{margin-top:18px;color:var(--mute);max-width:60ch}
 
@@ -477,20 +493,26 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
     <div>
       <h2>Il libro</h2>
       <p class="intro">Il libro è in lavorazione. È scritto per imprenditori, manager e professionisti che devono agire senza avere il quadro completo. Non è un libro tecnico sull’AI e non promette che una macchina deciderà meglio di te.</p>
+      <p class="toc-hint">Apri un capitolo per vedere i paragrafi, oppure <button class="toc-all" type="button" data-open="apri tutto" data-close="chiudi tutto">apri tutto</button>.</p>
       <p class="part-label">Perché le decisioni diventano fragili</p>
       <ol class="chapters">
-        <li><span>Il nuovo scenario delle decisioni executive</span></li>
-        <li><span>Le modalità di fallimento cognitivo</span></li>
-        <li><span>L’AI come sparring partner cognitivo</span></li>
+        <li><details><summary>Il nuovo scenario delle decisioni executive</summary><ol class="secs"><li><span>1.1</span>Oltre la complessità: l’incertezza radicale</li><li><span>1.2</span>Decisioni fragili vs. decisioni robuste</li><li><span>1.3</span>Le tre trappole dell’executive sotto pressione</li><li><span>1.4</span>L’AI: amplificatore, non oracolo</li><li><span>1.5</span>La tua pratica: auto-diagnosi e primo stress-test</li></ol></details></li>
+        <li><details><summary>Le modalità di fallimento cognitivo</summary><ol class="secs"><li><span>2.1</span>L’obiettivo non è essere “senza bias”</li><li><span>2.2</span>L’altro nemico nascosto: il Noise</li><li><span>2.3</span>Le otto modalità di fallimento</li><li><span>2.4</span>Come i bias si rinforzano a vicenda</li><li><span>2.5</span>La tua pratica</li></ol></details></li>
+        <li><details><summary>L’AI come sparring partner cognitivo</summary><ol class="secs"><li><span>3.1</span>Il reframe fondamentale: sfida, non assistenza</li><li><span>3.2</span>Perché l’AI può essere uno sparring partner migliore di un umano</li><li><span>3.3</span>Il potere dei protocolli: cosa insegnano aviazione, chirurgia e forze armate</li><li><span>3.4</span>L’AI come scudo psicologico</li><li><span>3.5</span>Il rischio specifico dell’AI: l’Echo Chamber</li><li><span>3.6</span>Le due regole fondamentali</li><li><span>3.7</span>La tua pratica</li></ol></details></li>
       </ol>
       <p class="part-label">La pratica</p>
       <ol class="chapters" style="counter-reset:ch 3">
-        <li><span>Il Prompt Architecture Model (PAM)</span></li>
-        <li><span>Agire senza fingere di sapere</span></li>
-        <li><span>Il Protocollo S-P-R-I-N-G</span></li>
-        <li><span>L’AI Advisory Board</span></li>
-        <li><span>La disciplina della ricerca dal tuo desk</span></li>
+        <li><details><summary>Il Prompt Architecture Model (PAM)</summary><ol class="secs"><li><span>4.1</span>Il prompt come strumento di Decision Hygiene</li><li><span>4.2</span>Perché i prompt generici non funzionano</li><li><span>4.3</span>PAM: un’architettura semplice</li><li><span>4.4</span>Prima e dopo: un prompt trasformato</li><li><span>4.5</span>Prima di premere invio</li><li><span>4.6</span>La tua pratica</li></ol></details></li>
+        <li><details><summary>Agire senza fingere di sapere</summary><ol class="secs"><li><span>5.1</span>Il Teatro dell’Ottimismo, e la sua alternativa</li><li><span>5.2</span>Scenari in linguaggio semplice</li><li><span>5.3</span>Gli Hedge: opzioni reali, non scommesse contro te stesso</li><li><span>5.4</span>Le regole di stop</li><li><span>5.5</span>Il Master Prompt per Scenari, Hedge e Regole di Stop</li><li><span>5.6</span>Esempio completo: scenario canvas applicato</li><li><span>5.7</span>Il Canvas Decisionale</li><li><span>5.8</span>La tua pratica adesso</li></ol></details></li>
+        <li><details><summary>Il Protocollo S-P-R-I-N-G</summary><ol class="secs"><li><span>6.1</span>Il flusso in sei passi</li><li><span>6.2</span>Il Minimal S-P-R-I-N-G (15 minuti)</li><li><span>6.3</span>Esempio completo: il Protocollo S-P-R-I-N-G in azione</li><li><span>6.4</span>La tua pratica</li></ol></details></li>
+        <li><details><summary>L’AI Advisory Board</summary><ol class="secs"><li><span>7.1</span>Il problema del dissenso nelle organizzazioni</li><li><span>7.2</span>L’AI Advisory Board come strumento per convocare il dissenso</li><li><span>7.3</span>La regola di design: il valore del disagio</li><li><span>7.4</span>Un catalogo di ruoli</li><li><span>7.5</span>Come usare il Board</li><li><span>7.6</span>Chiudere la sessione</li><li><span>7.7</span>Mettere in pratica: il caso Meridia</li><li><span>7.8</span>Costruire il Board in 15 minuti: il caso Meridia</li><li><span>7.9</span>Due pattern di fallimento</li><li><span>7.10</span>La tua pratica</li></ol></details></li>
+        <li><details><summary>La disciplina della ricerca dal tuo desk</summary><ol class="secs"><li><span>8.1</span>Il riciclaggio delle evidenze, e il pedigree come alternativa</li><li><span>8.2</span>Gerarchia delle fonti e qualità del metodo</li><li><span>8.3</span>Incentivi e omissioni: cosa la fonte non ti sta dicendo</li><li><span>8.4</span>Il Triage delle Evidenze: decidere cosa credere nel tuo dossier</li><li><span>8.5</span>I due prompt del Triage</li><li><span>8.6</span>Esempio completo: il CCO e il chatbot AI</li><li><span>8.7</span>La tua pratica</li></ol></details></li>
       </ol>
+      <p class="part-label">In fondo al libro</p>
+      <ul class="chapters extra">
+        <li><details><summary>Appendice: strumenti, prompt e riferimenti rapidi</summary><ol class="secs"><li><span>A1</span>Quale strumento usare</li><li><span>A2</span>Cheat Sheet dei prompt</li><li><span>A3</span>Template</li></ol><p class="secs-note">Tutto disponibile, gratis, in <a href="risorse/">Prompt e template</a>.</p></details></li>
+        <li><span>Glossario</span></li>
+      </ul>
       <p class="after">Ogni capitolo si chiude con una pratica su una tua decisione reale. I prompt e i template del libro sono qui, gratuiti, anche in versione stampabile. Andrea condivide le idee alla base del libro anche su <a href="https://medium.com/@andreagigli">Medium</a> e LinkedIn.</p>
       <div class="actions">
         <a class="btn btn-main" href="risorse/">Vai a prompt e template</a>
@@ -568,7 +590,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </main>
 
 <footer class="wrap foot">
-  <p>© 2026 Andrea Gigli. Questo sito non usa cookie né sistemi di tracciamento e non raccoglie dati personali.</p>
+  <p>© 2026 Andrea Gigli. Questo sito non usa cookie. Le visite alle pagine sono contate con GoatCounter, senza cookie.</p>
   <p class="foot-links">
     <a href="https://www.linkedin.com/in/agigli/">LinkedIn</a>
     <a href="https://medium.com/@andreagigli">Medium</a>
@@ -599,6 +621,18 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   }
   window.addEventListener('scroll', update, { passive: true });
   update();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector('.toc-all');
+  if (!btn) return;
+  var items = document.querySelectorAll('#book .chapters details');
+  btn.addEventListener('click', function () {
+    var open = btn.textContent === btn.dataset.open;
+    items.forEach(function (d) { d.open = open; });
+    btn.textContent = open ? btn.dataset.close : btn.dataset.open;
+  });
 })();
 </script>
 <script data-goatcounter="https://andrgig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

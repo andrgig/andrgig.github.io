@@ -518,7 +518,7 @@ page = f'''<!DOCTYPE html>
 </main>
 
 <footer class="wrap foot">
-  <p>© 2026 Andrea Gigli. This site sets no cookies, uses no trackers and collects no personal data.</p>
+  <p>© 2026 Andrea Gigli. This site sets no cookies. Page visits are counted with GoatCounter, without cookies.</p>
   <p class="foot-links">
     <a href="../">Sparring with AI</a>
     <a href="https://www.linkedin.com/in/agigli/">LinkedIn</a>
