@@ -59,6 +59,8 @@ h3{font-size:17px;margin:0 0 8px}
 .kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
 .kpi .note{color:var(--text-secondary);font-size:13px}
 .pos{color:var(--good)} .neg{color:var(--bad)}
+.controls .ctl.who{grid-column:1/-1;max-width:440px}
+.whoNote{font-size:14px;color:var(--text-secondary);margin:-4px 0 18px;max-width:900px}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
 label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)}
 input[type=number],select{font:inherit;color:var(--text-primary);background:var(--surface-1);
@@ -119,6 +121,7 @@ small.muted{color:var(--text-secondary)}
       <a href="#calcolatore">Calcolatore</a>
       <a href="#inverso">Oggi → 2011</a>
       <a href="#confronto">Tre stipendi</a>
+      <a href="#professionisti">Professionisti</a>
       <a href="#fiscal-drag">Fiscal drag</a>
       <a href="#metodo">Metodo e fonti</a>
     </nav>
@@ -149,6 +152,8 @@ small.muted{color:var(--text-secondary)}
       <div><b>Indice FOI</b>L'indice ISTAT dei prezzi per le famiglie di operai e impiegati, usato per legge per adeguare affitti e assegni.</div>
       <div><b>Fiscal drag</b>La parte di un aumento che se ne va in tasse perché si passa a una fascia di IRPEF più alta.</div>
       <div><b>Inflazione acquisita</b>L'inflazione dell'anno se i prezzi restassero fermi da oggi a dicembre.</div>
+      <div><b>Compensi</b>Quello che un libero professionista incassa in un anno dai clienti, senza IVA.</div>
+      <div><b>Regime forfettario</b>Il regime per le partite IVA fino a 85.000 euro di compensi: al posto di IRPEF e addizionali si paga un'imposta unica del 15%.</div>
     </div>
   </div>
 </section>
@@ -164,16 +169,23 @@ small.muted{color:var(--text-secondary)}
 
 <section id="calcolatore">
   <h2>Calcolatore: dal tuo stipendio del 2011 a quello di oggi</h2>
-  <p class="sub">Inserisci la tua RAL del 2011, cioè lo stipendio lordo di un anno. Il grafico mostra, anno per anno, quanto lordo ti sarebbe servito per avere lo stesso netto, a parità di prezzi.</p>
+  <p class="sub">Scegli se sei un lavoratore dipendente o un libero professionista e inserisci quanto guadagnavi nel 2011: la RAL, cioè lo stipendio lordo di un anno, oppure i compensi annui. Il grafico mostra, anno per anno, quanto lordo ti sarebbe servito per avere lo stesso netto, a parità di prezzi.</p>
   <div class="card">
     <div class="controls">
-      <label class="ctl">Stipendio lordo annuo (RAL) nel 2011 (€)
+      <label class="ctl who">Chi sei
+        <select id="who" class="whoSel">
+          <option value="dip">Lavoratore dipendente</option>
+          <option value="forf">Libero professionista, regime forfettario</option>
+          <option value="ord">Libero professionista, regime ordinario</option>
+        </select>
+      </label>
+      <label class="ctl"><span id="ralLab">Stipendio lordo annuo (RAL) nel 2011 (€)</span>
         <input type="number" id="ral" min="10000" max="500000" step="1000" value="40000">
         <input type="range" id="ralRange" min="15000" max="300000" step="1000" value="40000" aria-label="RAL 2011">
       </label>
-      <label class="ctl">La tua RAL attuale (facoltativo, €)
+      <label class="ctl"><span id="nowLab">La tua RAL attuale (facoltativo, €)</span>
         <input type="number" id="ralNow" min="0" max="1000000" step="1000" placeholder="es. 45000">
-        <small class="muted">Per confrontarla con quella necessaria</small>
+        <small class="muted" id="nowHint">Per confrontarla con quella necessaria</small>
       </label>
       <label class="ctl">Addizionali regionale + comunale (%)
         <input type="number" id="add" min="0" max="5" step="0.1" value="2">
@@ -186,6 +198,7 @@ small.muted{color:var(--text-secondary)}
         </div>
       </div>
     </div>
+    <p class="whoNote" id="whoNote" hidden></p>
     <div class="grid kpis" id="calcKpis" style="margin-bottom:20px"></div>
     <div class="seg unit-seg" role="group" aria-label="Unità del grafico" style="margin-bottom:12px">
       <button type="button" data-unit="eur" aria-pressed="true">Euro</button>
@@ -203,10 +216,17 @@ small.muted{color:var(--text-secondary)}
 
 <section id="inverso">
   <h2>Al contrario: quanto vale oggi il mio stipendio, in euro del 2011?</h2>
-  <p class="sub">Inserisci il tuo stipendio lordo annuo di oggi: ti diciamo a quale stipendio del 2011 corrisponde, a parità di netto e di prezzi.</p>
+  <p class="sub">Inserisci quanto guadagni oggi in un anno, al lordo: ti diciamo a quanto corrisponde nel 2011, a parità di netto e di prezzi.</p>
   <div class="card">
     <div class="controls">
-      <label class="ctl">RAL di oggi (2026, €)
+      <label class="ctl">Chi sei
+        <select id="whoInv" class="whoSel">
+          <option value="dip">Lavoratore dipendente</option>
+          <option value="forf">Libero professionista, regime forfettario</option>
+          <option value="ord">Libero professionista, regime ordinario</option>
+        </select>
+      </label>
+      <label class="ctl"><span id="invLab">RAL di oggi (2026, €)</span>
         <input type="number" id="invRal" min="10000" max="1000000" step="1000" value="40000">
       </label>
     </div>
@@ -226,6 +246,42 @@ small.muted{color:var(--text-secondary)}
     <div class="legend" id="cmpLegend"></div>
     <div class="chart" id="chartCmp"></div>
     <div class="tablewrap"><table id="cmpTable"></table></div>
+  </div>
+</section>
+
+<section id="professionisti">
+  <h2>E i liberi professionisti?</h2>
+  <p class="sub">Per chi lavora con la partita IVA il risultato dipende soprattutto dal regime fiscale. Nel calcolatore puoi scegliere «Libero professionista» e il tuo regime.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Il forfettario ha cambiato i conti</h3>
+      <p>Nel 2011 il regime agevolato si fermava a 30.000 euro di compensi. Oggi il forfettario, con l'imposta al 15%, vale fino a 85.000 euro. Così chi era nel regime ordinario nel 2011 e oggi è nel forfettario paga molto meno. A chi incassava 70.000 euro nel 2011 oggi ne bastano circa 73.900. Con la sola inflazione ne servirebbero 91.500.</p>
+      <p>Nel regime ordinario i conti sono simili a quelli dei dipendenti. Mancano però i bonus e il taglio del cuneo fiscale. Così chi incassava 30.000 euro oggi ne ha bisogno di circa 39.700: un po' più della sola inflazione.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Compensi 2011</th><th>Solo inflazione</th><th>Forfettario</th><th>Ordinario</th></tr></thead>
+        <tbody>
+          <tr><td>30.000 €</td><td>39.233 €</td><td><strong>36.610 €</strong></td><td><strong>39.740 €</strong></td></tr>
+          <tr><td>40.000 €</td><td>52.311 €</td><td><strong>46.310 €</strong></td><td><strong>52.550 €</strong></td></tr>
+          <tr><td>70.000 €</td><td>91.544 €</td><td><strong>73.900 €</strong></td><td><strong>89.610 €</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p><small class="muted">Compensi necessari nel 2026 per avere lo stesso netto del 2011, sui prezzi medi del 2026 (stima). Vale per chi è iscritto alla Gestione separata INPS. Spese pari al 22% dei compensi, addizionali al 2%. Chi ha una cassa di categoria (avvocati, ingegneri, architetti, medici e altri) paga contributi diversi: i numeri cambiano.</small></p>
+    </div>
+    <div class="card">
+      <h3>Cosa è cambiato dal 2011 (professionisti senza cassa)</h3>
+      <ul class="timeline">
+        <li><span class="yr">2011</span> · Regime dei minimi: imposta unica del 20% fino a 30.000 € di compensi. Contributi alla Gestione separata: 26,72%.</li>
+        <li><span class="yr">2012</span> · Il regime agevolato, ora al 5%, resta solo per chi apre una nuova attività. Contributi al 27,72%.</li>
+        <li><span class="yr">2015</span> · Nasce il forfettario: imposta del 15% sul 78% dei compensi, ma per i professionisti solo fino a 15.000 €.</li>
+        <li><span class="yr">2016</span> · Soglia del forfettario per i professionisti alzata a 30.000 €.</li>
+        <li><span class="yr">2017</span> · Contributi scesi al 25,72%.</li>
+        <li><span class="yr">2019</span> · Soglia unica del forfettario: 65.000 €.</li>
+        <li><span class="yr">2021–2024</span> · Contributo per l'ISCRO, la «cassa integrazione» delle partite IVA: aliquota al 25,98%, poi 26,23% e dal 2024 26,07%.</li>
+        <li><span class="yr">2022</span> · Nuova IRPEF a quattro scaglioni e nuove detrazioni per il lavoro autonomo.</li>
+        <li><span class="yr">2023</span> · Soglia del forfettario alzata a 85.000 €.</li>
+        <li><span class="yr">2026</span> · La seconda aliquota IRPEF scende dal 35% al 33%.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -260,19 +316,21 @@ small.muted{color:var(--text-secondary)}
   <div class="card">
     <h3>Come si calcola</h3>
     <ol>
-      <li>Si calcola il <strong>netto annuo del 2011</strong> partendo dalla RAL, con contributi, IRPEF, detrazioni e addizionali di quell'anno.</li>
+      <li>Si calcola il <strong>netto annuo del 2011</strong> partendo dalla RAL (o dai compensi, per i professionisti), con contributi, tasse, detrazioni e addizionali di quell'anno.</li>
       <li>Per ogni anno successivo il netto viene rivalutato con l'inflazione FOI: è il <strong>netto necessario</strong> per avere lo stesso potere d'acquisto.</li>
-      <li>Si cerca la <strong>RAL più bassa</strong> che, con le regole di quell'anno, dà quel netto. Il valore di partenza è la RAL "solo inflazione".</li>
+      <li>Si cerca il <strong>lordo più basso</strong> (RAL o compensi) che, con le regole di quell'anno, dà quel netto. Il confronto è con il lordo "solo inflazione".</li>
     </ol>
     <h3>Ipotesi</h3>
     <ul>
       <li>Lavoratore dipendente del settore privato, senza familiari a carico e senza altri redditi.</li>
+      <li>Libero professionista: iscritto solo alla Gestione separata INPS (senza cassa di categoria), non pensionato, senza altri redditi. Spese pari al 22% dei compensi; contributi dedotti dal reddito dello stesso anno. Aliquote: 26,72% nel 2011, 27,72% dal 2012 al 2016, 25,72% dal 2017 al 2020, 25,98% nel 2021, 26,23% nel 2022-23 e 26,07% dal 2024, fino al massimale di reddito di ogni anno.</li>
+      <li>Professionista nel regime ordinario: IRPEF con la detrazione per il lavoro autonomo (art. 13, comma 5, del TUIR, riscritta dal 2022) e addizionali. Nel regime agevolato: regime dei minimi al 20% nel 2011, fino a 30.000 € di compensi; forfettario al 15% su un reddito pari al 78% dei compensi, fino a 15.000 € nel 2015, 30.000 € dal 2016, 65.000 € dal 2019 e 85.000 € dal 2023. Sopra la soglia si applica il regime ordinario. Si ipotizza un'attività avviata prima del 2008: per questo dal 2012 al 2014 il regime agevolato, riservato alle nuove attività, non è disponibile, e non si applica l'aliquota del 5% per i primi anni di attività.</li>
       <li>Contributi INPS del 9,19%, più l'1% sopra la prima fascia di retribuzione pensionabile di ogni anno.</li>
       <li>Addizionali regionale e comunale fisse al valore scelto, per tutti gli anni.</li>
       <li>Bonus 80 € (2014–giugno 2020), trattamento integrativo e detrazione aggiuntiva (luglio 2020–2021), esonero contributivo (2022–2024) e cuneo fiscale (2025–2026). Per gli anni con cambi a metà anno si usa una media.</li>
       <li>Inflazione: coefficienti ISTAT FOI per tradurre i valori in euro del 2025. Le variazioni annue del grafico sono ricavate da questi coefficienti e possono differire di un decimo da quelle pubblicate.</li>
       <li>Il 2026 è una stima. Per la media annua si usa l'inflazione acquisita a novembre (+3,3%, dati definitivi), cioè la media che si avrebbe se i prezzi restassero fermi fino a dicembre: è calcolata sull'indice NIC, perché per il FOI l'ISTAT non la pubblica. In alternativa si può usare l'indice FOI di novembre 2026, l'ultimo disponibile (105,1, base 2025=100: −0,3% sul mese, +5,2% sull'anno).</li>
-      <li>Non si considerano: benefit e welfare aziendale, detassazione dei premi, flat tax sugli aumenti, deduzioni e detrazioni personali.</li>
+      <li>Non si considerano: benefit e welfare aziendale, detassazione dei premi, flat tax sugli aumenti, deduzioni e detrazioni personali. Per i professionisti: IRAP, IVA, rivalsa INPS del 4% e flat tax incrementale del 2023.</li>
     </ul>
     <p class="callout">Le stime servono a dare un ordine di grandezza. Non sono una consulenza fiscale: per la tua situazione precisa rivolgiti a un CAF o a un commercialista.</p>
     <h3>Fonti</h3>
@@ -284,6 +342,17 @@ small.muted{color:var(--text-secondary)}
       <li><a href="https://www.istat.it/?p=142093" target="_blank" rel="noopener">ISTAT – Prezzi al consumo, novembre 2026 (dati provvisori)</a></li>
       <li><a href="https://www.istat.it/comunicato-stampa/prezzi-al-consumo-dicembre-2011/" target="_blank" rel="noopener">ISTAT – Prezzi al consumo, dicembre 2011 (FOI medio 2011: +2,7%)</a></li>
       <li><a href="https://www.diritto.it/irpef-2026-aliquote-detrazioni-riduzioni-imposta/" target="_blank" rel="noopener">IRPEF 2026: aliquote e detrazioni (Legge di Bilancio 2026)</a></li>
+      <li><a href="https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2014%20del%2029-01-2016.pdf" target="_blank" rel="noopener">INPS – Circolare 14/2016: prima fascia di retribuzione e massimali, serie storica</a></li>
+      <li><a href="https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2030%20del%2009-02-2011.pdf" target="_blank" rel="noopener">INPS – Circolare 30/2011: Gestione separata, aliquote e massimale 2011</a></li>
+      <li><a href="https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2013%20del%2029-01-2016.pdf" target="_blank" rel="noopener">INPS – Circolare 13/2016: aliquota 27,72% per le partite IVA</a></li>
+      <li><a href="https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2021%20del%2031-01-2017.pdf" target="_blank" rel="noopener">INPS – Circolare 21/2017: aliquota 25,72% dal 2017</a></li>
+      <li><a href="https://www.lavoro.gov.it/node/6939" target="_blank" rel="noopener">Ministero del Lavoro – Aliquota aggiuntiva per l'ISCRO (2021-2023)</a></li>
+      <li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html" target="_blank" rel="noopener">INPS – Circolare 8/2026: Gestione separata, aliquote e massimale 2026</a></li>
+      <li><a href="https://www.agenziaentrate.gov.it/portale/documents/20143/316789/NSI+CS+310108+contribuenti+minimi+500000+lettere_Conferenza+Stampa+31.01.08-Contribuenti+minimi.pdf/1da2c506-e9a9-0f16-ae87-dab98b12715c/-/nsi-cs-310108-contribuenti-minimi-500000-lettere" target="_blank" rel="noopener">Agenzia delle Entrate – Regime dei contribuenti minimi (20%, fino a 30.000 €)</a></li>
+      <li><a href="https://www.agenziaentrate.gov.it/portale/documents/20143/315628/CS+22122011+fisco+leggero+giovani_218_Com.+st.+Fiscalit%C3%A0+di+vantaggio+giovani+e+lavoratori+in+mobilit%C3%A0+22.12.11.pdf/9e3eb8e1-983d-5b7e-8617-37036a972bcb/-/cs-22122011-fisco-leggero-giovani" target="_blank" rel="noopener">Agenzia delle Entrate – Regime di vantaggio dal 2012</a></li>
+      <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190" target="_blank" rel="noopener">Legge 190/2014 (regime forfettario), poi modificata dalle leggi 208/2015, 145/2018 e 197/2022</a></li>
+      <li><a href="https://www.dirittobancario.it/wp-content/uploads/2023/12/Circolare-Agenzia-delle-Entrate-5-dicembre-2023-n.-32-E.pdf" target="_blank" rel="noopener">Agenzia delle Entrate – Circolare 32/E/2023: soglia del forfettario a 85.000 €</a></li>
+      <li><a href="https://brocardi.it/testo-unico-imposte-redditi/titolo-i/capo-i/art13.html" target="_blank" rel="noopener">Art. 13 TUIR – Detrazioni per il lavoro autonomo</a></li>
     </ul>
   </div>
 </section>
@@ -304,11 +373,18 @@ const YEARS=[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,20
 const COEF={2011:1.266,2012:1.229,2013:1.215,2014:1.213,2015:1.214,2016:1.215,2017:1.202,2018:1.189,
   2019:1.183,2020:1.187,2021:1.165,2022:1.078,2023:1.023,2024:1.014,2025:1.000};
 const REF2026={media:1.033, ott:1.051}; // inflazione acquisita a novembre 2026 (NIC, definitiva) / indice FOI novembre 2026 (2025=100); la chiave «ott» indica l'ultimo mese disponibile
-const MASSIMALE={2011:44204,2012:45530,2013:46031,2014:46123,2015:46123,2016:46123,2017:46123,2018:46630,
+// prima fascia di retribuzione pensionabile (oltre si paga l'1% in più) – INPS
+const MASSIMALE={2011:43042,2012:44204,2013:45530,2014:46031,2015:46123,2016:46123,2017:46123,2018:46630,
   2019:47143,2020:47379,2021:47379,2022:48279,2023:52190,2024:55008,2025:55448,2026:56224};
 const INFL_2011=2.7; // FOI media annua 2011 (ISTAT, gennaio 2012)
+// Liberi professionisti iscritti alla Gestione separata INPS (circolari INPS annuali)
+const GS_ALIQ={2011:.2672,2012:.2772,2013:.2772,2014:.2772,2015:.2772,2016:.2772,2017:.2572,2018:.2572,
+  2019:.2572,2020:.2572,2021:.2598,2022:.2623,2023:.2623,2024:.2607,2025:.2607,2026:.2607};
+const GS_MAX={2011:93622,2012:96149,2013:99034,2014:100123,2015:100324,2016:100324,2017:100324,2018:101427,
+  2019:102543,2020:103055,2021:103055,2022:105014,2023:113520,2024:119650,2025:120607,2026:122295};
+const COSTI=0.22; // spese stimate: 22% dei compensi (= coefficiente di redditività del 78% del forfettario)
 
-const state={ref:'media', add:0.02, unit:'eur'};
+const state={ref:'media', add:0.02, unit:'eur', who:'dip'};
 try{const u=localStorage.getItem('unit');if(['eur','pct','idx'].includes(u))state.unit=u;}catch(e){}
 // conversione di un valore in euro nell'unità scelta, rispetto alla RAL 2011 di partenza
 const UNITS={
@@ -344,7 +420,7 @@ function esonero(g,y){
   if(y===2024){ if(m<=1923)return g*0.07; if(m<=2692)return g*0.06;}
   return 0;
 }
-function net(g,y){
+function netDip(g,y){
   const c=g*0.0919+Math.max(0,g-MASSIMALE[y])*0.01-esonero(g,y);
   const R=g-c, lorda=irpef(R,brackets(y)), d=detLav(R,y);
   let extra=0;
@@ -363,17 +439,51 @@ function net(g,y){
   const tax=Math.max(0,lorda-d)+R*state.add;
   return R-tax+extra;
 }
-// RAL minima che garantisce almeno il netto target (gestisce i "gradini" di bonus ed esoneri)
-function neededGross(target,y,hint){
+/* ---- Liberi professionisti (Gestione separata INPS) ---- */
+function detAut(R,y){ // detrazione per redditi di lavoro autonomo, art. 13 c. 5 TUIR
+  if(y<=2021){ if(R<=4800)return 1104; if(R<=55000)return 1104*(55000-R)/50200; return 0;}
+  let d; if(R<=5500)d=1265; else if(R<=28000)d=500+765*(28000-R)/22500; else if(R<=50000)d=500*(50000-R)/22000; else d=0;
+  if(R>11000&&R<=17000)d+=50; return d;
+}
+// imposta sostitutiva del regime agevolato aperto a un professionista già avviato (null = regime ordinario)
+function flatRate(c,y){
+  if(y===2011) return c<=30000?0.20:null;   // regime dei minimi (L. 244/2007)
+  if(y<=2014) return null;                   // dal 2012 il regime di vantaggio è solo per le nuove attività
+  const soglia=y===2015?15000:y<=2018?30000:y<=2022?65000:85000; // forfettario (L. 190/2014 e modifiche)
+  return c<=soglia?0.15:null;
+}
+function netPro(c,y,reg){
+  const R=c*(1-COSTI), contr=Math.min(R,GS_MAX[y])*GS_ALIQ[y], imp=Math.max(0,R-contr);
+  const sost=reg==='forf'?flatRate(c,y):null;
+  const tax=sost!==null? imp*sost : Math.max(0,irpef(imp,brackets(y))-detAut(R,y))+imp*state.add;
+  return R-contr-tax;
+}
+function net(g,y,who=state.who){return who==='dip'?netDip(g,y):netPro(g,y,who);}
+function regLabel(c,y,who=state.who){
+  if(who==='dip') return '';
+  if(who==='ord') return 'regime ordinario';
+  const r=flatRate(c,y);
+  if(r===0.20) return 'regime dei minimi (20%)';
+  if(r===0.15) return 'regime forfettario (15%)';
+  return y>=2012&&y<=2014? 'regime ordinario (forfettario non disponibile)':'regime ordinario (sopra la soglia)';
+}
+// lordo minimo che garantisce almeno il netto target (gestisce i "gradini" di bonus, esoneri e soglie)
+function neededGross(target,y,hint,who=state.who){
+  if(who!=='dip'){ // il netto non supera mai il 60% dei compensi: si parte da lì e si sale di 10 € alla volta
+    let g=Math.max(1000,Math.floor(target/0.6/10)*10);
+    while(netPro(g,y,who)>=target && g>1000) g=Math.max(1000,Math.floor(g*0.9/10)*10);
+    while(netPro(g,y,who)<target) g+=10;
+    return g;
+  }
   let g=Math.max(1000,Math.floor(hint*0.6/10)*10);
-  while(net(g,y)>=target && g>1000) g=Math.max(1000,g-Math.max(10,Math.round(g*0.1/10)*10));
-  while(net(g,y)<target) g+=10;
+  while(netDip(g,y)>=target && g>1000) g=Math.max(1000,g-Math.max(10,Math.round(g*0.1/10)*10));
+  while(netDip(g,y)<target) g+=10;
   return g;
 }
-function series(ral){
-  const n0=net(ral,2011);
-  return YEARS.map(y=>{const k=inflIndex(y), t=n0*k, solo=ral*k, fd=neededGross(t,y,solo);
-    return {y,k,solo,fd,target:t,gap:fd/solo-1};});
+function series(ral,who=state.who){
+  const n0=net(ral,2011,who);
+  return YEARS.map(y=>{const k=inflIndex(y), t=n0*k, solo=ral*k, fd=neededGross(t,y,solo,who);
+    return {y,k,solo,fd,target:t,gap:fd/solo-1,reg:regLabel(fd,y,who)};});
 }
 
 /* ================= FORMATTAZIONE ================= */
@@ -457,11 +567,34 @@ function barChart(host,{labels,values,est}){
 }
 
 /* ================= SEZIONI ================= */
+const WHO={
+  dip:{in11:'Stipendio lordo annuo (RAL) nel 2011 (€)',now:'La tua RAL attuale (facoltativo, €)',inv:'RAL di oggi (2026, €)',
+    gross:'Lordo necessario oggi (RAL)',grossInv:'RAL equivalente nel 2011',line:'RAL necessaria (con fiscal drag)',
+    mine:'La tua RAL',mineKpi:'La tua RAL attuale',colSolo:'RAL solo inflazione',colFd:'RAL con fiscal drag',miss:' lordi'},
+  pro:{in11:'Compensi annui nel 2011 (€, senza IVA)',now:'I tuoi compensi attuali (facoltativo, €)',inv:'Compensi annui di oggi (2026, €)',
+    gross:'Compensi necessari oggi',grossInv:'Compensi equivalenti nel 2011',line:'Compensi necessari (con tasse e contributi)',
+    mine:'I tuoi compensi',mineKpi:'I tuoi compensi attuali',colSolo:'Compensi solo inflazione',colFd:'Compensi con tasse e contributi',miss:' di compensi'}
+};
+const W=()=>WHO[state.who==='dip'?'dip':'pro'];
+const perMese=v=>state.who==='dip'?'Circa '+fmtE(v/13)+' al mese su 13 mensilità':'Circa '+fmtE(v/12)+' al mese';
+const NOTE={
+  forf:'Vale per i professionisti iscritti alla Gestione separata INPS, cioè senza una cassa di categoria. Il netto è quello che resta dopo spese, contributi e tasse. Le spese sono stimate al 22% dei compensi. Ogni anno si usa il regime agevolato, se i compensi stanno sotto la soglia di quell\'anno: i minimi al 20% nel 2011, il forfettario al 15% dal 2015. Dal 2012 al 2014 chi aveva già un\'attività non poteva usarlo e pagava l\'IRPEF normale.',
+  ord:'Vale per i professionisti iscritti alla Gestione separata INPS, cioè senza una cassa di categoria. Il netto è quello che resta dopo spese, contributi e tasse. Le spese sono stimate al 22% dei compensi. Si pagano l\'IRPEF, con le detrazioni per il lavoro autonomo, e le addizionali, ogni anno con le regole di quell\'anno.'
+};
+function syncWho(){
+  const w=W(), note=document.getElementById('whoNote');
+  document.querySelectorAll('.whoSel').forEach(x=>x.value=state.who);
+  document.getElementById('ralLab').textContent=w.in11;
+  document.getElementById('nowLab').textContent=w.now;
+  document.getElementById('invLab').textContent=w.inv;
+  document.getElementById('nowHint').textContent=state.who==='dip'?'Per confrontarla con quella necessaria':'Per confrontarli con quelli necessari';
+  note.hidden=state.who==='dip'; note.textContent=NOTE[state.who]||'';
+}
 function kpi(label,value,note,cls=''){return `<div class="card kpi"><div class="label">${label}</div><div class="value ${cls}">${value}</div><div class="note">${note||''}</div></div>`;}
 
 function renderHero(){
   const kMedia=COEF[2011]*REF2026.media, kOtt=COEF[2011]*REF2026.ott;
-  const keep=state.ref; state.ref='media'; const s=series(40000), last=s[s.length-1]; state.ref=keep;
+  const keep=state.ref; state.ref='media'; const s=series(40000,'dip'), last=s[s.length-1]; state.ref=keep;
   document.getElementById('heroKpis').innerHTML=
     kpi('Prezzi saliti dal 2011',fmtP(kOtt-1),'Fino a novembre 2026 (FOI). Sulla media 2026 stimata: '+fmtP(kMedia-1))+
     kpi('100 € del 2011 oggi valgono',fmtE(100/kOtt).replace(/\s?€/,' €'),'Potere d\'acquisto ai prezzi di novembre 2026')+
@@ -479,41 +612,44 @@ function renderInfl(){
 function renderCalc(){
   const ral=Math.max(10000,+document.getElementById('ral').value||0);
   const now=+document.getElementById('ralNow').value||0;
+  const w=W(), pro=state.who!=='dip';
   const s=series(ral), last=s[s.length-1], n0=net(ral,2011);
-  let kp=kpi('Netto annuo 2011',fmtE(n0),'Circa '+fmtE(n0/13)+' al mese su 13 mensilità')+
+  let kp=kpi('Netto annuo 2011',fmtE(n0),perMese(n0)+(pro?'. Nel 2011: '+regLabel(ral,2011):''))+
     kpi('Netto necessario oggi',fmtE(last.target),fmtP(last.k-1)+' di inflazione')+
-    kpi('Lordo necessario oggi (RAL)',fmtE(last.fd),'Con tasse e contributi di oggi');
+    kpi(w.gross,fmtE(last.fd),'Con tasse e contributi di oggi'+(pro?', '+last.reg:''));
   const gapE=last.fd-last.solo;
   kp+=kpi('Effetto di tasse e contributi',(gapE>=0?'+':'')+fmtE(gapE),gapE>=0?'In più rispetto alla sola inflazione ('+fmtE(last.solo)+')':'In meno: i tagli fiscali compensano ('+fmtE(last.solo)+' con la sola inflazione)',gapE>=0?'neg':'pos');
   if(now>0){
     const pp=net(now,2026)/last.k/n0-1;
-    kp+=kpi('La tua RAL attuale',fmtP(pp),pp>=0?'Potere d\'acquisto netto più alto rispetto al 2011':'Potere d\'acquisto netto più basso rispetto al 2011. Ti mancano '+fmtE(last.fd-now)+' lordi',pp>=0?'pos':'neg');
+    kp+=kpi(w.mineKpi,fmtP(pp),pp>=0?'Potere d\'acquisto netto più alto rispetto al 2011':'Potere d\'acquisto netto più basso rispetto al 2011'+(last.fd>now?'. Ti mancano '+fmtE(last.fd-now)+w.miss:''),pp>=0?'pos':'neg');
   }
   document.getElementById('calcKpis').innerHTML=kp;
   const U=UNITS[state.unit], cv=v=>U.conv(v,ral);
-  const ser=[{name:'RAL necessaria (con fiscal drag)',values:s.map(r=>cv(r.fd)),color:'var(--s1)'},
+  const ser=[{name:w.line,values:s.map(r=>cv(r.fd)),color:'var(--s1)'},
              {name:'Solo inflazione',values:s.map(r=>cv(r.solo)),color:'var(--ref)',dash:true}];
-  document.getElementById('calcLegend').innerHTML=ser.map(x=>`<span><i class="${x.dash?'dash':''}" style="border-color:${x.color}"></i>${x.name}</span>`).join('')+(now>0?`<span><i class="dash" style="border-color:var(--text-primary)"></i>La tua RAL attuale</span>`:'');
+  document.getElementById('calcLegend').innerHTML=ser.map(x=>`<span><i class="${x.dash?'dash':''}" style="border-color:${x.color}"></i>${x.name}</span>`).join('')+(now>0?`<span><i class="dash" style="border-color:var(--text-primary)"></i>${w.mineKpi}</span>`:'');
   lineChart(document.getElementById('chartCalc'),{labels:YEARS.map(yLab),series:ser,yFmt:U.axis,tipFmt:U.tip,
-    hline:now>0?{value:cv(now),label:'La tua RAL: '+fmtK(now)+(state.unit==='eur'?'':' ('+U.tip(cv(now))+')')}:null});
-  document.getElementById('calcTable').innerHTML='<thead><tr><th>Anno</th><th>Prezzi vs 2011</th><th>Netto necessario</th><th>RAL solo inflazione</th><th>RAL con fiscal drag</th><th>Differenza</th></tr></thead><tbody>'+
-    s.map(r=>`<tr><td>${yLab(r.y)}</td><td>${fmtP(r.k-1)}</td><td>${fmtE(r.target)}</td><td>${fmtE(r.solo)}</td><td><strong>${fmtE(r.fd)}</strong></td><td class="${r.gap>0.0005?'neg':r.gap<-0.0005?'pos':''}">${fmtP(r.gap)}</td></tr>`).join('')+'</tbody>';
+    hline:now>0?{value:cv(now),label:w.mine+': '+fmtK(now)+(state.unit==='eur'?'':' ('+U.tip(cv(now))+')')}:null});
+  const regCol=state.who==='forf';
+  document.getElementById('calcTable').innerHTML=`<thead><tr><th>Anno</th><th>Prezzi vs 2011</th><th>Netto necessario</th><th>${w.colSolo}</th><th>${w.colFd}</th><th>Differenza</th>${regCol?'<th>Regime</th>':''}</tr></thead><tbody>`+
+    s.map(r=>`<tr><td>${yLab(r.y)}</td><td>${fmtP(r.k-1)}</td><td>${fmtE(r.target)}</td><td>${fmtE(r.solo)}</td><td><strong>${fmtE(r.fd)}</strong></td><td class="${r.gap>0.0005?'neg':r.gap<-0.0005?'pos':''}">${fmtP(r.gap)}</td>${regCol?`<td>${/minimi/.test(r.reg)?'Minimi 20%':/forfettario \(15/.test(r.reg)?'Forfettario 15%':'Ordinario'}</td>`:''}</tr>`).join('')+'</tbody>';
 }
 
 function renderInv(){
   const g=Math.max(10000,+document.getElementById('invRal').value||0);
+  const w=W(), pro=state.who!=='dip';
   const k=inflIndex(2026), n26=net(g,2026), t11=n26/k;
   const g11=neededGross(t11,2011,g/k);
   document.getElementById('invKpis').innerHTML=
-    kpi('Netto annuo oggi',fmtE(n26),'Circa '+fmtE(n26/13)+' al mese su 13 mensilità')+
+    kpi('Netto annuo oggi',fmtE(n26),perMese(n26)+(pro?'. Oggi: '+regLabel(g,2026):''))+
     kpi('Lo stesso netto in euro del 2011',fmtE(t11),'Deflazionato con l\'indice FOI')+
-    kpi('RAL equivalente nel 2011',fmtE(g11),'Con le tasse e i contributi del 2011')+
+    kpi(w.grossInv,fmtE(g11),'Con le tasse e i contributi del 2011'+(pro?', '+regLabel(g11,2011):''))+
     kpi('Con la sola inflazione',fmtE(g/k),'Senza considerare il fisco');
 }
 
 const CMP=[{ral:30000,color:'var(--s1)'},{ral:40000,color:'var(--s2)'},{ral:70000,color:'var(--s3)'}];
 function renderCmp(){
-  const data=CMP.map(c=>({...c,s:series(c.ral)}));
+  const data=CMP.map(c=>({...c,s:series(c.ral,'dip')}));
   const U=UNITS[state.unit], rel=state.unit!=='eur';
   let ser=data.map(d=>({name:'RAL '+fmtK(d.ral)+' nel 2011',color:d.color,values:d.s.map(r=>U.conv(r.fd,d.ral))}));
   // la linea "solo inflazione" è comune a tutte le RAL solo in % o base 100
@@ -521,7 +657,7 @@ function renderCmp(){
   document.getElementById('cmpLegend').innerHTML=ser.map(x=>`<span><i class="${x.dash?'dash':''}" style="border-color:${x.color}"></i>${x.name}</span>`).join('');
   lineChart(document.getElementById('chartCmp'),{labels:YEARS.map(yLab),series:ser,yFmt:U.axis,tipFmt:U.tip});
   document.getElementById('cmpTable').innerHTML='<thead><tr><th>RAL 2011</th><th>Netto 2011</th><th>RAL 2026 (solo inflazione)</th><th>RAL 2026 (con fiscal drag)</th><th>Effetto fiscale</th></tr></thead><tbody>'+
-    data.map(d=>{const l=d.s[d.s.length-1];return `<tr><td>${fmtE(d.ral)}</td><td>${fmtE(net(d.ral,2011))}</td><td>${fmtE(l.solo)}</td><td><strong>${fmtE(l.fd)}</strong></td><td class="${l.gap>0?'neg':'pos'}">${fmtP(l.gap)}</td></tr>`;}).join('')+'</tbody>';
+    data.map(d=>{const l=d.s[d.s.length-1];return `<tr><td>${fmtE(d.ral)}</td><td>${fmtE(net(d.ral,2011,'dip'))}</td><td>${fmtE(l.solo)}</td><td><strong>${fmtE(l.fd)}</strong></td><td class="${l.gap>0?'neg':'pos'}">${fmtP(l.gap)}</td></tr>`;}).join('')+'</tbody>';
 }
 
 function renderAll(){renderHero();renderInfl();renderCalc();renderInv();renderCmp();}
@@ -532,6 +668,8 @@ ral.addEventListener('input',()=>{ralR.value=ral.value;renderCalc();});
 ralR.addEventListener('input',()=>{ral.value=ralR.value;renderCalc();});
 document.getElementById('ralNow').addEventListener('input',renderCalc);
 document.getElementById('invRal').addEventListener('input',renderInv);
+document.querySelectorAll('.whoSel').forEach(x=>x.addEventListener('change',()=>{state.who=x.value;syncWho();renderCalc();renderInv();}));
+syncWho();
 document.getElementById('add').addEventListener('input',e=>{state.add=Math.max(0,Math.min(5,+e.target.value||0))/100;renderAll();});
 document.querySelectorAll('[data-ref]').forEach(b=>b.addEventListener('click',()=>{
   state.ref=b.dataset.ref;document.querySelectorAll('[data-ref]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();}));
