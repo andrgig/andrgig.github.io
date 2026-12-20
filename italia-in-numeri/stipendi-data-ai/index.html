@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto pagano i lavori dei dati e dell'AI in Italia – 107 annunci LinkedIn</title>
+<meta name="description" content="Quanto offrono 107 annunci LinkedIn per Data Analyst, Data Engineer, Data Scientist, AI Engineer e Forward Deployed AI Engineer in Italia (dicembre 2026): RAL per ruolo, esperienza e settore, e competenze richieste.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececea; --axis:#9a9a9a;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --ref:#8a8a8a;
+  --accent:#257de0; --good:#006c10; --bad:#c0302f;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --ref:#8c8c8c;
+    --accent:#338ced; --good:#3fc256; --bad:#eb6263; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#262626; --axis:#6f6f6f;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --ref:#8c8c8c;
+  --accent:#338ced; --good:#3fc256; --bad:#eb6263; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.menu a{color:var(--text-secondary);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.menu a:hover,nav.menu a.active{color:var(--text-primary);background:var(--surface-2)}
+button.theme{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);
+  border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+section{margin:0 0 40px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--text-secondary);font-size:18px;max-width:760px;margin:0 0 24px}
+.sub{color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi .label{color:var(--text-secondary);font-size:13px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px}
+.kpi .note{color:var(--text-secondary);font-size:13px}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
+label.ctl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-secondary)}
+input[type=number],select{font:inherit;color:var(--text-primary);background:var(--surface-1);
+  border:1px solid var(--border);border-radius:10px;padding:9px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--surface-1);color:var(--text-secondary);padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--text-primary);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--text-secondary);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;border-radius:2px}
+.legend i.dash{border-top-style:dashed}
+.legend i.box{width:12px;height:12px;border:0;border-radius:3px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);
+  border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:170px;
+  opacity:0;transition:opacity .1s;z-index:5;white-space:nowrap}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .sw{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid var(--border)}
+.timeline li{position:relative;padding:0 0 16px 20px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--surface-1);border:2px solid var(--accent)}
+.timeline .yr{font-weight:700}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+footer{color:var(--text-secondary);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+small.muted{color:var(--text-secondary)}
+@media (max-width:640px){.brand-txt{display:none}.kpi .value{font-size:24px}}
+.plain{background:var(--surface-1);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:16px 0 0}
+.plain h3{margin:0 0 8px}
+.plain ul{margin:0;padding-left:18px}.plain li{margin:0 0 6px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}
+.gloss div{font-size:14px;color:var(--text-secondary)}.gloss b{display:block;font-size:15px;color:var(--text-primary)}
+.pizza{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:36px 0 12px;padding:18px 20px;border:1px solid var(--border,var(--line,#ddd));border-radius:12px;background:var(--surface-1,transparent)}
+.pizza p{margin:0;flex:1 1 340px;font-size:15px;line-height:1.55;color:var(--text-secondary,var(--mute,inherit))}
+.pizza p strong{color:var(--text-primary,var(--ink,inherit))}
+.pizza a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--accent,var(--acc,currentColor));border-radius:999px;color:var(--text-primary,var(--ink,inherit));font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.pizza a:hover{background:color-mix(in srgb,var(--accent,var(--acc,#888)) 12%,transparent)}
+.pizza a:focus-visible{outline:3px solid var(--accent,var(--acc,currentColor));outline-offset:3px}
+.rows text.lab{fill:var(--text-primary);font-size:13px}
+.rows text.val{font-size:12px}
+.rows .hit{fill:transparent;cursor:default}
+.rows g.r:hover .hit,.rows g.r:focus .hit{fill:var(--surface-2)}
+.rows g.r:focus{outline:none}
+.legend i.dot{width:10px;height:10px;border:0;border-radius:50%}
+.legend i.dash{width:16px;height:0;border:0;border-top:2px dashed var(--text-secondary);border-radius:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0 0}
+.nums div{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text-secondary)}
+.nums b{display:block;font-size:22px;color:var(--text-primary)}
+.warn{color:var(--bad);font-size:14px;margin:8px 0 0}
+.stack{display:grid;gap:16px;margin-top:16px}
+#calcList td{white-space:nowrap}
+#calcList td:first-child{white-space:normal;min-width:180px}
+.hm th,.hm td{text-align:center}
+.hm th:first-child,.hm td:first-child{text-align:left;min-width:190px;white-space:normal;position:sticky;left:0;background:var(--surface-1);z-index:1}
+@media (max-width:560px){.hm th:first-child,.hm td:first-child{min-width:120px;max-width:140px;font-size:13px}}
+.hm td.c{font-weight:600}
+.hm thead th{vertical-align:bottom;font-size:12px}
+.tablewrap.tall{max-height:520px;overflow:auto}
+.tablewrap.tall thead th{position:sticky;top:0;background:var(--surface-1)}
+tr.tot td{font-weight:600;border-top:2px solid var(--border)}
+.controls.two{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../" title="Tutte le pagine" style="color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap">←<span class="brand-txt"> L'Italia in numeri</span></a>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#numeri">Gli annunci in numeri</a>
+      <a href="#calcolatore">Quanto pagano</a>
+      <a href="#competenze">Competenze</a>
+      <a href="#metodo">Metodo</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambia tema">◐ Tema</button>
+  </div>
+</header>
+
+<main>
+<section id="sintesi">
+  <h1>Dati e AI: quanto paga davvero il mercato</h1>
+  <p class="lead">Da giugno 2026 gli annunci di lavoro devono dire quanto pagano. Abbiamo letto 107 annunci per i lavori dei dati e dell'intelligenza artificiale, pubblicati su LinkedIn in Italia: ecco quanto offrono, ruolo per ruolo, a seconda dell'esperienza e del settore, e quali competenze chiedono.</p>
+  <div class="plain">
+    <h3>In parole semplici</h3>
+    <ul>
+      <li>Abbiamo letto 107 annunci per Data Analyst, Data Engineer, Data Scientist, AI Engineer, Forward Deployed AI Engineer e ruoli vicini. Erano attivi su LinkedIn in Italia il 20 dicembre 2026. È un campione, non tutto il mercato.</li>
+      <li>In 94 annunci su 107 c'è la RAL, come prevede la legge dal 7 giugno 2026.</li>
+      <li>Lo stipendio cresce con l'esperienza: la mediana delle RAL minime è 32.000 euro per un junior, 41.575 per un mid e 55.000 per un senior.</li>
+      <li>Ruoli diversi e livelli diversi pagano in modo diverso: per questo confrontiamo gli stipendi solo a parità di ruolo ed esperienza.</li>
+      <li>A parità di ruolo ed esperienza, le aziende di software e AI e le banche offrono di solito più delle società di consulenza. Ma per ogni combinazione gli annunci sono pochi.</li>
+      <li>Ogni ruolo chiede competenze diverse: il Data Engineer pipeline e cloud, il Data Scientist statistica e machine learning, l'AI Engineer agenti e sviluppo software.</li>
+    </ul>
+  </div>
+  <div class="plain" style="border-left-color:var(--border)">
+    <h3>Le parole che servono</h3>
+    <div class="gloss">
+      <div><b>RAL</b>Retribuzione annua lorda: lo stipendio di un anno prima di tasse e contributi.</div>
+      <div><b>Mediana</b>Il valore che sta a metà: metà degli annunci offre di più, metà di meno. I casi estremi la spostano poco.</div>
+      <div><b>Fascia retributiva</b>Il minimo e il massimo che l'azienda è disposta a pagare per quel posto.</div>
+      <div><b>Data Engineer</b>Costruisce e gestisce i «tubi» che portano i dati dove servono.</div>
+      <div><b>Data Scientist</b>Usa statistica e modelli per rispondere alle domande dell'azienda con i dati.</div>
+      <div><b>AI Engineer</b>Costruisce applicazioni che usano modelli di intelligenza artificiale, come assistenti e chatbot.</div>
+      <div><b>Forward Deployed Engineer</b>Un ingegnere che lavora accanto ai clienti per far funzionare davvero l'AI nelle loro aziende.</div>
+      <div><b>RAG</b>Una tecnica che fa rispondere un modello di AI usando i documenti di un'azienda.</div>
+      <div><b>MLOps e LLMOps</b>Il lavoro per tenere in funzione i modelli: costi, tempi di risposta, controlli di sicurezza.</div>
+    </div>
+  </div>
+</section>
+
+<section id="numeri">
+  <h2>Gli annunci in numeri</h2>
+  <p class="sub">Quanti annunci dicono lo stipendio, come cambia la RAL con l'esperienza, chi assume e dove si lavora.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Cosa dicono i 107 annunci</h3>
+      <div class="nums">
+        <div><b>107</b>annunci letti</div>
+        <div><b>93</b>con la RAL minima</div>
+        <div><b>71</b>con la RAL massima</div>
+        <div><b>13</b>senza RAL</div>
+      </div>
+      <p>In tutto 94 annunci danno almeno una cifra. Tra i 13 senza cifre ci sono aziende estere e società di consulenza. Due sono casi particolari: una collaborazione pagata a giornata e un ruolo da cofondatore pagato anche con quote della società.</p>
+      <p>Nella metà degli annunci con minimo e massimo, il massimo supera il minimo di meno di un terzo. La fascia più larga va da 40.000 a 150.000 euro.</p>
+    </div>
+    <div class="card">
+      <h3>La nuova legge</h3>
+      <p>Dal 7 giugno 2026 chi pubblica un annuncio di lavoro deve indicare lo stipendio iniziale, o una fascia non troppo ampia, e il contratto collettivo applicato.</p>
+      <p>Lo prevede il decreto legislativo 7 maggio 2026, n. 96. Recepisce la direttiva europea 2023/970 sulla parità e la trasparenza delle retribuzioni. Il decreto vieta anche di chiedere ai candidati quanto guadagnano nel lavoro attuale o in quelli passati.</p>
+      <p>Non controlliamo se gli annunci rispettano la legge. Servirebbero informazioni che l'annuncio non dà, per esempio dove ha sede il datore di lavoro e che contratto offre.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>La RAL per livello di esperienza</h3>
+    <p class="sub" style="margin:0 0 10px">Ogni riga è un annuncio: dal minimo al massimo della sua fascia. Gli annunci sono ordinati dal minimo più basso al più alto.</p>
+    <div class="legend"><span><i class="box dot" style="background:var(--s1)"></i>RAL minima</span><span><i class="box dot" style="background:var(--s2)"></i>RAL massima</span><span><i class="box dash" style="border-top-color:var(--s1)"></i>Mediana dei minimi</span><span><i class="box dash" style="border-top-color:var(--s2)"></i>Mediana dei massimi</span></div>
+    <div class="chart" id="chDist"></div>
+    <p>Anche a parità di esperienza le offerte sono molto diverse. Per un junior la RAL minima va da 25.500 a 60.000 euro, per un mid da 28.000 a 95.100, per un senior da 33.059 a 80.000. Le mediane salgono con l'esperienza: 32.000-40.000 euro per un junior, 41.575-55.000 per un mid, 55.000-69.625 per un senior. Le differenze dipendono soprattutto da ruolo e settore: le trovi nella sezione «Quanto pagano, ruolo per ruolo». Non sono nel grafico i 17 annunci che non indicano l'esperienza.</p>
+    <details><summary>Mostra la tabella</summary><div class="tablewrap"><table><thead><tr><th>Esperienza</th><th>Annunci</th><th>Con la RAL</th><th>RAL minima: da – a</th><th>RAL minima (mediana)</th><th>RAL massima (mediana)</th><th>RAL massima più alta</th></tr></thead><tbody><tr><td>Junior (meno di 3 anni)</td><td>22</td><td>18</td><td>25.500 – 60.000</td><td>32.000 €</td><td>40.000 €</td><td>150.000 €</td></tr><tr><td>Mid (3-5 anni)</td><td>36</td><td>32</td><td>28.000 – 95.100</td><td>41.575 €</td><td>55.000 €</td><td>123.000 €</td></tr><tr><td>Senior (6 anni e più)</td><td>32</td><td>27</td><td>33.059 – 80.000</td><td>55.000 €</td><td>69.625 €</td><td>126.500 €</td></tr></tbody></table></div></details>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>Quanti annunci per settore</h3>
+      <div class="chart" id="chSetN"></div>
+      <p>La consulenza e i servizi IT pubblicano più annunci: 34 su 107, quasi uno su tre. Seguono banche, assicurazioni e fintech (17) e le aziende di software, cloud e AI (15). È il nostro campione, non tutto il mercato: i numeri dipendono anche dalle ricerche fatte.</p>
+    </div>
+    <div class="card">
+      <h3>Settore ed esperienza</h3>
+      <div class="tablewrap"><table><thead><tr><th>Settore</th><th>Junior</th><th>Mid</th><th>Senior</th><th>Non indicata</th><th>Totale</th></tr></thead><tbody><tr><td>Consulenza &amp; IT services</td><td>10</td><td>8</td><td>9</td><td>7</td><td>34</td></tr><tr><td>Banche, assicurazioni &amp; fintech</td><td>3</td><td>5</td><td>8</td><td>1</td><td>17</td></tr><tr><td>Software, cloud &amp; AI vendor</td><td>0</td><td>5</td><td>8</td><td>2</td><td>15</td></tr><tr><td>Industria &amp; manifattura</td><td>1</td><td>3</td><td>1</td><td>4</td><td>9</td></tr><tr><td>Trasporti, mobilità &amp; travel</td><td>4</td><td>4</td><td>0</td><td>0</td><td>8</td></tr><tr><td>Altro / non specificato</td><td>0</td><td>4</td><td>2</td><td>1</td><td>7</td></tr><tr><td>Retail, lusso &amp; consumer</td><td>2</td><td>3</td><td>1</td><td>0</td><td>6</td></tr><tr><td>Telecom &amp; media</td><td>0</td><td>2</td><td>3</td><td>0</td><td>5</td></tr><tr><td>Energia &amp; utilities</td><td>2</td><td>1</td><td>0</td><td>1</td><td>4</td></tr><tr><td>Sanità &amp; life sciences</td><td>0</td><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr class="tot"><td>Totale</td><td>22</td><td>36</td><td>32</td><td>17</td><td>107</td></tr></tbody></table></div>
+      <p>La consulenza pubblica quasi metà degli annunci per junior: 10 su 22. Le aziende di software, cloud e AI non ne hanno nessuno: cercano soprattutto senior (8 annunci su 15).</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Dove e come si lavora</h3>
+    <div class="nums">
+      <div><b>82 su 107</b>a Milano e provincia, poi Roma (7) e Torino (4)</div>
+      <div><b>51</b>in parte in sede e in parte da remoto</div>
+      <div><b>11</b>tutto da remoto</div>
+      <div><b>13</b>solo in sede</div>
+      <div><b>32</b>non dicono come si lavora</div>
+    </div>
+    <p>Milano pesa molto anche per come funziona la ricerca: LinkedIn mostra prima gli annunci vicini a chi cerca. Per le altre città il campione dice poco.</p>
+  </div>
+</section>
+
+<section id="calcolatore">
+  <h2>Quanto pagano, ruolo per ruolo</h2>
+  <p class="sub">Scegli ruolo ed esperienza: vedi la fascia offerta negli annunci e in quali settori si paga di più.</p>
+  <div class="card">
+    <div class="controls two">
+      <label class="ctl">Ruolo<select id="fRuo"></select></label>
+      <label class="ctl">Esperienza<select id="fSen"></select></label>
+    </div>
+    <div class="grid kpis" id="calcKpis"></div>
+    <p class="warn" id="calcWarn" hidden></p>
+    <h3 style="margin-top:20px" id="calcSetTitle">Settore per settore</h3>
+    <div class="legend"><span><i class="box dot" style="background:var(--s1)"></i>RAL minima (mediana)</span><span><i class="box dot" style="background:var(--s2)"></i>RAL massima (mediana)</span></div>
+    <div class="chart" id="chCalcSet"></div>
+    <details><summary id="calcListSum">Mostra gli annunci</summary><div class="tablewrap tall"><table id="calcList"></table></div></details>
+    <p>Con lo stesso ruolo e lo stesso livello, le aziende di software e AI e le banche offrono di solito più delle società di consulenza: succede in 7 confronti su 8. Per un Forward Deployed Engineer mid, per esempio, le aziende di software offrono 72.500-92.000 euro (4 annunci). Per un AI Engineer senior una banca offre 65.000-80.000 euro, le società di consulenza 45.000-65.800 (3 annunci). Per molte combinazioni ci sono però 1 o 2 annunci: i valori sono solo indicativi.</p>
+    <details><summary>Tutte le fasce per ruolo, esperienza e settore</summary><div class="tablewrap tall"><table id="tabAll"><thead><tr><th>Ruolo</th><th>Esperienza</th><th>Settore</th><th>Annunci con RAL minima</th><th>RAL minima (mediana)</th><th>RAL massima (mediana)</th></tr></thead><tbody><tr class="tot"><td>Data Analyst / BI</td><td>Junior (meno di 3 anni)</td><td>Tutti i settori</td><td>2</td><td>29.000 €</td><td>35.000 €</td></tr><tr><td>Data Analyst / BI</td><td>Junior (meno di 3 anni)</td><td>Banche, assicurazioni &amp; fintech</td><td>1</td><td>30.000 €</td><td>n.d.</td></tr><tr><td>Data Analyst / BI</td><td>Junior (meno di 3 anni)</td><td>Consulenza &amp; IT services</td><td>1</td><td>28.000 €</td><td>35.000 €</td></tr><tr class="tot"><td>Data Analyst / BI</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>2</td><td>44.500 €</td><td>45.000 €</td></tr><tr><td>Data Analyst / BI</td><td>Mid (3-5 anni)</td><td>Retail, lusso &amp; consumer</td><td>1</td><td>45.000 €</td><td>45.000 €</td></tr><tr><td>Data Analyst / BI</td><td>Mid (3-5 anni)</td><td>Industria &amp; manifattura</td><td>1</td><td>44.000 €</td><td>n.d.</td></tr><tr class="tot"><td>Data Analyst / BI</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>1</td><td>45.000 €</td><td>50.000 €</td></tr><tr><td>Data Analyst / BI</td><td>Senior (6 anni e più)</td><td>Retail, lusso &amp; consumer</td><td>1</td><td>45.000 €</td><td>50.000 €</td></tr><tr class="tot"><td>Data Engineer</td><td>Junior (meno di 3 anni)</td><td>Tutti i settori</td><td>1</td><td>32.000 €</td><td>36.000 €</td></tr><tr><td>Data Engineer</td><td>Junior (meno di 3 anni)</td><td>Trasporti, mobilità &amp; travel</td><td>1</td><td>32.000 €</td><td>36.000 €</td></tr><tr class="tot"><td>Data Engineer</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>4</td><td>36.000 €</td><td>52.500 €</td></tr><tr><td>Data Engineer</td><td>Mid (3-5 anni)</td><td>Industria &amp; manifattura</td><td>1</td><td>40.000 €</td><td>n.d.</td></tr><tr><td>Data Engineer</td><td>Mid (3-5 anni)</td><td>Retail, lusso &amp; consumer</td><td>2</td><td>34.000 €</td><td>50.000 €</td></tr><tr><td>Data Engineer</td><td>Mid (3-5 anni)</td><td>Consulenza &amp; IT services</td><td>1</td><td>32.000 €</td><td>55.000 €</td></tr><tr class="tot"><td>Data Engineer</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>5</td><td>60.000 €</td><td>78.414 €</td></tr><tr><td>Data Engineer</td><td>Senior (6 anni e più)</td><td>Software, cloud &amp; AI vendor</td><td>1</td><td>80.000 €</td><td>n.d.</td></tr><tr><td>Data Engineer</td><td>Senior (6 anni e più)</td><td>Banche, assicurazioni &amp; fintech</td><td>4</td><td>57.500 €</td><td>78.414 €</td></tr><tr class="tot"><td>Data Scientist</td><td>Junior (meno di 3 anni)</td><td>Tutti i settori</td><td>5</td><td>36.000 €</td><td>45.000 €</td></tr><tr><td>Data Scientist</td><td>Junior (meno di 3 anni)</td><td>Banche, assicurazioni &amp; fintech</td><td>2</td><td>49.000 €</td><td>70.000 €</td></tr><tr><td>Data Scientist</td><td>Junior (meno di 3 anni)</td><td>Retail, lusso &amp; consumer</td><td>1</td><td>35.000 €</td><td>45.000 €</td></tr><tr><td>Data Scientist</td><td>Junior (meno di 3 anni)</td><td>Trasporti, mobilità &amp; travel</td><td>2</td><td>34.000 €</td><td>38.000 €</td></tr><tr class="tot"><td>Data Scientist</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>5</td><td>42.000 €</td><td>60.000 €</td></tr><tr><td>Data Scientist</td><td>Mid (3-5 anni)</td><td>Energia &amp; utilities</td><td>1</td><td>50.000 €</td><td>70.000 €</td></tr><tr><td>Data Scientist</td><td>Mid (3-5 anni)</td><td>Trasporti, mobilità &amp; travel</td><td>1</td><td>45.000 €</td><td>60.000 €</td></tr><tr><td>Data Scientist</td><td>Mid (3-5 anni)</td><td>Altro / non specificato</td><td>1</td><td>42.000 €</td><td>n.d.</td></tr><tr><td>Data Scientist</td><td>Mid (3-5 anni)</td><td>Sanità &amp; life sciences</td><td>1</td><td>41.575 €</td><td>n.d.</td></tr><tr><td>Data Scientist</td><td>Mid (3-5 anni)</td><td>Banche, assicurazioni &amp; fintech</td><td>1</td><td>39.000 €</td><td>49.000 €</td></tr><tr class="tot"><td>Data Scientist</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>5</td><td>51.000 €</td><td>93.142 €</td></tr><tr><td>Data Scientist</td><td>Senior (6 anni e più)</td><td>Banche, assicurazioni &amp; fintech</td><td>3</td><td>65.133 €</td><td>93.142 €</td></tr><tr><td>Data Scientist</td><td>Senior (6 anni e più)</td><td>Telecom &amp; media</td><td>1</td><td>51.000 €</td><td>n.d.</td></tr><tr><td>Data Scientist</td><td>Senior (6 anni e più)</td><td>Industria &amp; manifattura</td><td>1</td><td>45.000 €</td><td>60.000 €</td></tr><tr class="tot"><td>AI Engineer</td><td>Junior (meno di 3 anni)</td><td>Tutti i settori</td><td>2</td><td>30.000 €</td><td>44.000 €</td></tr><tr><td>AI Engineer</td><td>Junior (meno di 3 anni)</td><td>Retail, lusso &amp; consumer</td><td>1</td><td>32.000 €</td><td>42.000 €</td></tr><tr><td>AI Engineer</td><td>Junior (meno di 3 anni)</td><td>Consulenza &amp; IT services</td><td>1</td><td>28.000 €</td><td>46.000 €</td></tr><tr class="tot"><td>AI Engineer</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>4</td><td>40.000 €</td><td>55.500 €</td></tr><tr><td>AI Engineer</td><td>Mid (3-5 anni)</td><td>Banche, assicurazioni &amp; fintech</td><td>1</td><td>44.000 €</td><td>56.000 €</td></tr><tr><td>AI Engineer</td><td>Mid (3-5 anni)</td><td>Consulenza &amp; IT services</td><td>2</td><td>39.000 €</td><td>61.250 €</td></tr><tr><td>AI Engineer</td><td>Mid (3-5 anni)</td><td>Telecom &amp; media</td><td>1</td><td>36.000 €</td><td>n.d.</td></tr><tr class="tot"><td>AI Engineer</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>4</td><td>55.000 €</td><td>66.025 €</td></tr><tr><td>AI Engineer</td><td>Senior (6 anni e più)</td><td>Banche, assicurazioni &amp; fintech</td><td>1</td><td>65.000 €</td><td>80.000 €</td></tr><tr><td>AI Engineer</td><td>Senior (6 anni e più)</td><td>Consulenza &amp; IT services</td><td>3</td><td>45.000 €</td><td>65.800 €</td></tr><tr class="tot"><td>Forward Deployed AI Engineer</td><td>Junior (meno di 3 anni)</td><td>Tutti i settori</td><td>3</td><td>29.800 €</td><td>29.800 €</td></tr><tr><td>Forward Deployed AI Engineer</td><td>Junior (meno di 3 anni)</td><td>Consulenza &amp; IT services</td><td>3</td><td>29.800 €</td><td>29.800 €</td></tr><tr class="tot"><td>Forward Deployed AI Engineer</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>7</td><td>55.000 €</td><td>75.000 €</td></tr><tr><td>Forward Deployed AI Engineer</td><td>Mid (3-5 anni)</td><td>Software, cloud &amp; AI vendor</td><td>4</td><td>72.500 €</td><td>92.000 €</td></tr><tr><td>Forward Deployed AI Engineer</td><td>Mid (3-5 anni)</td><td>Banche, assicurazioni &amp; fintech</td><td>1</td><td>55.000 €</td><td>70.000 €</td></tr><tr><td>Forward Deployed AI Engineer</td><td>Mid (3-5 anni)</td><td>Altro / non specificato</td><td>2</td><td>47.500 €</td><td>67.500 €</td></tr><tr class="tot"><td>Forward Deployed AI Engineer</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>3</td><td>60.000 €</td><td>97.100 €</td></tr><tr><td>Forward Deployed AI Engineer</td><td>Senior (6 anni e più)</td><td>Software, cloud &amp; AI vendor</td><td>1</td><td>70.425 €</td><td>94.200 €</td></tr><tr><td>Forward Deployed AI Engineer</td><td>Senior (6 anni e più)</td><td>Consulenza &amp; IT services</td><td>1</td><td>60.000 €</td><td>n.d.</td></tr><tr><td>Forward Deployed AI Engineer</td><td>Senior (6 anni e più)</td><td>Altro / non specificato</td><td>1</td><td>60.000 €</td><td>100.000 €</td></tr><tr class="tot"><td>ML / LLM Engineer (MLOps)</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>2</td><td>32.000 €</td><td>50.500 €</td></tr><tr><td>ML / LLM Engineer (MLOps)</td><td>Mid (3-5 anni)</td><td>Consulenza &amp; IT services</td><td>2</td><td>32.000 €</td><td>50.500 €</td></tr><tr class="tot"><td>ML / LLM Engineer (MLOps)</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>2</td><td>47.500 €</td><td>66.750 €</td></tr><tr><td>ML / LLM Engineer (MLOps)</td><td>Senior (6 anni e più)</td><td>Consulenza &amp; IT services</td><td>1</td><td>50.000 €</td><td>78.500 €</td></tr><tr><td>ML / LLM Engineer (MLOps)</td><td>Senior (6 anni e più)</td><td>Software, cloud &amp; AI vendor</td><td>1</td><td>45.000 €</td><td>55.000 €</td></tr><tr class="tot"><td>AI Platform Engineer</td><td>Junior (meno di 3 anni)</td><td>Tutti i settori</td><td>1</td><td>32.000 €</td><td>40.000 €</td></tr><tr><td>AI Platform Engineer</td><td>Junior (meno di 3 anni)</td><td>Industria &amp; manifattura</td><td>1</td><td>32.000 €</td><td>40.000 €</td></tr><tr class="tot"><td>AI Platform Engineer</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>2</td><td>40.000 €</td><td>47.000 €</td></tr><tr><td>AI Platform Engineer</td><td>Mid (3-5 anni)</td><td>Trasporti, mobilità &amp; travel</td><td>1</td><td>40.000 €</td><td>47.000 €</td></tr><tr><td>AI Platform Engineer</td><td>Mid (3-5 anni)</td><td>Banche, assicurazioni &amp; fintech</td><td>1</td><td>40.000 €</td><td>n.d.</td></tr><tr class="tot"><td>AI Platform Engineer</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>5</td><td>47.500 €</td><td>60.000 €</td></tr><tr><td>AI Platform Engineer</td><td>Senior (6 anni e più)</td><td>Software, cloud &amp; AI vendor</td><td>1</td><td>65.000 €</td><td>90.000 €</td></tr><tr><td>AI Platform Engineer</td><td>Senior (6 anni e più)</td><td>Consulenza &amp; IT services</td><td>2</td><td>47.500 €</td><td>57.500 €</td></tr><tr><td>AI Platform Engineer</td><td>Senior (6 anni e più)</td><td>Telecom &amp; media</td><td>1</td><td>47.500 €</td><td>n.d.</td></tr><tr><td>AI Platform Engineer</td><td>Senior (6 anni e più)</td><td>Altro / non specificato</td><td>1</td><td>45.000 €</td><td>55.000 €</td></tr><tr class="tot"><td>AI Solution Architect / Consultant</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>2</td><td>50.250 €</td><td>55.000 €</td></tr><tr><td>AI Solution Architect / Consultant</td><td>Mid (3-5 anni)</td><td>Software, cloud &amp; AI vendor</td><td>1</td><td>55.500 €</td><td>n.d.</td></tr><tr><td>AI Solution Architect / Consultant</td><td>Mid (3-5 anni)</td><td>Consulenza &amp; IT services</td><td>1</td><td>45.000 €</td><td>55.000 €</td></tr><tr class="tot"><td>AI Solution Architect / Consultant</td><td>Senior (6 anni e più)</td><td>Tutti i settori</td><td>1</td><td>67.400 €</td><td>126.500 €</td></tr><tr><td>AI Solution Architect / Consultant</td><td>Senior (6 anni e più)</td><td>Consulenza &amp; IT services</td><td>1</td><td>67.400 €</td><td>126.500 €</td></tr><tr class="tot"><td>Data &amp; AI Engineer (ibrido)</td><td>Junior (meno di 3 anni)</td><td>Tutti i settori</td><td>1</td><td>28.000 €</td><td>n.d.</td></tr><tr><td>Data &amp; AI Engineer (ibrido)</td><td>Junior (meno di 3 anni)</td><td>Consulenza &amp; IT services</td><td>1</td><td>28.000 €</td><td>n.d.</td></tr><tr class="tot"><td>Data &amp; AI Engineer (ibrido)</td><td>Mid (3-5 anni)</td><td>Tutti i settori</td><td>2</td><td>34.500 €</td><td>35.000 €</td></tr><tr><td>Data &amp; AI Engineer (ibrido)</td><td>Mid (3-5 anni)</td><td>Banche, assicurazioni &amp; fintech</td><td>1</td><td>39.000 €</td><td>n.d.</td></tr><tr><td>Data &amp; AI Engineer (ibrido)</td><td>Mid (3-5 anni)</td><td>Consulenza &amp; IT services</td><td>1</td><td>30.000 €</td><td>35.000 €</td></tr></tbody></table></div></details>
+    <p><small class="muted">Fascia tipica: dalla mediana delle RAL minime alla mediana delle RAL massime. Restano fuori i 17 annunci che non indicano l'esperienza e gli 8 del gruppo «Altro». Tra i Forward Deployed Engineer junior, 2 annunci su 3 sono posizioni «visiting» a 29.800 euro.</small></p>
+  </div>
+</section>
+
+<section id="competenze">
+  <h2>Cosa chiedono, ruolo per ruolo</h2>
+  <p class="sub">Su 100 annunci, quanti citano ogni competenza, tra requisiti e «sarebbe un plus». Più il colore è scuro, più la competenza è chiesta.</p>
+  <div class="card">
+    <div class="seg" role="group" aria-label="Confronta per" style="margin-bottom:12px">
+      <button type="button" data-hm="ruolo" aria-pressed="true">Per ruolo</button>
+      <button type="button" data-hm="livello" aria-pressed="false">Per esperienza</button>
+    </div>
+    <div class="tablewrap hm" id="hmRuolo"><table><thead><tr><th>Competenza</th><th>Data Analyst / BI<br><span style="font-weight:400">6 annunci</span></th><th>Data Engineer<br><span style="font-weight:400">14 annunci</span></th><th>Data Scientist<br><span style="font-weight:400">17 annunci</span></th><th>AI Engineer<br><span style="font-weight:400">17 annunci</span></th><th>Forward Deployed<br><span style="font-weight:400">22 annunci</span></th><th>ML / LLM Engineer<br><span style="font-weight:400">5 annunci</span></th><th>AI Platform<br><span style="font-weight:400">10 annunci</span></th></tr></thead><tbody><tr><td>Python</td><td class="c" style="background:color-mix(in srgb,var(--s1) 45%,transparent);color:var(--text-primary)">50</td><td class="c" style="background:color-mix(in srgb,var(--s1) 84%,transparent);color:#fff">93</td><td class="c" style="background:color-mix(in srgb,var(--s1) 79%,transparent);color:#fff">88</td><td class="c" style="background:color-mix(in srgb,var(--s1) 74%,transparent);color:#fff">82</td><td class="c" style="background:color-mix(in srgb,var(--s1) 61%,transparent);color:#fff">68</td><td class="c" style="background:color-mix(in srgb,var(--s1) 90%,transparent);color:#fff">100</td><td class="c" style="background:color-mix(in srgb,var(--s1) 90%,transparent);color:#fff">100</td></tr><tr><td>Cloud (Azure, AWS, Google)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 45%,transparent);color:var(--text-primary)">50</td><td class="c" style="background:color-mix(in srgb,var(--s1) 90%,transparent);color:#fff">100</td><td class="c" style="background:color-mix(in srgb,var(--s1) 48%,transparent);color:var(--text-primary)">53</td><td class="c" style="background:color-mix(in srgb,var(--s1) 74%,transparent);color:#fff">82</td><td class="c" style="background:color-mix(in srgb,var(--s1) 37%,transparent);color:var(--text-primary)">41</td><td class="c" style="background:color-mix(in srgb,var(--s1) 18%,transparent);color:var(--text-primary)">20</td><td class="c" style="background:color-mix(in srgb,var(--s1) 45%,transparent);color:var(--text-primary)">50</td></tr><tr><td>LLM e AI generativa</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 19%,transparent);color:var(--text-primary)">21</td><td class="c" style="background:color-mix(in srgb,var(--s1) 37%,transparent);color:var(--text-primary)">41</td><td class="c" style="background:color-mix(in srgb,var(--s1) 58%,transparent);color:#fff">65</td><td class="c" style="background:color-mix(in srgb,var(--s1) 40%,transparent);color:var(--text-primary)">45</td><td class="c" style="background:color-mix(in srgb,var(--s1) 90%,transparent);color:#fff">100</td><td class="c" style="background:color-mix(in srgb,var(--s1) 63%,transparent);color:#fff">70</td></tr><tr><td>Agenti AI (LangChain, LangGraph, MCP)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 26%,transparent);color:var(--text-primary)">29</td><td class="c" style="background:color-mix(in srgb,var(--s1) 79%,transparent);color:#fff">88</td><td class="c" style="background:color-mix(in srgb,var(--s1) 61%,transparent);color:#fff">68</td><td class="c" style="background:color-mix(in srgb,var(--s1) 18%,transparent);color:var(--text-primary)">20</td><td class="c" style="background:color-mix(in srgb,var(--s1) 36%,transparent);color:var(--text-primary)">40</td></tr><tr><td>SQL</td><td class="c" style="background:color-mix(in srgb,var(--s1) 60%,transparent);color:#fff">67</td><td class="c" style="background:color-mix(in srgb,var(--s1) 71%,transparent);color:#fff">79</td><td class="c" style="background:color-mix(in srgb,var(--s1) 64%,transparent);color:#fff">71</td><td class="c" style="background:color-mix(in srgb,var(--s1) 16%,transparent);color:var(--text-primary)">18</td><td class="c" style="background:color-mix(in srgb,var(--s1) 21%,transparent);color:var(--text-primary)">23</td><td class="c" style="background:color-mix(in srgb,var(--s1) 54%,transparent);color:#fff">60</td><td class="c" style="background:color-mix(in srgb,var(--s1) 18%,transparent);color:var(--text-primary)">20</td></tr><tr><td>CI/CD e DevOps</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 58%,transparent);color:#fff">64</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td><td class="c" style="background:color-mix(in srgb,var(--s1) 64%,transparent);color:#fff">71</td><td class="c" style="background:color-mix(in srgb,var(--s1) 29%,transparent);color:var(--text-primary)">32</td><td class="c" style="background:color-mix(in srgb,var(--s1) 72%,transparent);color:#fff">80</td><td class="c" style="background:color-mix(in srgb,var(--s1) 81%,transparent);color:#fff">90</td></tr><tr><td>Sviluppo software (Java, TypeScript, API)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td><td class="c" style="background:color-mix(in srgb,var(--s1) 74%,transparent);color:#fff">82</td><td class="c" style="background:color-mix(in srgb,var(--s1) 50%,transparent);color:#fff">55</td><td class="c" style="background:color-mix(in srgb,var(--s1) 72%,transparent);color:#fff">80</td><td class="c" style="background:color-mix(in srgb,var(--s1) 18%,transparent);color:var(--text-primary)">20</td></tr><tr><td>RAG e database vettoriali</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 16%,transparent);color:var(--text-primary)">18</td><td class="c" style="background:color-mix(in srgb,var(--s1) 64%,transparent);color:#fff">71</td><td class="c" style="background:color-mix(in srgb,var(--s1) 32%,transparent);color:var(--text-primary)">36</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 27%,transparent);color:var(--text-primary)">30</td></tr><tr><td>Container e Kubernetes</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 11%,transparent);color:var(--text-primary)">12</td><td class="c" style="background:color-mix(in srgb,var(--s1) 48%,transparent);color:var(--text-primary)">53</td><td class="c" style="background:color-mix(in srgb,var(--s1) 40%,transparent);color:var(--text-primary)">45</td><td class="c" style="background:color-mix(in srgb,var(--s1) 18%,transparent);color:var(--text-primary)">20</td><td class="c" style="background:color-mix(in srgb,var(--s1) 63%,transparent);color:#fff">70</td></tr><tr><td>Spark e Databricks</td><td class="c" style="background:color-mix(in srgb,var(--s1) 15%,transparent);color:var(--text-primary)">17</td><td class="c" style="background:color-mix(in srgb,var(--s1) 71%,transparent);color:#fff">79</td><td class="c" style="background:color-mix(in srgb,var(--s1) 37%,transparent);color:var(--text-primary)">41</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td><td class="c" style="background:color-mix(in srgb,var(--s1) 24%,transparent);color:var(--text-primary)">27</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 27%,transparent);color:var(--text-primary)">30</td></tr><tr><td>Machine learning</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 74%,transparent);color:#fff">82</td><td class="c" style="background:color-mix(in srgb,var(--s1) 11%,transparent);color:var(--text-primary)">12</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 72%,transparent);color:#fff">80</td><td class="c" style="background:color-mix(in srgb,var(--s1) 9%,transparent);color:var(--text-primary)">10</td></tr><tr><td>Pipeline di dati (ETL, Airflow, dbt)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 45%,transparent);color:var(--text-primary)">50</td><td class="c" style="background:color-mix(in srgb,var(--s1) 84%,transparent);color:#fff">93</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td><td class="c" style="background:color-mix(in srgb,var(--s1) 11%,transparent);color:var(--text-primary)">12</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 54%,transparent);color:#fff">60</td><td class="c" style="background:color-mix(in srgb,var(--s1) 9%,transparent);color:var(--text-primary)">10</td></tr><tr><td>MLOps e LLMOps</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 26%,transparent);color:var(--text-primary)">29</td><td class="c" style="background:color-mix(in srgb,var(--s1) 32%,transparent);color:var(--text-primary)">35</td><td class="c" style="background:color-mix(in srgb,var(--s1) 26%,transparent);color:var(--text-primary)">29</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 72%,transparent);color:#fff">80</td><td class="c" style="background:color-mix(in srgb,var(--s1) 27%,transparent);color:var(--text-primary)">30</td></tr><tr><td>Infrastruttura come codice (Terraform)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 32%,transparent);color:var(--text-primary)">36</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 22%,transparent);color:var(--text-primary)">24</td><td class="c" style="background:color-mix(in srgb,var(--s1) 21%,transparent);color:var(--text-primary)">23</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 54%,transparent);color:#fff">60</td></tr><tr><td>Modelli dati e semantic layer</td><td class="c" style="background:color-mix(in srgb,var(--s1) 60%,transparent);color:#fff">67</td><td class="c" style="background:color-mix(in srgb,var(--s1) 39%,transparent);color:var(--text-primary)">43</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td><td class="c" style="background:color-mix(in srgb,var(--s1) 22%,transparent);color:var(--text-primary)">24</td><td class="c" style="background:color-mix(in srgb,var(--s1) 4%,transparent);color:var(--text-primary)">5</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td></tr><tr><td>Statistica, previsioni, ottimizzazione</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 6%,transparent);color:var(--text-primary)">7</td><td class="c" style="background:color-mix(in srgb,var(--s1) 48%,transparent);color:var(--text-primary)">53</td><td class="c" style="background:color-mix(in srgb,var(--s1) 11%,transparent);color:var(--text-primary)">12</td><td class="c" style="background:color-mix(in srgb,var(--s1) 4%,transparent);color:var(--text-primary)">5</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td></tr><tr><td>Dashboard e BI (Power BI, Tableau)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 90%,transparent);color:#fff">100</td><td class="c" style="background:color-mix(in srgb,var(--s1) 6%,transparent);color:var(--text-primary)">7</td><td class="c" style="background:color-mix(in srgb,var(--s1) 22%,transparent);color:var(--text-primary)">24</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 8%,transparent);color:var(--text-primary)">9</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td></tr><tr><td>Valutazione e guardrail dei modelli</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td><td class="c" style="background:color-mix(in srgb,var(--s1) 22%,transparent);color:var(--text-primary)">24</td><td class="c" style="background:color-mix(in srgb,var(--s1) 16%,transparent);color:var(--text-primary)">18</td><td class="c" style="background:color-mix(in srgb,var(--s1) 18%,transparent);color:var(--text-primary)">20</td><td class="c" style="background:color-mix(in srgb,var(--s1) 18%,transparent);color:var(--text-primary)">20</td></tr><tr><td>Deep learning (PyTorch, TensorFlow)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 37%,transparent);color:var(--text-primary)">41</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td><td class="c" style="background:color-mix(in srgb,var(--s1) 8%,transparent);color:var(--text-primary)">9</td><td class="c" style="background:color-mix(in srgb,var(--s1) 72%,transparent);color:#fff">80</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td></tr></tbody></table></div>
+    <div class="tablewrap hm" id="hmLivello" hidden><table><thead><tr><th>Competenza</th><th>Junior<br><span style="font-weight:400">22 annunci</span></th><th>Mid<br><span style="font-weight:400">36 annunci</span></th><th>Senior<br><span style="font-weight:400">32 annunci</span></th></tr></thead><tbody><tr><td>Python</td><td class="c" style="background:color-mix(in srgb,var(--s1) 77%,transparent);color:#fff">86</td><td class="c" style="background:color-mix(in srgb,var(--s1) 73%,transparent);color:#fff">81</td><td class="c" style="background:color-mix(in srgb,var(--s1) 79%,transparent);color:#fff">88</td></tr><tr><td>Cloud (Azure, AWS, Google)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 32%,transparent);color:var(--text-primary)">36</td><td class="c" style="background:color-mix(in srgb,var(--s1) 60%,transparent);color:#fff">67</td><td class="c" style="background:color-mix(in srgb,var(--s1) 50%,transparent);color:#fff">56</td></tr><tr><td>LLM e AI generativa</td><td class="c" style="background:color-mix(in srgb,var(--s1) 40%,transparent);color:var(--text-primary)">45</td><td class="c" style="background:color-mix(in srgb,var(--s1) 55%,transparent);color:#fff">61</td><td class="c" style="background:color-mix(in srgb,var(--s1) 28%,transparent);color:var(--text-primary)">31</td></tr><tr><td>Agenti AI (LangChain, LangGraph, MCP)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 29%,transparent);color:var(--text-primary)">32</td><td class="c" style="background:color-mix(in srgb,var(--s1) 48%,transparent);color:var(--text-primary)">53</td><td class="c" style="background:color-mix(in srgb,var(--s1) 45%,transparent);color:var(--text-primary)">50</td></tr><tr><td>SQL</td><td class="c" style="background:color-mix(in srgb,var(--s1) 45%,transparent);color:var(--text-primary)">50</td><td class="c" style="background:color-mix(in srgb,var(--s1) 48%,transparent);color:var(--text-primary)">53</td><td class="c" style="background:color-mix(in srgb,var(--s1) 34%,transparent);color:var(--text-primary)">38</td></tr><tr><td>CI/CD e DevOps</td><td class="c" style="background:color-mix(in srgb,var(--s1) 21%,transparent);color:var(--text-primary)">23</td><td class="c" style="background:color-mix(in srgb,var(--s1) 48%,transparent);color:var(--text-primary)">53</td><td class="c" style="background:color-mix(in srgb,var(--s1) 40%,transparent);color:var(--text-primary)">44</td></tr><tr><td>Sviluppo software (Java, TypeScript, API)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 21%,transparent);color:var(--text-primary)">23</td><td class="c" style="background:color-mix(in srgb,var(--s1) 30%,transparent);color:var(--text-primary)">33</td><td class="c" style="background:color-mix(in srgb,var(--s1) 31%,transparent);color:var(--text-primary)">34</td></tr><tr><td>RAG e database vettoriali</td><td class="c" style="background:color-mix(in srgb,var(--s1) 24%,transparent);color:var(--text-primary)">27</td><td class="c" style="background:color-mix(in srgb,var(--s1) 40%,transparent);color:var(--text-primary)">44</td><td class="c" style="background:color-mix(in srgb,var(--s1) 20%,transparent);color:var(--text-primary)">22</td></tr><tr><td>Container e Kubernetes</td><td class="c" style="background:color-mix(in srgb,var(--s1) 21%,transparent);color:var(--text-primary)">23</td><td class="c" style="background:color-mix(in srgb,var(--s1) 30%,transparent);color:var(--text-primary)">33</td><td class="c" style="background:color-mix(in srgb,var(--s1) 28%,transparent);color:var(--text-primary)">31</td></tr><tr><td>Spark e Databricks</td><td class="c" style="background:color-mix(in srgb,var(--s1) 24%,transparent);color:var(--text-primary)">27</td><td class="c" style="background:color-mix(in srgb,var(--s1) 32%,transparent);color:var(--text-primary)">36</td><td class="c" style="background:color-mix(in srgb,var(--s1) 20%,transparent);color:var(--text-primary)">22</td></tr><tr><td>Machine learning</td><td class="c" style="background:color-mix(in srgb,var(--s1) 40%,transparent);color:var(--text-primary)">45</td><td class="c" style="background:color-mix(in srgb,var(--s1) 28%,transparent);color:var(--text-primary)">31</td><td class="c" style="background:color-mix(in srgb,var(--s1) 20%,transparent);color:var(--text-primary)">22</td></tr><tr><td>Pipeline di dati (ETL, Airflow, dbt)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 16%,transparent);color:var(--text-primary)">18</td><td class="c" style="background:color-mix(in srgb,var(--s1) 35%,transparent);color:var(--text-primary)">39</td><td class="c" style="background:color-mix(in srgb,var(--s1) 22%,transparent);color:var(--text-primary)">25</td></tr><tr><td>MLOps e LLMOps</td><td class="c" style="background:color-mix(in srgb,var(--s1) 21%,transparent);color:var(--text-primary)">23</td><td class="c" style="background:color-mix(in srgb,var(--s1) 38%,transparent);color:var(--text-primary)">42</td><td class="c" style="background:color-mix(in srgb,var(--s1) 20%,transparent);color:var(--text-primary)">22</td></tr><tr><td>Infrastruttura come codice (Terraform)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 8%,transparent);color:var(--text-primary)">9</td><td class="c" style="background:color-mix(in srgb,var(--s1) 17%,transparent);color:var(--text-primary)">19</td><td class="c" style="background:color-mix(in srgb,var(--s1) 22%,transparent);color:var(--text-primary)">25</td></tr><tr><td>Modelli dati e semantic layer</td><td class="c" style="background:color-mix(in srgb,var(--s1) 16%,transparent);color:var(--text-primary)">18</td><td class="c" style="background:color-mix(in srgb,var(--s1) 15%,transparent);color:var(--text-primary)">17</td><td class="c" style="background:color-mix(in srgb,var(--s1) 14%,transparent);color:var(--text-primary)">16</td></tr><tr><td>Statistica, previsioni, ottimizzazione</td><td class="c" style="background:color-mix(in srgb,var(--s1) 21%,transparent);color:var(--text-primary)">23</td><td class="c" style="background:color-mix(in srgb,var(--s1) 17%,transparent);color:var(--text-primary)">19</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td></tr><tr><td>Dashboard e BI (Power BI, Tableau)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 17%,transparent);color:var(--text-primary)">19</td><td class="c" style="background:color-mix(in srgb,var(--s1) 8%,transparent);color:var(--text-primary)">9</td></tr><tr><td>Valutazione e guardrail dei modelli</td><td class="c" style="background:color-mix(in srgb,var(--s1) 0%,transparent);color:var(--text-primary)">0</td><td class="c" style="background:color-mix(in srgb,var(--s1) 15%,transparent);color:var(--text-primary)">17</td><td class="c" style="background:color-mix(in srgb,var(--s1) 20%,transparent);color:var(--text-primary)">22</td></tr><tr><td>Deep learning (PyTorch, TensorFlow)</td><td class="c" style="background:color-mix(in srgb,var(--s1) 13%,transparent);color:var(--text-primary)">14</td><td class="c" style="background:color-mix(in srgb,var(--s1) 15%,transparent);color:var(--text-primary)">17</td><td class="c" style="background:color-mix(in srgb,var(--s1) 5%,transparent);color:var(--text-primary)">6</td></tr></tbody></table></div>
+    <p>Ogni ruolo ha il suo mestiere. Negli annunci per Data Engineer tornano il cloud (in tutti), le pipeline di dati (93%) e Spark o Databricks (79%). In quelli per Data Scientist il machine learning (82%) e la statistica (53%). Per l'AI Engineer gli agenti (88%), lo sviluppo software (82%) e le tecniche RAG (71%). Per l'AI Platform Engineer la CI/CD (90%) e Kubernetes (70%). Python serve quasi a tutti. SQL soprattutto a chi lavora sui dati.</p>
+    <p>Con l'esperienza cambia il tipo di richiesta. Agli junior si chiedono più spesso machine learning (45% contro 22% dei senior) e statistica (23% contro 6%). Ai senior più spesso l'infrastruttura (Terraform: 25% contro 9%) e la valutazione e il controllo dei modelli (22% contro 0%). In parte dipende dal ruolo: tra gli junior i Data Scientist sono 6 su 22, tra i senior 5 su 32. Il confronto per esperienza lascia fuori i 17 annunci che non la indicano.</p>
+    <p>Il quadro è coerente con quello descritto nell'articolo <a href="https://www.linkedin.com/feed/update/urn:li:activity:7540024700035362816/" target="_blank" rel="noopener">«Come sono cambiati davvero i ruoli Data & AI in poco più di 10 anni»</a> dell'autore di questa pagina: il Data Engineer che prepara i dati per l'AI, l'AI Engineer che costruisce applicazioni con i modelli, l'MLOps che diventa LLMOps.</p>
+    <p><small class="muted">Data Analyst (6 annunci) e ML / LLM Engineer (5) hanno pochi annunci: le loro percentuali sono solo indicative. Le competenze sono cercate con parole chiave nell'elenco di strumenti e competenze ricavato da ogni annuncio.</small></p>
+  </div>
+</section>
+
+<section id="metodo">
+  <h2>Metodo, ipotesi e fonti</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Come abbiamo scelto gli annunci</h3>
+      <ul>
+        <li>Ricerca su LinkedIn Jobs del 20 dicembre 2026, località Italia.</li>
+        <li>Prima parte (35 annunci): la ricerca con l'AI di LinkedIn per i sei ruoli descritti nell'articolo dell'autore, primi annunci per ruolo, senza doppioni.</li>
+        <li>Seconda parte: la prima pagina (25 annunci) di quattro liste di LinkedIn, con annunci simili a «Data Engineer - AI Products», «Data Scientist», «Forward Deployed Engineer» e «AI Platform Engineer». In tutto 107 annunci diversi.</li>
+        <li>Il campione non è casuale. LinkedIn ordina i risultati anche in base a chi cerca, e il numero di annunci per ruolo dipende dalle liste scelte. Per questo la pagina parla di quanto si paga, non di quanto si cerca.</li>
+        <li>Non mostriamo i nomi delle aziende né i link agli annunci. Gli annunci possono essere stati modificati o chiusi dopo il 20 dicembre 2026.</li>
+      </ul>
+      <h3>Come li abbiamo classificati</h3>
+      <ul>
+        <li><strong>Ruolo:</strong> assegnato leggendo titolo e descrizione, in dieci gruppi. I ruoli misti sono in «Data & AI Engineer (ibrido)», quelli lontani dai sei dell'articolo in «Altro».</li>
+        <li><strong>Esperienza:</strong> tre livelli, dagli anni richiesti (il punto medio, se c'è un intervallo). Junior sotto i 3 anni, mid da 3 a 5, senior da 6 in su. Sono senior anche i ruoli con «Senior», «Lead», «Principal» o «Manager» nel titolo: il titolo conta più degli anni. Non usiamo l'etichetta di LinkedIn, spesso in contrasto con gli anni richiesti.</li>
+        <li><strong>Settore:</strong> quello dell'azienda che assume. Le società di consulenza sono tutte insieme, qualunque sia il cliente finale. Per le agenzie di selezione conta il settore del cliente, se è noto.</li>
+        <li><strong>Competenze:</strong> parole chiave cercate nell'elenco di strumenti ricavato da ogni annuncio, tra requisiti e plus.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Come abbiamo fatto i conti</h3>
+      <ul>
+        <li><strong>RAL:</strong> la cifra dell'annuncio o della fascia mostrata da LinkedIn. Se l'annuncio dà solo una soglia («a partire da»), c'è solo il minimo. Non convertiamo 13 e 14 mensilità. È escluso un annuncio pagato a giornata (200 euro più IVA).</li>
+        <li><strong>Niente medie su tutto il campione:</strong> ruoli e livelli diversi pagano in modo troppo diverso. Le mediane sono sempre per livello di esperienza, oppure per ruolo e livello insieme.</li>
+        <li><strong>Esperienza non indicata:</strong> 17 annunci non danno né anni né livello. Li contiamo negli annunci e nelle competenze, ma non negli stipendi.</li>
+        <li><strong>Mediane:</strong> calcolate solo sugli annunci che danno la cifra. Minimo e massimo sono mediane separate, quindi possono venire da annunci diversi. Se con pochi annunci la mediana dei massimi resta sotto quella dei minimi, il massimo è indicato come «n.d.».</li>
+        <li><strong>Pochi annunci:</strong> per molte combinazioni di ruolo, livello e settore ci sono 1 o 2 annunci. I loro valori sono solo indicativi.</li>
+      </ul>
+      <h3>Conflitto di interessi</h3>
+      <p>L'autore è Chief Digital, Innovation & AI Officer di Autoguidovie, che nel campione ha 2 annunci (settore trasporti). Sono classificati con gli stessi criteri degli altri.</p>
+      <h3>Fonti</h3>
+      <ul>
+        <li><a href="https://ntplusdiritto.ilsole24ore.com/art/trasparenza-retributiva-nuove-regole-le-imprese-obblighi-immediati-e-scadenze-differite-AItaOsSD" target="_blank" rel="noopener">Il Sole 24 Ore – Trasparenza retributiva: obblighi per le imprese (D.Lgs. 96/2026)</a></li>
+        <li><a href="https://www.osborneclarke.com/it/insights/trasparenza-retributiva-di-genere" target="_blank" rel="noopener">Osborne Clarke – D.Lgs. 7 maggio 2026, n. 96: le novità</a></li>
+        <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7540024700035362816/" target="_blank" rel="noopener">A. Gigli – Come sono cambiati davvero i ruoli Data & AI in poco più di 10 anni</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<aside class="pizza" aria-label="Sostieni «L'Italia in numeri»">
+  <p><strong>Ti è stata utile questa pagina?</strong> Le pagine di «L'Italia in numeri» le preparo nel tempo libero, senza pubblicità. Se vuoi sostenerle, puoi offrirmi una pizza.</p>
+  <a href="https://buymeacoffee.com/andrgig" target="_blank" rel="noopener" data-goatcounter-click="pizza-stipendi-data-ai" data-goatcounter-title="Offrimi una pizza (stipendi-data-ai)">🍕 Offrimi una pizza</a>
+</aside>
+<footer>
+  Annunci letti su LinkedIn il 20 dicembre 2026. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato.
+</footer>
+</main>
+
+<script>
+/* ================= DATI ================= */
+// [posizione, ruolo, esperienza, settore, sede, RAL min, RAL max]
+const ADS=[["Data Engineer","Data Engineer","Mid","Industria & manifattura","Milano (ibrido)",40000,null],["Lead Data Engineer","Data Engineer","Senior","Banche, assicurazioni & fintech","Milano (in sede)",73533,83828],["Data Engineer - Milan Office","Data Engineer","Mid","Retail, lusso & consumer","Milano (ibrido)",28000,null],["Junior Data Engineer","Data Engineer","Junior","Trasporti, mobilità & travel","Milano",32000,36000],["Data Analyst / Data Engineer","Data Analyst / BI","Non determinabile","Industria & manifattura","Pero (ibrido)",45000,55000],["Lead Data Engineer","Data Engineer","Senior","Banche, assicurazioni & fintech","Milano (ibrido)",60000,65000],["Mid Full Stack Data Scientist","Data Scientist","Mid","Trasporti, mobilità & travel","Milano",45000,60000],["Expert Data & AI Scientist (IT)","Data Scientist","Mid","Energia & utilities","San Donato Milanese (in sede)",50000,70000],["Data Scientist","Data Scientist","Mid","Banche, assicurazioni & fintech","Milano (ibrido)",39000,49000],["Senior/Lead Data Scientist - Open Banking","Data Scientist","Senior","Banche, assicurazioni & fintech","Milano (in sede)",65133,93142],["Senior Data Science","Data Scientist","Senior","Telecom & media","Milano (ibrido)",51000,null],["Corporate Strategy & Business Intelligence Analyst","Altro","Junior","Energia & utilities","Milano",43600,null],["BI & Sales Data Analyst","Data Analyst / BI","Junior","Banche, assicurazioni & fintech","Milano (ibrido)",30000,null],["Business Intelligence & Data Analyst","Data Analyst / BI","Mid","Industria & manifattura","Milano (in sede)",44000,null],["HJ Planner & Business Intelligence Specialist","Data Analyst / BI","Mid","Retail, lusso & consumer","Roma",45000,45000],["Business Intelligence Analyst","Data Analyst / BI","Junior","Consulenza & IT services","Milano",28000,35000],["IT Data Analyst (f/m/x)","Data Analyst / BI","Senior","Retail, lusso & consumer","Milano (ibrido)",45000,50000],["AI/ML Computational Science Manager","ML / LLM Engineer (MLOps)","Senior","Consulenza & IT services","Milano",50000,78500],["AI/ML Computational Science Consultant","ML / LLM Engineer (MLOps)","Mid","Consulenza & IT services","Milano",32000,50500],["LLM Engineer - Post-Training (Remote - Italy)","ML / LLM Engineer (MLOps)","Non determinabile","Software, cloud & AI vendor","Italia (remoto)",75000,125000],["Senior ML Engineer (MLOps & LLM Systems)","ML / LLM Engineer (MLOps)","Senior","Software, cloud & AI vendor","Roma (in sede)",45000,55000],["Platform AI Engineer","AI Platform Engineer","Senior","Telecom & media","Milano (ibrido)",47500,null],["Applied & Agentic AI Senior Software Engineer","AI Engineer","Senior","Consulenza & IT services","Milano (ibrido)",33059,65800],["Senior AI-Driven Developer - AI Agents & Software Validation","Altro","Senior","Consulenza & IT services","Milano (ibrido)",36000,45000],["AI Native Software Engineer","AI Engineer","Non determinabile","Consulenza & IT services","Milano (ibrido)",32000,54900],["Agentic AI / LLM Developer","AI Engineer","Non determinabile","Consulenza & IT services","Milano (ibrido)",31933,40150],["AI Software Engineer (GenAI, Virtual Agent, MS Copilot)","AI Engineer","Junior","Consulenza & IT services","Milano",28000,46000],["Technical Cofounder - Stealth Pre-seed AI and Data Startup","Altro","Senior","Software, cloud & AI vendor","Milano (ibrido)",null,null],["AI Engineer","AI Engineer","Non determinabile","Industria & manifattura","Milano (ibrido)",38000,null],["AI Engineer","AI Engineer","Non determinabile","Altro / non specificato","Milano (in sede)",50000,90000],["Senior AI Engineer - Cyber Security","AI Engineer","Senior","Banche, assicurazioni & fintech","Area metropolitana di Milano (ibrido)",65000,80000],["AI Engineer","AI Engineer","Mid","Banche, assicurazioni & fintech","Area metropolitana di Milano (ibrido)",44000,56000],["AI Solution Engineer","AI Engineer","Non determinabile","Consulenza & IT services","Milano",28500,45300],["AI & Engineering Academy","Altro","Junior","Consulenza & IT services","Torino (ibrido)",null,null],["AI Functional Analyst (ruolo affine)","Altro","Junior","Energia & utilities","Milano",29000,35000],["Lead Data Engineer","Data Engineer","Senior","Software, cloud & AI vendor","Milano (ibrido)",80000,null],["Data Engineer","Data Engineer","Junior","Consulenza & IT services","Milano",null,null],["Data Engineer","Data Engineer","Non determinabile","Industria & manifattura","San Giovanni Valdarno (ibrido)",35000,null],["AI Product Engineer","AI Engineer","Mid","Trasporti, mobilità & travel","Milano (ibrido o full remote)",null,55000],["Join Us: Data Engineering to unlock value from Data (Milano-Torino)","Data Engineer","Non determinabile","Consulenza & IT services","Area metropolitana di Milano (ibrido)",25000,36000],["Data Engineer - AI Products","Data Engineer","Mid","Retail, lusso & consumer","Milano",40000,50000],["AI Data Engineer","Data Engineer","Mid","Consulenza & IT services","Milano (ibrido)",32000,55000],["Staff Engineer 1, PEG AI and Machine Learning Engineering","AI Engineer","Senior","Consulenza & IT services","Milano (ibrido)",66250,66250],["Data & AI Engineer","Data & AI Engineer (ibrido)","Mid","Consulenza & IT services","Italia (remoto)",30000,35000],["Data Engineer","Data Engineer","Non determinabile","Sanità & life sciences","Milano (ibrido)",40000,null],["Data & AI Engineer","Data & AI Engineer (ibrido)","Junior","Consulenza & IT services","Milano (ibrido; anche Torino o Modena)",28000,null],["Lead Data Engineer","Data Engineer","Senior","Banche, assicurazioni & fintech","Milano (ibrido)",55000,73000],["AI Engineer","AI Engineer","Mid","Telecom & media","Milano (ibrido)",36000,null],["Principal FDE Architect, Data & Network AI","Forward Deployed AI Engineer","Senior","Telecom & media","Milano",null,null],["AI & Data Specialist","Data & AI Engineer (ibrido)","Mid","Banche, assicurazioni & fintech","Torino (ibrido)",39000,null],["Senior Data Engineer","Data Engineer","Senior","Banche, assicurazioni & fintech","Milano (remoto)",55000,85000],["Data Engineer | AI & Machine Learning","Data & AI Engineer (ibrido)","Junior","Consulenza & IT services","Milano",null,null],["Data Scientist","Data Scientist","Junior","Trasporti, mobilità & travel","Milano (ibrido)",32000,36000],["Data Scientist","Data Scientist","Non determinabile","Energia & utilities","Trezzano sul Naviglio",30000,40000],["Data Scientist - Industrial Analytics","Data Scientist","Mid","Sanità & life sciences","Milano (ibrido)",41575,null],["Data Scientist - Generative AI","Data Scientist","Junior","Retail, lusso & consumer","Milano",35000,45000],["AI/ML Computational Scientist","ML / LLM Engineer (MLOps)","Mid","Consulenza & IT services","Milano",32000,50500],["Visiting Forward Deployed AI Scientist, Italy","Forward Deployed AI Engineer","Junior","Consulenza & IT services","Milano",29800,29800],["Lead Data Scientist - Credit Risk Modeling","Data Scientist","Senior","Banche, assicurazioni & fintech","Milano (in sede)",65133,93142],["Data Scientist","Data Scientist","Junior","Trasporti, mobilità & travel","Italia (remoto)",null,null],["Residual Value Risk (ruolo affine)","Altro","Mid","Trasporti, mobilità & travel","San Donato Milanese",39000,null],["Data Scientist GenAI","Data Scientist","Junior","Banche, assicurazioni & fintech","Milano (ibrido)",38000,55000],["Data Scientist","Data Scientist","Junior","Banche, assicurazioni & fintech","Milano (ibrido)",60000,85000],["Senior Data Scientist","Data Scientist","Senior","Banche, assicurazioni & fintech","Desio (ibrido)",40000,null],["Data Scientist","Data Scientist","Mid","Altro / non specificato","Italia (ibrido da più sedi)",42000,null],["Senior Data Scientist","Data Scientist","Senior","Industria & manifattura","Area metropolitana di Milano (ibrido)",45000,60000],["Data Scientist","Data Scientist","Junior","Trasporti, mobilità & travel","Milano (ibrido)",36000,40000],["AI, Data and Emerging Tech Consultant","Altro","Junior","Consulenza & IT services","Milano (ibrido)",25500,38500],["AI Outcome Engineer, Forward Deployed Engineering","Forward Deployed AI Engineer","Mid","Software, cloud & AI vendor","Milano (in sede)",90000,92000],["Forward Deployed Engineer","Forward Deployed AI Engineer","Mid","Software, cloud & AI vendor","Milano",55000,null],["Senior Principal Forward Deployed Engineer","Forward Deployed AI Engineer","Senior","Software, cloud & AI vendor","Italia (remoto)",null,null],["Visiting Forward Deployed AI Engineer, Italy","Forward Deployed AI Engineer","Junior","Consulenza & IT services","Milano",29800,29800],["Principal Forward Deployed Engineer (EMEA)","Forward Deployed AI Engineer","Senior","Software, cloud & AI vendor","Italia (remoto)",null,null],["Forward Deployed Engineer","Forward Deployed AI Engineer","Junior","Consulenza & IT services","Milano (ibrido)",40000,150000],["Forward Deployed Engineer, Southern Europe","Forward Deployed AI Engineer","Mid","Telecom & media","Milano",null,null],["Forward Deployed Engineer","Forward Deployed AI Engineer","Mid","Banche, assicurazioni & fintech","Milano (ibrido)",55000,70000],["Lead Forward Deployed Engineer, Italian Speaking","Forward Deployed AI Engineer","Senior","Software, cloud & AI vendor","Milano (ibrido)",70425,94200],["Forward Deployed AI Engineer, Italy","Forward Deployed AI Engineer","Non determinabile","Consulenza & IT services","Milano",54000,null],["Forward Deployed Engineer","Forward Deployed AI Engineer","Non determinabile","Consulenza & IT services","Monza (ibrido)",35000,55000],["AI Forward Deployed Engineer","Forward Deployed AI Engineer","Mid","Software, cloud & AI vendor","Italia (remoto)",95100,123000],["Forward Deployed Engineer (m/f/x)","Forward Deployed AI Engineer","Mid","Altro / non specificato","Roma (ibrido)",45000,55000],["Forward Deployed AI Engineer","Forward Deployed AI Engineer","Non determinabile","Industria & manifattura","Segrate (in sede)",30000,50000],["Forward Deployed Engineer","Forward Deployed AI Engineer","Mid","Software, cloud & AI vendor","Milano (ibrido)",40000,55000],["AI Product Engineer / Forward Deployed Engineer","Forward Deployed AI Engineer","Non determinabile","Software, cloud & AI vendor","Roma (ibrido)",70000,100000],["Forward Deployed Engineer","Forward Deployed AI Engineer","Senior","Consulenza & IT services","Italia (remoto)",60000,null],["Applied AI Architect, Industries","AI Solution Architect / Consultant","Senior","Software, cloud & AI vendor","Milano",null,null],["Forward Deployed Engineer","Forward Deployed AI Engineer","Mid","Altro / non specificato","Italia (remoto)",50000,80000],["AI Solutions Lead/Principal Engineer - Finance","AI Solution Architect / Consultant","Senior","Consulenza & IT services","Milano",67400,126500],["Forward Deployed Engineer","Forward Deployed AI Engineer","Senior","Altro / non specificato","Roma (in sede)",60000,100000],["Forward Deployed Operator - Production Engineering (ruolo affine)","Altro","Mid","Industria & manifattura","Torino (in sede)",null,null],["Forward Deployed Engineer","Forward Deployed AI Engineer","Mid","Altro / non specificato","Roma (in sede)",null,null],["AI Founding Staff Platform Engineer","AI Platform Engineer","Senior","Altro / non specificato","Milano (remoto)",45000,55000],["Senior Data & AI Platform Engineer - Technical Governance","AI Platform Engineer","Senior","Consulenza & IT services","Area metropolitana di Milano (ibrido)",40000,50000],["Principal Platform Engineer","AI Platform Engineer","Senior","Software, cloud & AI vendor","Milano",65000,90000],["Senior Backend AI Platform Engineer","AI Platform Engineer","Senior","Consulenza & IT services","Milano",55000,65000],["AI Platform Engineer","AI Platform Engineer","Mid","Consulenza & IT services","Torino (ibrido)",null,null],["Software Engineer - AI/ML Platform","AI Platform Engineer","Non determinabile","Banche, assicurazioni & fintech","Milano (remoto)",55000,85000],["AI Platform Engineer","AI Platform Engineer","Mid","Trasporti, mobilità & travel","Napoli",40000,47000],["AI Solution Engineering Consultant","AI Engineer","Non determinabile","Consulenza & IT services","Milano",32000,54900],["Solution Architect Data & AI","AI Solution Architect / Consultant","Mid","Consulenza & IT services","Assago (ibrido)",45000,55000],["Delivery Consultant, AI/ML, Professional Services","AI Solution Architect / Consultant","Mid","Software, cloud & AI vendor","Milano",55500,null],["Experienced - GenAI & Agentic AI","AI Engineer","Mid","Consulenza & IT services","Milano",33000,37500],["Platform Engineer - Software Factory & AI Infrastructure","AI Platform Engineer","Junior","Industria & manifattura","Area metropolitana di Roma (in sede)",32000,40000],["AI Technical Expert","AI Engineer","Mid","Consulenza & IT services","Milano (ibrido)",45000,85000],["GenAI Platform and Operations Engineer","AI Platform Engineer","Mid","Banche, assicurazioni & fintech","Bologna (ibrido)",40000,null],["AI Engineer Expert","AI Engineer","Senior","Consulenza & IT services","Milano",45000,65000],["AI Solutions Engineer","AI Engineer","Junior","Retail, lusso & consumer","Milano (ibrido)",32000,42000]];
+const LV=['Junior','Mid','Senior'];
+const LV_LAB={'Junior':'Junior (meno di 3 anni)','Mid':'Mid (3-5 anni)','Senior':'Senior (6 anni e più)'};
+const LV_OPT={'Junior':'Junior: meno di 3 anni','Mid':'Mid: 3-5 anni','Senior':'Senior: 6 anni e più'};
+const ROLES=["Data Analyst / BI", "Data Engineer", "Data Scientist", "AI Engineer", "Forward Deployed AI Engineer", "ML / LLM Engineer (MLOps)", "AI Platform Engineer", "AI Solution Architect / Consultant", "Data & AI Engineer (ibrido)"];
+const DEF={ruolo:'Forward Deployed AI Engineer',livello:'Mid'};
+
+/* ================= CALCOLI ================= */
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function agg(list){
+  const mn=list.map(a=>a[5]).filter(v=>v!=null), mx=list.map(a=>a[6]).filter(v=>v!=null);
+  const m=median(mn); let M=median(mx);
+  // con pochi annunci la mediana dei massimi può restare sotto quella dei minimi: allora non la mostriamo
+  if(m!=null&&M!=null&&M<m) M=null;
+  return {n:list.length,nmin:mn.length,nmax:mx.length,nany:list.filter(a=>a[5]!=null||a[6]!=null).length,min:m,max:M,lo:mn.length?Math.min(...mn):null,hi:mx.length?Math.max(...mx):null};
+}
+
+/* ================= FORMATTAZIONE ================= */
+const fmtN=v=>Math.round(v).toLocaleString('it-IT',{useGrouping:'always'});
+const fmtE=v=>v==null?'n.d.':fmtN(v)+' €';
+const fmtK=v=>v==null?'n.d.':(v/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+'k';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nAnn=n=>n+(n===1?' annuncio':' annunci');
+
+/* ================= GRAFICI ================= */
+function tipShow(box,el,html,ev){
+  let t=box.querySelector('.tip'); if(!t){t=document.createElement('div');t.className='tip';box.appendChild(t);}
+  t.innerHTML=html; t.style.opacity=1;
+  const r=box.getBoundingClientRect(), tw=t.offsetWidth, er=el.getBoundingClientRect();
+  let x=(ev&&ev.clientX!=null?ev.clientX:er.left+40)-r.left+12;
+  if(x+tw>r.width) x=Math.max(0,r.width-tw);
+  t.style.left=x+'px'; t.style.top=(er.bottom-r.top+8)+'px';
+}
+function tipHide(box){const t=box.querySelector('.tip');if(t)t.style.opacity=0;}
+function bindTips(box,sel,htmlFn){
+  box.querySelectorAll(sel).forEach(g=>{
+    const html=htmlFn(+g.dataset.i);
+    g.addEventListener('mousemove',ev=>tipShow(box,g,html,ev)); g.addEventListener('focus',()=>tipShow(box,g,html));
+    g.addEventListener('mouseleave',()=>tipHide(box)); g.addEventListener('blur',()=>tipHide(box));
+  });
+}
+function axis(W,x,x0,x1,y,step){
+  let s='';
+  for(let v=x0;v<=x1;v+=step){const anc=v===x0?'start':v===x1?'end':'middle';s+=`<text x="${x(v)}" y="${y}" text-anchor="${anc}">${v===0?'0':fmtK(v)+(W<480?'':' €')}</text>`;}
+  return s;
+}
+// un annuncio per riga, raggruppati per livello di esperienza
+function distChart(id){
+  const box=document.getElementById(id); box.innerHTML='';
+  const W=box.clientWidth||600, pad=8, rowH=7, headH=26, gap=16, axisH=24;
+  const x0=20000, x1=160000, x=v=>pad+(W-2*pad)*(Math.min(Math.max(v,x0),x1)-x0)/(x1-x0);
+  const groups=LV.map(l=>({l,list:ADS.filter(a=>a[2]===l&&(a[5]!=null||a[6]!=null)).sort((a,b)=>((a[5]??a[6])-(b[5]??b[6]))||((a[6]??0)-(b[6]??0)))}));
+  const H=groups.reduce((h,g)=>h+headH+g.list.length*rowH+gap,0)+axisH;
+  const step=W<480?40000:20000, rows=[];
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="RAL degli annunci per livello di esperienza">`;
+  for(let v=x0;v<=x1;v+=step) s+=`<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${H-axisH}" stroke="var(--grid)"/>`;
+  s+='<g class="rows">';
+  let y=0;
+  groups.forEach(g=>{
+    const ag=agg(g.list);
+    s+=`<text class="lab" x="${pad}" y="${y+16}" font-weight="600">${esc(LV_LAB[g.l])} <tspan class="val" font-weight="400">· ${nAnn(g.list.length)} con la RAL</tspan></text>`;
+    const yt=y+headH-4, yb=y+headH+g.list.length*rowH;
+    if(ag.min!=null) s+=`<line x1="${x(ag.min)}" x2="${x(ag.min)}" y1="${yt}" y2="${yb}" stroke="var(--s1)" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+    if(ag.max!=null) s+=`<line x1="${x(ag.max)}" x2="${x(ag.max)}" y1="${yt}" y2="${yb}" stroke="var(--s2)" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+    g.list.forEach((a,i)=>{
+      const yy=y+headH+i*rowH+rowH/2, k=rows.length; rows.push(a);
+      s+=`<g class="r" tabindex="0" data-i="${k}"><rect class="hit" x="0" y="${yy-rowH/2}" width="${W}" height="${rowH}"/>`;
+      if(a[5]!=null&&a[6]!=null) s+=`<line x1="${x(a[5])}" x2="${x(a[6])}" y1="${yy}" y2="${yy}" stroke="var(--ref)" stroke-width="2" opacity=".6"/>`;
+      if(a[5]!=null) s+=`<circle cx="${x(a[5])}" cy="${yy}" r="2.8" fill="var(--s1)"/>`;
+      if(a[6]!=null) s+=`<circle cx="${x(a[6])}" cy="${yy}" r="2.8" fill="var(--s2)"/>`;
+      s+='</g>';
+    });
+    y+=headH+g.list.length*rowH+gap;
+  });
+  s+='</g>'+axis(W,x,x0,x1,H-6,step)+'</svg>';
+  box.innerHTML=s;
+  bindTips(box,'g.r',i=>{const a=rows[i];return `<b>${esc(a[1])}</b><div class="row"><span>Settore</span><span>${esc(a[3])}</span></div><div class="row"><span><i class="sw" style="background:var(--s1)"></i>RAL minima</span><span>${fmtE(a[5])}</span></div><div class="row"><span><i class="sw" style="background:var(--s2)"></i>RAL massima</span><span>${fmtE(a[6])}</span></div>`;});
+}
+// righe con fascia min-max: etichetta sopra, barra sotto; un solo asse in euro
+function rangeChart(id,rows){
+  const box=document.getElementById(id); box.innerHTML='';
+  if(!rows.length){box.innerHTML='<p class="sub">Nessun annuncio con la RAL.</p>';return;}
+  const W=box.clientWidth||600, rowH=46, top=6, axisH=24, H=top+rows.length*rowH+axisH;
+  const top1=Math.max(...rows.map(r=>Math.max(r.min||0,r.max||0)));
+  const step=W<480?40000:20000, xMax=Math.max(100000,Math.ceil(top1/step)*step), pad=8, x=v=>pad+(W-2*pad)*Math.min(v,xMax)/xMax;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Fasce di RAL per settore"><g class="rows">`;
+  for(let v=0;v<=xMax;v+=step) s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H-axisH}" stroke="var(--grid)"/>`;
+  rows.forEach((r,i)=>{
+    const y=top+i*rowH, yb=y+30;
+    s+=`<g class="r" tabindex="0" data-i="${i}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}" rx="6"/>`;
+    s+=`<text class="lab" x="${pad}" y="${y+15}">${esc(r.label)} <tspan class="val">· ${r.nmin} con la RAL</tspan></text>`;
+    if(r.min!=null&&r.max!=null) s+=`<line x1="${x(r.min)}" x2="${x(r.max)}" y1="${yb}" y2="${yb}" stroke="var(--ref)" stroke-width="6" stroke-linecap="round" opacity=".45"/>`;
+    if(r.min!=null) s+=`<circle cx="${x(r.min)}" cy="${yb}" r="6" fill="var(--s1)" stroke="var(--surface-1)" stroke-width="2"/>`;
+    if(r.max!=null) s+=`<circle cx="${x(r.max)}" cy="${yb}" r="6" fill="var(--s2)" stroke="var(--surface-1)" stroke-width="2"/>`;
+    if(r.min!=null) s+=`<text class="val" x="${x(r.min)-10}" y="${yb+4}" text-anchor="end">${fmtK(r.min)}</text>`;
+    if(r.max!=null) s+=`<text class="val" x="${x(r.max)+10}" y="${yb+4}">${fmtK(r.max)}</text>`;
+    else if(r.min!=null) s+=`<text class="val" x="${x(r.min)+10}" y="${yb+4}">max n.d.</text>`;
+    s+='</g>';
+  });
+  s+='</g>'+axis(W,x,0,xMax,H-6,step)+'</svg>';
+  box.innerHTML=s;
+  bindTips(box,'g.r',i=>{const r=rows[i];return `<b>${esc(r.label)}</b><div class="row"><span><i class="sw" style="background:var(--s1)"></i>RAL minima</span><span>${fmtE(r.min)} (${r.nmin})</span></div><div class="row"><span><i class="sw" style="background:var(--s2)"></i>RAL massima</span><span>${fmtE(r.max)} (${r.nmax})</span></div>`;});
+}
+// barre orizzontali: etichetta sopra, barra sotto
+function barChart(id,rows,tot){
+  const box=document.getElementById(id); box.innerHTML='';
+  const W=box.clientWidth||600, rowH=40, top=4, H=top+rows.length*rowH+4, pad=8, vMax=Math.max(...rows.map(r=>r[1]));
+  const x=v=>pad+(W-2*pad-90)*v/vMax;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Annunci per settore"><g class="rows">`;
+  rows.forEach(([k,v],i)=>{
+    const y=top+i*rowH;
+    s+=`<text class="lab" x="${pad}" y="${y+14}">${esc(k)}</text>`;
+    s+=`<rect x="${pad}" y="${y+20}" width="${Math.max(2,x(v)-pad)}" height="12" rx="4" fill="var(--s1)"/>`;
+    s+=`<text class="val" x="${x(v)+6}" y="${y+31}">${v} (${Math.round(v/tot*100)}%)</text>`;
+  });
+  s+='</g></svg>'; box.innerHTML=s;
+}
+
+/* ================= CALCOLATORE ================= */
+const fRuo=document.getElementById('fRuo'), fSen=document.getElementById('fSen');
+fRuo.innerHTML=ROLES.map(r=>`<option value="${esc(r)}">${esc(r)} (${nAnn(ADS.filter(a=>a[1]===r).length)})</option>`).join('');
+fRuo.value=DEF.ruolo;
+function fillLevels(){
+  const keep=fSen.value||DEF.livello;
+  const n=l=>ADS.filter(a=>a[1]===fRuo.value&&a[2]===l).length;
+  fSen.innerHTML=LV.map(l=>`<option value="${l}"${n(l)?'':' disabled'}>${esc(LV_OPT[l])} (${n(l)?nAnn(n(l)):'nessun annuncio'})</option>`).join('');
+  fSen.value=n(keep)?keep:LV.find(l=>n(l));
+}
+const kpi=(l,v,n)=>`<div class="card kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`;
+function renderCalc(){
+  const r=fRuo.value, l=fSen.value, list=ADS.filter(a=>a[1]===r&&a[2]===l), g=agg(list);
+  document.getElementById('calcKpis').innerHTML=
+    kpi('Annunci',String(g.n),g.nany+' con la RAL')+
+    kpi('Fascia tipica (RAL)',g.min==null?'n.d.':fmtK(g.min)+(g.max!=null?' – '+fmtK(g.max):' – n.d.'),'Mediana dei minimi e dei massimi')+
+    kpi('Dal più basso al più alto',g.lo==null?'n.d.':fmtK(g.lo)+' – '+(g.hi!=null?fmtK(g.hi):'n.d.'),'Minimo e massimo tra questi annunci');
+  const w=document.getElementById('calcWarn');
+  if(!g.nmin){w.hidden=false;w.textContent='Nessun annuncio con la RAL minima per questo ruolo e livello.';}
+  else if(g.nmin<5){w.hidden=false;w.textContent='Pochi annunci con la RAL: i valori sono solo indicativi.';}
+  else w.hidden=true;
+  const rows=[...new Set(list.map(a=>a[3]))].map(k=>({label:k,...agg(list.filter(a=>a[3]===k))})).filter(x=>x.nmin>0).sort((a,b)=>(b.min-a.min)||((b.max||0)-(a.max||0)));
+  document.getElementById('calcSetTitle').textContent='Settore per settore: '+r+', '+LV_LAB[l].toLowerCase();
+  rangeChart('chCalcSet',rows);
+  const sorted=[...list].sort((a,b)=>(b[5]||0)-(a[5]||0));
+  document.getElementById('calcListSum').textContent=list.length===1?'Mostra l\'annuncio':'Mostra i '+list.length+' annunci';
+  document.getElementById('calcList').innerHTML=list.length?'<thead><tr><th>Posizione</th><th>Settore</th><th>Sede</th><th>RAL min</th><th>RAL max</th></tr></thead><tbody>'+
+    sorted.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[3])}</td><td>${esc(a[4])}</td><td>${fmtE(a[5])}</td><td>${fmtE(a[6])}</td></tr>`).join('')+'</tbody>':'';
+}
+
+/* ================= AVVIO ================= */
+function renderAll(){
+  distChart('chDist');
+  const cnt={}; ADS.forEach(a=>cnt[a[3]]=(cnt[a[3]]||0)+1);
+  barChart('chSetN',Object.entries(cnt).sort((a,b)=>b[1]-a[1]),ADS.length);
+  renderCalc();
+}
+fillLevels();
+fRuo.addEventListener('change',()=>{fillLevels();renderCalc();});
+fSen.addEventListener('change',renderCalc);
+document.querySelectorAll('[data-hm]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-hm]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.getElementById('hmRuolo').hidden=b.dataset.hm!=='ruolo'; document.getElementById('hmLivello').hidden=b.dataset.hm!=='livello';
+}));
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const root=document.documentElement, dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark'; try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+let rt,lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rt);rt=setTimeout(renderAll,120);});
+const links=[...document.querySelectorAll('nav.menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+renderAll();
+</script>
+<script data-goatcounter="https://andrgig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
