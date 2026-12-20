@@ -28,6 +28,7 @@ h1{font-size:clamp(36px,5vw,60px)}
 .desc{color:var(--mute);margin:8px 0 10px;max-width:62ch}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:12px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.tag.new{color:var(--acc);border-color:var(--acc);font-weight:600}
 .stat{border-top:2px solid var(--ink);padding-top:8px}
 .stat b{display:block;font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.05;white-space:nowrap}
 .stat span{font-size:14px;color:var(--mute)}
@@ -56,42 +57,90 @@ footer{color:var(--mute);font-size:13px}
 </header>
 
 <main class="band" style="padding-top:0">
-  <!-- Per aggiungere una pagina: copia un <li class="item">, cambia link, numero, testi e cifra. -->
-  <ol class="list">
+  <!-- Ordine: la pagina più recente in alto. Per aggiungerne una: copia un <li class="item"> in cima alla lista (sotto le NASCOSTE),
+       dagli il numero successivo, sposta qui l'etichetta «Nuovo» e aggiorna link, testi e cifra.
+       Le pagine NASCOSTE prendono il numero solo alla pubblicazione. -->
+  <ol class="list" reversed>
+    <!-- NASCOSTA fino alla pubblicazione (evasione-fiscale)
     <li class="item">
-      <a href="dove-vanno-le-tasse/">
-        <span class="num">01</span>
+      <a href="evasione-fiscale/">
+        <span class="num">NN</span>
         <div>
-          <h2>Dove vanno le tasse</h2>
-          <p class="desc">Circa 1.159 miliardi di spesa pubblica nel 2025: da dove arrivano i soldi, in quali capitoli finiscono e chi li riceve. Un terzo di ogni euro pubblico paga le pensioni.</p>
-          <div class="tags"><span class="tag">Finanza pubblica</span><span class="tag">Dati 2025</span></div>
+          <h2>Evasione fiscale ed economia sommersa</h2>
+          <p class="desc">Quante tasse e contributi non vengono pagati, quali imposte si evadono di più, quanto pesa il sommerso per settore e regione. Con un quiz, una linea da disegnare e il calcolatore dello sconto senza fattura.</p>
+          <div class="tags"><span class="tag">Finanza pubblica</span><span class="tag">Giochi</span><span class="tag">Mappa</span><span class="tag">Dati MEF e ISTAT</span></div>
           <span class="go">Apri la pagina →</span>
         </div>
-        <div class="stat"><b>1.159 mld</b><span>spesa delle amministrazioni pubbliche</span></div>
+        <div class="stat"><b>108–113 mld</b><span>tasse e contributi non pagati nel 2023</span></div>
       </a>
     </li>
+    -->
+    <!-- NASCOSTA fino alla pubblicazione (fuga-dei-cervelli)
     <li class="item">
-      <a href="inverno-demografico-pensioni/">
-        <span class="num">02</span>
+      <a href="fuga-dei-cervelli/">
+        <span class="num">NN</span>
         <div>
-          <h2>Inverno demografico e pensioni</h2>
-          <p class="desc">Nascite, decessi e migrazioni, le previsioni ISTAT fino al 2080, quante persone fuori dall'età lavorativa ci sono ogni 100 in età lavorativa, perché i conti INPS reggono e quanto rende un euro di contributi, generazione per generazione.</p>
-          <div class="tags"><span class="tag">Demografia</span><span class="tag">Pensioni</span><span class="tag">Simulatore</span><span class="tag">Dati ISTAT e RGS</span></div>
+          <h2>Fuga dei cervelli: quanti italiani partono e quanto ci costa</h2>
+          <p class="desc">Italiani che espatriano e che rientrano dal 2011, giovani laureati persi anno per anno e regione per regione, la mappa dei Paesi dove vanno i nostri dottori di ricerca e un calcolatore di quanto costa allo Stato formarli.</p>
+          <div class="tags"><span class="tag">Lavoro e istruzione</span><span class="tag">Mappa</span><span class="tag">Calcolatore</span><span class="tag">Dati ISTAT e OCSE</span></div>
           <span class="go">Apri la pagina →</span>
         </div>
-        <div class="stat"><b>355mila</b><span>nascite nel 2025, contro 652mila decessi</span></div>
+        <div class="stat"><b>−813mila</b><span>saldo tra italiani rientrati ed espatriati, 2011-2025</span></div>
       </a>
     </li>
+    -->
+    <!-- NASCOSTA fino alla pubblicazione (dalla-scuola-al-lavoro)
     <li class="item">
-      <a href="patto-tra-generazioni/">
-        <span class="num">03</span>
+      <a href="dalla-scuola-al-lavoro/">
+        <span class="num">NN</span>
         <div>
-          <h2>Il patto tra generazioni</h2>
-          <p class="desc">Contributo di solidarietà e stretta sulla rivalutazione: quanto renderebbero davvero, quanti pensionati toccherebbero, cosa dice la Corte costituzionale e cosa si potrebbe finanziare per i giovani. Con un simulatore.</p>
-          <div class="tags"><span class="tag">Pensioni</span><span class="tag">Simulatore</span><span class="tag">Dati INPS 2025</span></div>
+          <h2>Dalla scuola al lavoro</h2>
+          <p class="desc">Cosa si studia dopo la scuola superiore, quanti lavorano e quanto guadagnano diplomati, diplomati ITS e laureati gruppo per gruppo, cosa cercano le imprese e quanto sono esposte all'intelligenza artificiale le professioni a cui portano gli studi. Con un esploratore per scegliere il percorso.</p>
+          <div class="tags"><span class="tag">Istruzione e lavoro</span><span class="tag">Esploratore</span><span class="tag">Dati ISTAT, AlmaLaurea ed Excelsior</span></div>
           <span class="go">Apri la pagina →</span>
         </div>
-        <div class="stat"><b>15%</b><span>dei pensionati sopra 3.000 € lordi al mese riceve il 34% della spesa</span></div>
+        <div class="stat"><b>22,3%</b><span>dei 25-64enni è laureato, contro il 36,9% nella UE</span></div>
+      </a>
+    </li>
+    -->
+    <!-- NASCOSTA fino alla pubblicazione (immigrazione-in-italia)
+    <li class="item">
+      <a href="immigrazione-in-italia/">
+        <span class="num">NN</span>
+        <div>
+          <h2>Immigrazione in Italia</h2>
+          <p class="desc">Quanti sono gli stranieri, come e perché arrivano, chi resta e chi riparte, da dove vengono, che lingua parlano, che studi hanno, che lavori fanno, quali servizi e aiuti pubblici ricevono e che peso hanno nell'economia e nei conti pubblici.</p>
+          <div class="tags"><span class="tag">Demografia e lavoro</span><span class="tag">Welfare</span><span class="tag">Dati ISTAT, Viminale, INPS e OCSE</span></div>
+          <span class="go">Apri la pagina →</span>
+        </div>
+        <div class="stat"><b>9,4%</b><span>dei residenti ha la cittadinanza straniera: 5,56 milioni di persone</span></div>
+      </a>
+    </li>
+    -->
+    <!-- NASCOSTA fino alla pubblicazione (criminalita-in-italia)
+    <li class="item">
+      <a href="criminalita-in-italia/">
+        <span class="num">NN</span>
+        <div>
+          <h2>Criminalità in Italia</h2>
+          <p class="desc">Quali reati crescono e quali calano dal 2006 a oggi, dove sono più frequenti con le mappe di regioni e province, il confronto tra città e resto della provincia, chi sono autori e vittime e quanto ci sentiamo sicuri.</p>
+          <div class="tags"><span class="tag">Sicurezza</span><span class="tag">Mappe</span><span class="tag">Dati ISTAT e Viminale</span></div>
+          <span class="go">Apri la pagina →</span>
+        </div>
+        <div class="stat"><b>−20%</b><span>delitti denunciati nel 2025 rispetto al massimo del 2007</span></div>
+      </a>
+    </li>
+    -->
+    <li class="item">
+      <a href="stipendi-data-ai/">
+        <span class="num">05</span>
+        <div>
+          <h2>Dati e AI: quanto paga il mercato in Italia</h2>
+          <p class="desc">107 annunci di LinkedIn per Data Analyst, Data Engineer, Data Scientist, AI Engineer e Forward Deployed Engineer: quanto offrono, ruolo per ruolo, a seconda dell'esperienza e del settore, e quali competenze chiedono.</p>
+          <div class="tags"><span class="tag new">Nuovo</span><span class="tag">Lavoro</span><span class="tag">Stipendi</span><span class="tag">Annunci LinkedIn</span></div>
+          <span class="go">Apri la pagina →</span>
+        </div>
+        <div class="stat"><b>94 su 107</b><span>annunci Data &amp; AI con la RAL indicata, dicembre 2026</span></div>
       </a>
     </li>
     <li class="item">
@@ -107,87 +156,41 @@ footer{color:var(--mute);font-size:13px}
       </a>
     </li>
     <li class="item">
-      <a href="stipendi-data-ai/">
-        <span class="num">05</span>
+      <a href="patto-tra-generazioni/">
+        <span class="num">03</span>
         <div>
-          <h2>Dati e AI: quanto paga il mercato in Italia</h2>
-          <p class="desc">107 annunci di LinkedIn per Data Analyst, Data Engineer, Data Scientist, AI Engineer e Forward Deployed Engineer: quanto offrono, ruolo per ruolo, a seconda dell'esperienza e del settore, e quali competenze chiedono.</p>
-          <div class="tags"><span class="tag">Lavoro</span><span class="tag">Stipendi</span><span class="tag">Annunci LinkedIn</span></div>
+          <h2>Il patto tra generazioni</h2>
+          <p class="desc">Contributo di solidarietà e stretta sulla rivalutazione: quanto renderebbero davvero, quanti pensionati toccherebbero, cosa dice la Corte costituzionale e cosa si potrebbe finanziare per i giovani. Con un simulatore.</p>
+          <div class="tags"><span class="tag">Pensioni</span><span class="tag">Simulatore</span><span class="tag">Dati INPS 2025</span></div>
           <span class="go">Apri la pagina →</span>
         </div>
-        <div class="stat"><b>94 su 107</b><span>annunci Data &amp; AI con la RAL indicata, dicembre 2026</span></div>
+        <div class="stat"><b>15%</b><span>dei pensionati sopra 3.000 € lordi al mese riceve il 34% della spesa</span></div>
       </a>
     </li>
-    <!-- NASCOSTA fino alla pubblicazione (evasione-fiscale)
     <li class="item">
-      <a href="evasione-fiscale/">
-        <span class="num">06</span>
+      <a href="inverno-demografico-pensioni/">
+        <span class="num">02</span>
         <div>
-          <h2>Evasione fiscale ed economia sommersa</h2>
-          <p class="desc">Quante tasse e contributi non vengono pagati, quali imposte si evadono di più, quanto pesa il sommerso per settore e regione. Con un quiz, una linea da disegnare e il calcolatore dello sconto senza fattura.</p>
-          <div class="tags"><span class="tag">Finanza pubblica</span><span class="tag">Giochi</span><span class="tag">Mappa</span><span class="tag">Dati MEF e ISTAT</span></div>
+          <h2>Inverno demografico e pensioni</h2>
+          <p class="desc">Nascite, decessi e migrazioni, le previsioni ISTAT fino al 2080, quante persone fuori dall'età lavorativa ci sono ogni 100 in età lavorativa, perché i conti INPS reggono e quanto rende un euro di contributi, generazione per generazione.</p>
+          <div class="tags"><span class="tag">Demografia</span><span class="tag">Pensioni</span><span class="tag">Simulatore</span><span class="tag">Dati ISTAT e RGS</span></div>
           <span class="go">Apri la pagina →</span>
         </div>
-        <div class="stat"><b>108–113 mld</b><span>tasse e contributi non pagati nel 2023</span></div>
+        <div class="stat"><b>355mila</b><span>nascite nel 2025, contro 652mila decessi</span></div>
       </a>
     </li>
-    -->
-    <!-- NASCOSTA fino alla pubblicazione (fuga-dei-cervelli)
     <li class="item">
-      <a href="fuga-dei-cervelli/">
-        <span class="num">07</span>
+      <a href="dove-vanno-le-tasse/">
+        <span class="num">01</span>
         <div>
-          <h2>Fuga dei cervelli: quanti italiani partono e quanto ci costa</h2>
-          <p class="desc">Italiani che espatriano e che rientrano dal 2011, giovani laureati persi anno per anno e regione per regione, la mappa dei Paesi dove vanno i nostri dottori di ricerca e un calcolatore di quanto costa allo Stato formarli.</p>
-          <div class="tags"><span class="tag">Lavoro e istruzione</span><span class="tag">Mappa</span><span class="tag">Calcolatore</span><span class="tag">Dati ISTAT e OCSE</span></div>
+          <h2>Dove vanno le tasse</h2>
+          <p class="desc">Circa 1.159 miliardi di spesa pubblica nel 2025: da dove arrivano i soldi, in quali capitoli finiscono e chi li riceve. Un terzo di ogni euro pubblico paga le pensioni.</p>
+          <div class="tags"><span class="tag">Finanza pubblica</span><span class="tag">Dati 2025</span></div>
           <span class="go">Apri la pagina →</span>
         </div>
-        <div class="stat"><b>−813mila</b><span>saldo tra italiani rientrati ed espatriati, 2011-2025</span></div>
+        <div class="stat"><b>1.159 mld</b><span>spesa delle amministrazioni pubbliche</span></div>
       </a>
     </li>
-    -->
-    <!-- NASCOSTA fino alla pubblicazione (dalla-scuola-al-lavoro)
-    <li class="item">
-      <a href="dalla-scuola-al-lavoro/">
-        <span class="num">08</span>
-        <div>
-          <h2>Dalla scuola al lavoro</h2>
-          <p class="desc">Cosa si studia dopo la scuola superiore, quanti lavorano e quanto guadagnano diplomati, diplomati ITS e laureati gruppo per gruppo, cosa cercano le imprese e quanto sono esposte all'intelligenza artificiale le professioni a cui portano gli studi. Con un esploratore per scegliere il percorso.</p>
-          <div class="tags"><span class="tag">Istruzione e lavoro</span><span class="tag">Esploratore</span><span class="tag">Dati ISTAT, AlmaLaurea ed Excelsior</span></div>
-          <span class="go">Apri la pagina →</span>
-        </div>
-        <div class="stat"><b>22,3%</b><span>dei 25-64enni è laureato, contro il 36,9% nella UE</span></div>
-      </a>
-    </li>
-    -->
-    <!-- NASCOSTA fino alla pubblicazione (immigrazione-in-italia)
-    <li class="item">
-      <a href="immigrazione-in-italia/">
-        <span class="num">09</span>
-        <div>
-          <h2>Immigrazione in Italia</h2>
-          <p class="desc">Quanti sono gli stranieri, come e perché arrivano, chi resta e chi riparte, da dove vengono, che lingua parlano, che studi hanno, che lavori fanno, quali servizi e aiuti pubblici ricevono e che peso hanno nell'economia e nei conti pubblici.</p>
-          <div class="tags"><span class="tag">Demografia e lavoro</span><span class="tag">Welfare</span><span class="tag">Dati ISTAT, Viminale, INPS e OCSE</span></div>
-          <span class="go">Apri la pagina →</span>
-        </div>
-        <div class="stat"><b>9,4%</b><span>dei residenti ha la cittadinanza straniera: 5,56 milioni di persone</span></div>
-      </a>
-    </li>
-    -->
-    <!-- NASCOSTA fino alla pubblicazione (criminalita-in-italia)
-    <li class="item">
-      <a href="criminalita-in-italia/">
-        <span class="num">10</span>
-        <div>
-          <h2>Criminalità in Italia</h2>
-          <p class="desc">Quali reati crescono e quali calano dal 2006 a oggi, dove sono più frequenti con le mappe di regioni e province, il confronto tra città e resto della provincia, chi sono autori e vittime e quanto ci sentiamo sicuri.</p>
-          <div class="tags"><span class="tag">Sicurezza</span><span class="tag">Mappe</span><span class="tag">Dati ISTAT e Viminale</span></div>
-          <span class="go">Apri la pagina →</span>
-        </div>
-        <div class="stat"><b>−20%</b><span>delitti denunciati nel 2025 rispetto al massimo del 2007</span></div>
-      </a>
-    </li>
-    -->
   </ol>
 </main>
 
